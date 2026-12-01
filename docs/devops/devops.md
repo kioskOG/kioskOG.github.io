@@ -62,6 +62,8 @@ timestamp: '2026-06-30T11:56:08Z'
           <a class="tag" href="/docs/devops/kubernetes/karpenter/karpenter-setup-in-existing-eks-cluster/">Karpenter EKS Setup</a>
           <a class="tag" href="/docs/devops/kubernetes/karpenter/karpenter-monitoring/">Karpenter Monitoring</a>
           <a class="tag" href="/docs/devops/kubernetes/Understanding-Ingress-Controllers/">Ingress Guides</a>
+          <a class="tag" href="/docs/devops/kubernetes/affinity-vs-anti-affinity/">Affinity vs Anti-Affinity</a>
+          <a class="tag" href="/docs/devops/kubernetes/Kubernetes-Traffic-Policies/">Traffic Policies</a>
         </div>
       </div>
     </article>
@@ -84,6 +86,7 @@ timestamp: '2026-06-30T11:56:08Z'
           <a class="tag" href="/docs/devops/docker/hashicorp-vault/">Vault</a>
           <a class="tag" href="/docs/devops/docker/Wazuh/">Wazuh</a>
           <a class="tag" href="/docs/devops/docker/minio/">MinIO</a>
+          <a class="tag" href="/docs/devops/docker/docker-pid1-problem/">Docker PID 1</a>
         </div>
       </div>
     </article>

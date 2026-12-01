@@ -108,6 +108,40 @@ timestamp: '2026-06-02T18:19:29Z'
       <div class="tags"><span class="tag">Helm</span><span class="tag">Packaging</span><span class="tag">Kubernetes</span></div>
     </div>
   </article>
+
+  <article class="project-card card-teal reveal">
+    <div class="card-link">
+      <div class="project-head">
+        <h3 class="project-title">Affinity vs Anti-Affinity</h3>
+        <a class="project-open" href="/docs/devops/kubernetes/affinity-vs-anti-affinity/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Fine-grained Pod scheduling with nodeAffinity, podAffinity, and podAntiAffinity — including real AWS EKS examples.</p>
+      <div class="tags"><span class="tag">Scheduling</span><span class="tag">EKS</span><span class="tag">Affinity</span></div>
+    </div>
+  </article>
+
+  <article class="project-card card-blue reveal">
+    <div class="card-link">
+      <div class="project-head">
+        <h3 class="project-title">kubectl-debug</h3>
+        <a class="project-open" href="/docs/devops/kubernetes/kubectl-debug/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Debugging Kubernetes pods using ephemeral containers and kubectl-debug plugin with real AWS EKS examples.</p>
+      <div class="tags"><span class="tag">Debugging</span><span class="tag">EKS</span><span class="tag">kubectl-debug</span></div>
+    </div>
+  </article>
+
+  <article class="project-card card-teal reveal">
+    <div class="card-link">
+      <div class="project-head">
+        <h3 class="project-title">Kubernetes Traffic Policies</h3>
+        <a class="project-open" href="/docs/devops/kubernetes/Kubernetes-Traffic-Policies/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Kubernetes Traffic Policies provide fine-grained control over Pod-to-Pod communication, ensuring secure and predictable traffic routing within your cluster.</p>
+      <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Traffic</span><span class="tag">Policies</span></div>
+    </div>
+  </article>
+
 </section>
 
 <section class="projects-section reveal" aria-labelledby="k8s-ingress">
