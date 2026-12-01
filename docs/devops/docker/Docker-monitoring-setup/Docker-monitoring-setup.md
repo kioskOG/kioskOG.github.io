@@ -3,7 +3,7 @@ title: Docker-Based Monitoring Setup with Prometheus, Grafana, and cAdvisor
 layout: doc-page
 parent: Docker Projects
 nav_order: 10
-description: A setup guide for Vault
+description: Set up Docker container monitoring with Prometheus, Grafana, and cAdvisor.
 author: Jatin Sharma
 permalink: /docs/devops/docker/Docker-monitoring-setup/Docker-monitoring-setup/
 type: concept

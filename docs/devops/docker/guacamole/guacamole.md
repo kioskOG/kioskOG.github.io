@@ -278,7 +278,7 @@ environment:
 
 
 {: .important}
-> The `database initialization scripts` will have created a `default administrative` user called **guacadmin** with the password **guacadmin**. You should log in and change your password immediately.
+> The database initialization scripts will have created a default administrative user called **guacadmin** with the password **guacadmin**. You should log in and change your password immediately.
 ---
 
 ## 🧹 Clean Up
