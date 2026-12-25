@@ -316,6 +316,15 @@
           document.documentElement.style.setProperty('--vt-y', y + 'px');
           document.documentElement.style.setProperty('--vt-r', Math.ceil(endR) + 'px');
           document.documentElement.classList.add('theme-vt');
+
+          // Emit a subtle expanding ink-edge ring straight from the toggle
+          var ring = document.createElement('span');
+          ring.className = 'ink-spread-ring';
+          ring.style.left = x + 'px';
+          ring.style.top = y + 'px';
+          document.body.appendChild(ring);
+          setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 700);
+
           var vt = document.startViewTransition(applyTheme);
           if (vt && vt.finished) {
             vt.finished.finally(function () {
@@ -597,6 +606,67 @@
   }
 
   // =========================================================================
+  // 9. TEXT DECODE — letters scramble cleanly, then resolve into headline
+  // =========================================================================
+  function decodeHeadline(el) {
+    if (!el) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/+#';
+    // Walk text nodes so nested <em>, <br>, <span> markup stays intact
+    var nodes = [];
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && n.nodeValue.trim().length > 0) {
+        nodes.push({ node: n, target: n.nodeValue });
+      }
+    }
+    if (!nodes.length) return;
+    var total = nodes.reduce(function (sum, item) { return sum + item.target.length; }, 0);
+    var start = null;
+    var duration = 680;
+    el.classList.add('is-decoding');
+
+    function frame(ts) {
+      if (start === null) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var resolved = Math.floor(progress * total);
+      var seen = 0;
+
+      nodes.forEach(function (item) {
+        var out = '';
+        var str = item.target;
+        for (var i = 0; i < str.length; i++) {
+          var ch = str[i];
+          if (ch === ' ' || ch === '\n' || ch === '\t' || seen < resolved) {
+            out += ch;
+          } else if (seen < resolved + 5) {
+            out += glyphs[(Math.floor(ts / 35) + i * 7 + seen * 3) % glyphs.length];
+          } else {
+            out += glyphs[(i * 11 + seen * 5) % glyphs.length];
+          }
+          seen++;
+        }
+        item.node.nodeValue = out;
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        nodes.forEach(function (item) { item.node.nodeValue = item.target; });
+        el.classList.remove('is-decoding');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function initTextDecode() {
+    var headline = document.querySelector('.bb-title, .ph-title');
+    if (!headline) return;
+    setTimeout(function () { decodeHeadline(headline); }, 180);
+  }
+
+  // =========================================================================
   // BOOTSTRAP INITIALIZATION
   // =========================================================================
   function initAll() {
@@ -604,6 +674,7 @@
     initParticles();
     initThemePresetsDropdown();
     initDocTocRail();
+    initTextDecode();
     initScrollReveal();
     initMobileNav();
     initFooterYear();
