@@ -35,12 +35,12 @@ timestamp: '2026-04-16T18:17:09Z'
 8. [Final Note](#final-note)
 
 
-## 🎯 Objective
+## Objective
 When managing workloads in Kubernetes (EKS), securing communication with HTTPS is crucial. This blog demonstrates how to set up **Traefik** as an ingress controller and integrate it with **Cert-Manager** for TLS certificate management. We also cover cross-account Route 53 integration for DNS-01 validation using AWS IAM roles and service accounts.
 
 ---
 
-## 📋 **Prerequisites**
+## **Prerequisites**
 
 1) A Kubernetes 1.22+
 2) Helm version 3.9+ is [installed](https://helm.sh/docs/intro/install/)
@@ -49,7 +49,7 @@ When managing workloads in Kubernetes (EKS), securing communication with HTTPS i
   b) Account B having Route53 hosted
 4) Public Hosted zone in Route53
 
-### 🌟 Cert-Manager
+### Cert-Manager
 
 #### **Cert-Manager** is an open-source tool for managing TLS certificates in Kubernetes. It automates tasks such as:
 
@@ -61,7 +61,7 @@ By handling certificates automatically, Cert-Manager ensures secure communicatio
 
 ---
 
-### 🌟 Traefik
+### Traefik
 
 **Traefik** is a Kubernetes-native ingress controller that simplifies managing traffic into your cluster. It supports features like:
 - Automatic certificate management (via Cert-Manager)

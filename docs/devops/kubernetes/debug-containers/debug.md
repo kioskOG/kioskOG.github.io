@@ -14,11 +14,11 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🐛 Debugging Containers in Kubernetes
+# Debugging Containers in Kubernetes
 
 ---
 
-## **🔍 Introduction**
+## **Introduction**
 
 Kubernetes provides a powerful command called `kubectl debug` that allows you to troubleshoot issues within running pods. It enables you to attach a temporary debugging container to an existing pod, giving you access to the pod's environment without affecting the running application.
 
@@ -29,9 +29,9 @@ In this guide, we will learn how to debug a **CoreDNS pod** in the `kube-system`
 ![namespace](./images/namespace.png)
 ---
 
-## **⚙️ Debugging CoreDNS**
+## **Debugging CoreDNS**
 
-### **1️⃣ Attaching a Debugging Container**
+### **1⃣ Attaching a Debugging Container**
 
 🛠️ Use the `kubectl debug` command to attach a debugging container:
 ```bash
@@ -44,10 +44,10 @@ kubectl debug -it <coredns-pod-name> --image=busybox:1.28 --target=coredns -n ku
 * `--target=coredns`: Targets the coredns container in the pod.
 * `-n kube-system`: Specifies the namespace where the CoreDNS pod is running.
 
-#### 🔄 After running this command, you’ll be attached to the debugging container with an interactive shell.
+#### After running this command, you’ll be attached to the debugging container with an interactive shell.
 
 
-### 2️⃣ Inspecting the CoreDNS Pod
+### 2⃣ Inspecting the CoreDNS Pod
 Once inside the debugging container, you can perform various commands to inspect the CoreDNS pod's environment and files.
 
 > 🔸 Check Running Processes
@@ -76,7 +76,7 @@ cat /proc/1/root/etc/coredns/Corefile
 This will display the contents of the Corefile, which contains the DNS configuration for the cluster.
 
 
-## 🛡️ Key Notes
+## Key Notes
 1) Debugging Containers:
     * The debugging container runs alongside the targeted container in the pod.
     * It shares the same namespaces and volumes as the target container.
@@ -88,7 +88,7 @@ This will display the contents of the Corefile, which contains the DNS configura
     * Once you're done debugging, exit the container, and Kubernetes will automatically clean up the temporary debugging container.
 
 
-### 📸 Visual Reference
+### Visual Reference
 
 ![container-commands](images/container-commands.png)
 

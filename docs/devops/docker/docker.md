@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 1
 permalink: /docs/devops/docker/
 hero_tag: Docker
-hero_title: 🐳 Docker Projects
+hero_title: Docker Projects
 hero_intro: '<p>Containerization technology for packaging and running applications
   in isolated environments. Guides cover real-world deployments, VPN setups, auth
   stacks, monitoring, and storage.</p>
@@ -26,7 +26,7 @@ timestamp: '2026-04-16T18:17:09Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="docker-guides">
-  <h2 id="docker-guides">📚 Available Guides</h2>
+  <h2 id="docker-guides"><span class="ic-badge" aria-hidden="true"><i class="fas fa-book-open"></i></span> Available Guides</h2>
 
   {% assign docker_guides = site.pages | where: "parent", "Docker Projects" | sort: "nav_order" | reverse %}
   {% assign card_colors = "card-coral,card-teal,card-gold,card-purple,card-orange,card-red" | split: "," %}

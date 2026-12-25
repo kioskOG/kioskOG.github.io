@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 6
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/sharing-monitoring-and-managing-gpu-clusters/
+image: /docs/ai/AI-Infra/assets/cuda-gpu-factory-analogy.jpg
 description: A simple, practical guide to GPU monitoring (nvidia-smi walkthrough, DCGM, NetQ), GPU sharing decision flowchart (Passthrough, MIG, vGPU, Run:ai), MIG CLI commands, Slurm vs Kubernetes, GPU Operator, BCM, and Fleet Command.
 type: concept
 tags:

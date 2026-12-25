@@ -19,7 +19,7 @@ Helmfile is a powerful layer on top of Helm that helps you define, install, and 
 
 ---
 
-## 🧭 Learning Plan
+## Learning Plan
 
 1. Introduction to Helmfile
 2. Core Concepts: `helmfile.yaml`
@@ -29,7 +29,7 @@ Helmfile is a powerful layer on top of Helm that helps you define, install, and 
 
 ---
 
-## 📘 Introduction to Helmfile
+## Introduction to Helmfile
 
 Imagine you're managing a large application deployed on Kubernetes using Helm. You might have several Helm charts for different components like your web server, database, and caching system. Using plain Helm, you'd have to run Helm commands for each of these charts individually – installing, upgrading, uninstalling, and keeping track of their configurations. It can get quite cumbersome, like trying to conduct each instrument in an orchestra separately!
 
@@ -46,9 +46,9 @@ Helmfile acts as the **conductor** of your Helm-based deployments:
 
 ---
 
-## ⚙️ Installation Guide
+## Installation Guide
 
-### 🔧 Install Helmfile (Linux/macOS)
+### Install Helmfile (Linux/macOS)
 
 1. Download from [GitHub Releases](https://github.com/helmfile/helmfile/releases)
 2. Rename and move it to your system path:
@@ -66,7 +66,7 @@ helmfile --version
 
 ---
 
-## 🚀 Your First Helmfile Project
+## Your First Helmfile Project
 
 ### Step 1: Create a Helm Chart
 ```bash
@@ -101,7 +101,7 @@ helmfile sync
 
 ---
 
-## 📁 helmfile.yaml: Core Structure
+## helmfile.yaml: Core Structure
 
 ### Key Sections:
 
@@ -136,7 +136,7 @@ releases:
 
 ---
 
-## 🔥 Advanced Features
+## Advanced Features
 
 | Feature                              | Description                          |
 |-------------------------------------|--------------------------------------|
@@ -148,7 +148,7 @@ releases:
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 Helmfile turns Helm into a **declarative**, **CI/CD-friendly** deployment solution for Kubernetes. It eliminates manual errors and simplifies configuration management for teams.
 
@@ -156,7 +156,7 @@ Helmfile turns Helm into a **declarative**, **CI/CD-friendly** deployment soluti
 
 ---
 
-## 📚 Further Resources
+## Further Resources
 
 - 📘 [Helmfile GitHub](https://github.com/helmfile/helmfile)
 - 📘 [Helm Docs](https://helm.sh/docs/)

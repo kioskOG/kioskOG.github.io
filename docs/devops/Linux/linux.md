@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 3
 permalink: /docs/devops/Linux/
 hero_tag: Linux
-hero_title: 🐧 Linux Projects
+hero_title: Linux Projects
 hero_intro: '<p>System administration, security, SIEM/XDR, high-availability setups,
   networking, and kernel internals. Real-world production guides for Linux engineers.</p>
 
@@ -25,7 +25,7 @@ timestamp: '2026-06-04T11:57:28Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="linux-siem">
-  <h2 id="linux-siem">🔐 SIEM &amp; XDR — Wazuh</h2>
+  <h2 id="linux-siem"><span class="ic-badge" aria-hidden="true"><i class="fas fa-shield-halved"></i></span> SIEM &amp; XDR — Wazuh</h2>
 
   <article class="project-card card-red reveal">
     <div class="card-link">
@@ -50,7 +50,7 @@ timestamp: '2026-06-04T11:57:28Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="linux-network">
-  <h2 id="linux-network">🌐 Networking &amp; Firewall</h2>
+  <h2 id="linux-network"><span class="ic-badge" aria-hidden="true"><i class="fas fa-globe"></i></span> Networking &amp; Firewall</h2>
 
   <article class="project-card card-brown reveal">
     <div class="card-link">
@@ -82,7 +82,7 @@ timestamp: '2026-06-04T11:57:28Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="linux-ha">
-  <h2 id="linux-ha">🏗️ High Availability</h2>
+  <h2 id="linux-ha"><span class="ic-badge" aria-hidden="true"><i class="fas fa-layer-group"></i></span> High Availability</h2>
 
   <article class="project-card card-gold reveal">
     <div class="card-link">
@@ -119,7 +119,7 @@ timestamp: '2026-06-04T11:57:28Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="linux-kernel">
-  <h2 id="linux-kernel">⚙️ Kernel &amp; eBPF</h2>
+  <h2 id="linux-kernel"><span class="ic-badge" aria-hidden="true"><i class="fas fa-gear"></i></span> Kernel &amp; eBPF</h2>
 
   <article class="project-card card-coral reveal">
     <div class="card-link">

@@ -22,7 +22,7 @@ timestamp: '2026-04-16T18:17:09Z'
 
 # Monitoring AWS CloudWatch Logs Using Wazuh
 
-## Objective  
+## Objective
 This guide explains how to monitor **AWS CloudWatch Logs** from systems, applications, and AWS services in a single place using **Wazuh**.  
 
 By integrating CloudWatch Logs with Wazuh, you can centralize log analysis, generate alerts, and streamline troubleshooting processes.

@@ -216,7 +216,7 @@ sequenceDiagram
 By understanding these three phases and the specific edge-cases, you have complete conceptual mastery over how the MCP architecture governs communication flow.
 
 
-## 🔍 Behind the Scenes
+## Behind the Scenes
 
 <p align="center">
   <img src="/docs/ai/MCP/images/behind-the-scene-of-mcp-1.png" alt="MCP Behind the Scene 1" height=500 width="800">

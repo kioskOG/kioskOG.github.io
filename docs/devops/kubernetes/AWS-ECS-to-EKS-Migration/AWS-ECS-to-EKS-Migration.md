@@ -18,7 +18,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# ☸️ ECS to EKS Migration
+# ECS to EKS Migration
 
 ![image](image.png)
 

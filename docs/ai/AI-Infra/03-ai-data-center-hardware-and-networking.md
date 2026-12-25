@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 5
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/ai-data-center-hardware-and-networking/
+image: /docs/ai/AI-Infra/assets/cpu-vs-gpu-vs-dpu-vs-tpu-vs-lpu-vs-npu.png
 description: Plain-English guide to AI data center hardware, power, PUE, air vs liquid cooling, the 4 AI networks, GPU form factors (PCIe vs SXM), DGX/HGX/BasePOD/SuperPOD, GB200 NVL72, NVLink, InfiniBand vs RoCE, SHARP, GPUDirect, and BlueField DPUs.
 type: concept
 tags:

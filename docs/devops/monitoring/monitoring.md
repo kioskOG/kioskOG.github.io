@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 5
 permalink: /docs/devops/monitoring/
 hero_tag: Monitoring
-hero_title: 📊 Monitoring Projects
+hero_title: Monitoring Projects
 hero_intro: '<p>Real-time observability, distributed tracing, and log aggregation.
   Covering Grafana Tempo, Loki, Prometheus, OpenTelemetry, Apache HertzBeat, and the
   full LGTM stack.</p>
@@ -26,7 +26,7 @@ timestamp: '2026-04-17T16:50:01Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="monitoring-tempo">
-  <h2 id="monitoring-tempo">🔍 Distributed Tracing — Grafana Tempo</h2>
+  <h2 id="monitoring-tempo"><span class="ic-badge" aria-hidden="true"><i class="fas fa-magnifying-glass"></i></span> Distributed Tracing — Grafana Tempo</h2>
 
   <article class="project-card card-teal reveal">
     <div class="card-link">
@@ -46,7 +46,7 @@ timestamp: '2026-04-17T16:50:01Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="monitoring-lgtm">
-  <h2 id="monitoring-lgtm">📦 LGTM Stack</h2>
+  <h2 id="monitoring-lgtm"><span class="ic-badge" aria-hidden="true"><i class="fas fa-box-open"></i></span> LGTM Stack</h2>
 
   <article class="project-card card-purple reveal">
     <div class="card-link">
@@ -65,7 +65,7 @@ timestamp: '2026-04-17T16:50:01Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="monitoring-hertzbeat">
-  <h2 id="monitoring-hertzbeat">🌐 Apache HertzBeat</h2>
+  <h2 id="monitoring-hertzbeat"><span class="ic-badge" aria-hidden="true"><i class="fas fa-globe"></i></span> Apache HertzBeat</h2>
 
   <article class="project-card card-gold reveal">
     <div class="card-link">

@@ -30,7 +30,7 @@ timestamp: '2026-04-17T12:35:11Z'
 
 ---
 
-## 🎡 Introduction
+## Introduction
 Apache HertzBeat is a user-friendly, open-source, real-time monitoring system. It is agentless, highly performant, Prometheus-compatible, and designed to provide powerful custom monitoring and status page capabilities.
 
 ---

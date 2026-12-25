@@ -75,7 +75,7 @@ Check the status of each container to ensure they are running. Containers in the
 docker-compose ps
 ```
 
-## 3. Start exploring HertzBeat 
+## 3. Start exploring HertzBeat
 Once all containers are running, access HertzBeat's web UI by navigating to the following URL in your browser:
 
 ```shell

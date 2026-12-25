@@ -10,15 +10,15 @@ timestamp: '2026-06-04T11:49:23Z'
 # Secure Connectivity to SAP HANA Private Cloud via xxxxx GCP Project
 
 
-## 🚀 Overview
+## Overview
 This proof-of-concept (PoC) document outlines Solution 2 for securely accessing SAP HANA Private Cloud (PCE) resources through the xxxxx GCP Project, leveraging self-hosted VPN and DNS for centralized control and ease of management.
 
 The solution enables both on-premise (office) and remote users to securely access SAP services over a private network, without exposing the SAP HANA environment publicly.
 
 
-## 🧱 Architecture Summary
+## Architecture Summary
 
-## 🔑 Key Components
+## Key Components
 
 | Component             | Description                                                                                               | Internal Users | Remote Users | GCP Project | SAP HANA PCE | Self-Hosted VPN | Bind9 DNS | VPC Peering                 |
 |-----------------------|-----------------------------------------------------------------------------------------------------------|----------------|--------------|-------------|--------------|-----------------|-----------|-----------------------------|
@@ -32,7 +32,7 @@ The solution enables both on-premise (office) and remote users to securely acces
 
 ---
 
-## 🧪 Proof of Concept Goals
+## Proof of Concept Goals
 
 ✅ Enable secure, **client-to-site VPN** connectivity for internal and remote users
 
@@ -46,7 +46,7 @@ The solution enables both on-premise (office) and remote users to securely acces
 
 
 
-## 🔐 Connectivity Flow
+## Connectivity Flow
 **Step-by-Step Breakdown**
 
 ### 1. VPN Setup (Client-to-Site)
@@ -68,11 +68,11 @@ Once connected, users can access internal SAP services like:
 
 
 
-## 🛠️ Implementation Details
+## Implementation Details
 
 > Fill in these sections based on your specific setup.
 
-### 🧩 NetBird Setup on GCP
+### NetBird Setup on GCP
 
 * VPN server deployment on a GCP VM
 
@@ -82,7 +82,7 @@ Once connected, users can access internal SAP services like:
 
 * Routing and NAT configuration
 
-### 📘 Bind9 DNS Configuration
+### Bind9 DNS Configuration
 
 * Custom zones for:
 
@@ -95,7 +95,7 @@ Once connected, users can access internal SAP services like:
 * Access control based on VPN subnet
 
 
-## 🧪 Test Cases
+## Test Cases
 
 | Test Description                                  | Expected Result                                            |
 |---------------------------------------------------|------------------------------------------------------------|

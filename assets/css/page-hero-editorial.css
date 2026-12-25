@@ -615,20 +615,158 @@ html[data-theme="plum-gold"] .bento-projects-grid .project-card .project-open:ho
 /* =====================================================================
    HOMEPAGE LOWER SECTIONS & DOC-PAGE CONSISTENCY
    Brings the same 24px rounded organic rhythm to homepage Projects,
-   Promo cards, CTA panel, and doc-page reading callouts/code/nav cards.
+   Impact tiles, Promo cards, CTA panel, and doc-page callouts/code/nav.
    ===================================================================== */
+
+/* Projects grid: proper gaps & symmetrical padding on every card */
+.hm-projects {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  border-top: none !important;
+}
+
 .hm-project,
+.hm-project:nth-child(3n + 1),
+.hm-project:nth-child(3n) {
+  padding: 24px 26px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 24px !important;
+  background: var(--surface) !important;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s ease !important;
+}
+
+.hm-project:hover,
+.hm-project:nth-child(3n + 1):hover,
+.hm-project:nth-child(3n):hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover) !important;
+  background: var(--surface-hover, var(--surface)) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.hm-project-desc {
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Closing row: 3 cleanly separated rounded cards with high-contrast CTA card */
+.hm-closing-grid {
+  gap: 20px !important;
+  border-top: none !important;
+  padding-top: 8px !important;
+}
+
 .hm-promo,
-.hm-cta,
+.hm-promo + .hm-promo {
+  padding: 28px 28px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 24px !important;
+  background: var(--surface) !important;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s ease !important;
+}
+
+.hm-promo:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.hm-promo-desc {
+  font-family: var(--font-sans) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+}
+
+.hm-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 30px !important;
+  border-radius: 24px !important;
+  border: 1px solid transparent !important;
+  background: var(--text-heading) !important;
+  color: var(--bg) !important;
+}
+
+.hm-cta h2 {
+  color: var(--bg) !important;
+  margin: 0 0 10px !important;
+}
+
+.hm-cta p {
+  font-family: var(--font-sans) !important;
+  font-size: 0.94rem !important;
+  color: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+  margin: 0 0 22px !important;
+}
+
+.hm-cta .btn-primary {
+  align-self: flex-start;
+  border-radius: 999px !important;
+  padding: 11px 22px !important;
+  background: var(--bg) !important;
+  border-color: var(--bg) !important;
+  color: var(--text-heading) !important;
+  -webkit-text-fill-color: var(--text-heading) !important;
+}
+
+.hm-cta .btn-primary i {
+  color: var(--text-heading) !important;
+}
+
+.hm-cta .btn-primary:hover {
+  background: var(--accent-blue) !important;
+  border-color: var(--accent-blue) !important;
+  color: var(--bg) !important;
+  -webkit-text-fill-color: var(--bg) !important;
+}
+
+.hm-cta .btn-primary:hover i {
+  color: var(--bg) !important;
+}
+
+/* Signature solid forest CTA card in Forest & Cream */
+html[data-theme="forest-cream"] .hm-cta {
+  background: linear-gradient(145deg, #1E4D38, #143326) !important;
+  color: #FAF6EF !important;
+}
+html[data-theme="forest-cream"] .hm-cta h2 { color: #FAF6EF !important; }
+html[data-theme="forest-cream"] .hm-cta p { color: rgba(250, 246, 239, 0.84) !important; }
+html[data-theme="forest-cream"] .hm-cta .btn-primary {
+  background: #FAF6EF !important;
+  border-color: #FAF6EF !important;
+  color: #1A4231 !important;
+  -webkit-text-fill-color: #1A4231 !important;
+}
+html[data-theme="forest-cream"] .hm-cta .btn-primary i { color: #1A4231 !important; }
+
+/* Signature plum/gold CTA card in Plum Gold */
+html[data-theme="plum-gold"] .hm-cta {
+  background: linear-gradient(145deg, #4B3E57, #2E2636) !important;
+  border-color: rgba(243, 191, 76, 0.28) !important;
+  color: #F5F1F8 !important;
+}
+html[data-theme="plum-gold"] .hm-cta h2 { color: #F5F1F8 !important; }
+html[data-theme="plum-gold"] .hm-cta p { color: rgba(245, 241, 248, 0.82) !important; }
+html[data-theme="plum-gold"] .hm-cta .btn-primary {
+  background: #F3BF4C !important;
+  border-color: #F3BF4C !important;
+  color: #2C2830 !important;
+  -webkit-text-fill-color: #2C2830 !important;
+}
+html[data-theme="plum-gold"] .hm-cta .btn-primary i { color: #2C2830 !important; }
+
+/* Latest writing feature card */
 .hm-feature {
+  padding: 28px 30px !important;
   border-radius: 24px !important;
   border: 1px solid var(--border) !important;
   background: var(--surface) !important;
   transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s ease !important;
 }
 
-.hm-project:hover,
-.hm-promo:hover,
 .hm-feature:hover {
   transform: translateY(-3px);
   border-color: var(--border-hover) !important;
@@ -641,11 +779,31 @@ html[data-theme="plum-gold"] .bento-projects-grid .project-card .project-open:ho
   border-radius: 999px !important;
 }
 
-.hm-impact-item {
+/* Impact metrics 2x2 grid with clean gaps */
+.hm-impact {
+  gap: 14px !important;
+  border-top: none !important;
+}
+
+.hm-impact-item,
+.hm-impact-item:nth-child(odd),
+.hm-impact-item:nth-child(even) {
   border-radius: 20px !important;
   border: 1px solid var(--border) !important;
   background: var(--surface) !important;
-  padding: 20px !important;
+  padding: 22px 22px !important;
+}
+
+@media (max-width: 960px) {
+  .hm-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .hm-projects {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* Doc reading pages (doc-page.html) */
@@ -692,6 +850,76 @@ html[data-theme="plum-gold"] .bento-projects-grid .project-card .project-open:ho
 .doc-right-sidebar ul {
   border-left: 1px solid var(--border);
   padding-left: 12px;
+}
+
+/* =====================================================================
+   PREMIUM MONOCHROME ICON BADGES (replaces mismatched OS emojis)
+   Soft rounded squircle tinted with --accent-soft + hairline border.
+   Fills cleanly with --accent-blue on parent card hover.
+   ===================================================================== */
+.ic-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 18%, transparent);
+  color: var(--accent-blue);
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+}
+
+.ic-badge i {
+  color: inherit;
+}
+
+.projects-section > h2 .ic-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  margin-right: 4px;
+}
+
+.project-title:has(.ic-badge) {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.project-card:hover .project-title .ic-badge {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--bg);
+  transform: scale(1.04);
+}
+
+html[data-theme="forest-cream"] .project-card:hover .project-title .ic-badge {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="plum-gold"] .project-card:hover .project-title .ic-badge {
+  background: #F3BF4C;
+  border-color: #F3BF4C;
+  color: #2C2830;
+}
+
+html[data-theme="plum-gold"] .ic-badge {
+  background: rgba(107, 88, 124, 0.28);
+  border-color: rgba(243, 191, 76, 0.28);
+  color: #F3BF4C;
+}
+
+html[data-theme="forest-cream"] .ic-badge {
+  background: rgba(26, 66, 49, 0.09);
+  border-color: rgba(26, 66, 49, 0.16);
+  color: #1A4231;
 }
 
 @media (max-width: 1024px) {

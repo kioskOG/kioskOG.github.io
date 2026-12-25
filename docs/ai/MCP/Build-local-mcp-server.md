@@ -484,7 +484,7 @@ if __name__ == "__main__":
 ```
 
 
-## ▶️ Running the Server
+## Running the Server
 
 You can run the MCP server in multiple ways:
 
@@ -507,7 +507,7 @@ uv run fastmcp run main.py \
 [Server will be available at:](http://localhost:8000/mcp)
 
 
-## 🔍 Running MCP Inspector (UI)
+## Running MCP Inspector (UI)
 
 Run inspector in a separate terminal:
 
@@ -525,9 +525,9 @@ Use the generated token if required.
 
 ---
 
-## 🧪 Testing the Server
+## Testing the Server
 
-### ⚠️ Important
+### Important
 
 The `/mcp` endpoint is **not a REST API**. It uses:
 
@@ -543,7 +543,7 @@ Not Acceptable: Client must accept text/event-stream
 
 ---
 
-### 🟢 Option 1: MCP Inspector (Recommended)
+### Option 1: MCP Inspector (Recommended)
 
 Start inspector:
 
@@ -621,7 +621,7 @@ flowchart TD
     style Answer fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#f8fafc
 ```
 
-### 🔵 Option 2: curl (Manual MCP Flow)
+### Option 2: curl (Manual MCP Flow)
 
 #### Step 1: Initialize session
 
@@ -675,7 +675,7 @@ curl -N \
 
 ---
 
-### 🧠 Understanding MCP Response
+### Understanding MCP Response
 
 Example response:
 
@@ -691,7 +691,7 @@ Key fields:
 
 ---
 
-### 🔍 Verify Database Entry
+### Verify Database Entry
 
 ```bash
 sqlite3 expenses.db "SELECT * FROM expenses;"
@@ -699,7 +699,7 @@ sqlite3 expenses.db "SELECT * FROM expenses;"
 
 ---
 
-## 🌐 Using as Remote MCP Server
+## Using as Remote MCP Server
 
 This server can be used with MCP-compatible clients like:
 
@@ -721,7 +721,7 @@ Example configuration:
 
 ---
 
-## 🗄️ Database
+## Database
 
 * Uses SQLite
 * Auto-creates `expenses.db`
@@ -729,7 +729,7 @@ Example configuration:
 
 ---
 
-## 🛠️ Development Tips
+## Development Tips
 
 * **Zero-Downtime Taxonomy Updates:** Edit `categories.json` anytime; the resource reads fresh on every call without restarting the server.
 * **Auto-Reloading During Development:** Always use `--reload` so file changes trigger instant restarts.

@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 8
 permalink: /docs/devops/Networking/
 hero_tag: Networking
-hero_title: 🌐 Networking Concepts
+hero_title: Networking Concepts
 hero_intro: '<p>Core networking knowledge for DevOps and platform engineers — from
   NAT and routing protocols to modern cloud networking patterns.</p>
 
@@ -25,7 +25,7 @@ timestamp: '2026-04-16T18:17:09Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="net-guides">
-  <h2 id="net-guides">📡 Guides</h2>
+  <h2 id="net-guides"><span class="ic-badge" aria-hidden="true"><i class="fas fa-satellite-dish"></i></span> Guides</h2>
 
   <article class="project-card card-teal reveal">
     <div class="card-link">

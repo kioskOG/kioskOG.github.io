@@ -23,7 +23,7 @@ This guide walks through configuring **Workload Identity** to allow GKE pods wri
 
 ---
 
-## ✅ Prerequisites
+## Prerequisites
 
 * Existing GKE Cluster with Workload Identity enabled
 * `gcloud` CLI and `kubectl` configured
@@ -32,7 +32,7 @@ This guide walks through configuring **Workload Identity** to allow GKE pods wri
 
 ---
 
-## 🔧 Step 1: Verify Workload Identity is Enabled
+## Step 1: Verify Workload Identity is Enabled
 
 ```bash
 gcloud container clusters list \
@@ -52,7 +52,7 @@ Expected output:
 
 
 
-## 🔧 Step 1.1: Confirm Kubernetes Nodes Use GCP Metadata Server
+## Step 1.1: Confirm Kubernetes Nodes Use GCP Metadata Server
 
 Log into any node and check for /var/run/secrets/kubernetes.io/serviceaccount/token and curl this from within a pod:
 
@@ -66,7 +66,7 @@ curl -H "Metadata-Flavor: Google" \
 
 ---
 
-## 🔹 Step 2: Create Google Service Account (GSA)
+## Step 2: Create Google Service Account (GSA)
 
 ```bash
 export PROJECT_ID="bikes-272910"
@@ -79,7 +79,7 @@ gcloud iam service-accounts create $GSA_NAME \
 
 ---
 
-## 🔹 Step 3: Grant GCS Permissions to GSA
+## Step 3: Grant GCS Permissions to GSA
 
 ```bash
 gcloud projects add-iam-policy-binding <PROJECT_ID> \
@@ -94,7 +94,7 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
 ```
 ---
 
-## 🔹 Step 4: Bind KSA to GSA
+## Step 4: Bind KSA to GSA
 
 ```bash
 # Replace these as needed
@@ -106,7 +106,7 @@ gcloud iam service-accounts add-iam-policy-binding $GSA_NAME@$PROJECT_ID.iam.gse
   --member="serviceAccount:$PROJECT_ID.svc.id.goog[$NAMESPACE/$KSA_NAME]"
 ```
 
-## 🔹 Step 5: Create and Annotate the Kubernetes Service Account
+## Step 5: Create and Annotate the Kubernetes Service Account
 
 ```bash
 kubectl create serviceaccount $KSA_NAME --namespace $NAMESPACE
@@ -121,7 +121,7 @@ kubectl get serviceaccount -n $NAMESPACE $KSA_NAME -oyaml
 ```
 
 
-## 🔹 Confirm KSA → GSA Mapping Works (Dry Run)
+## Confirm KSA → GSA Mapping Works (Dry Run)
 
 ```bash
 gcloud iam service-accounts get-iam-policy gke-pod-accessor@$PROJECT_ID.iam.gserviceaccount.com --format=json
@@ -206,7 +206,7 @@ gcs-access-test/
 │   ├── java-pod.yaml
 ```
 
-## 🐍 Python App
+## Python App
 
 **main.py**
 
@@ -239,7 +239,7 @@ CMD ["python", "main.py"]
 
 ---
 
-## 🌐 Node.js App
+## Node.js App
 
 **index.js**
 
@@ -273,7 +273,7 @@ CMD ["node", "index.js"]
 
 ---
 
-## ☕ Java App
+## Java App
 
 src/main/java/GCSAccess.java
 **GCSAccess.java**
@@ -369,7 +369,7 @@ CMD ["java", "-jar", "app.jar"]
 
 ---
 
-## 🧩 Kubernetes Pod Manifests (for all apps)
+## Kubernetes Pod Manifests (for all apps)
 
 Each pod must use the annotated KSA:
 
@@ -393,7 +393,7 @@ Replace `<lang>` with `python`, `nodejs`, or `java`.
 
 ---
 
-## 🔍 Verification
+## Verification
 
 Inside the pod:
 

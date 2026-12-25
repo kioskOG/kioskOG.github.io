@@ -19,7 +19,7 @@ timestamp: '2026-04-17T09:40:40Z'
 
 Networking · Kubernetes
 
-# 🔒 NGINX Ingress — Enable HTTPS with Self‑Signed TLS
+# NGINX Ingress — Enable HTTPS with Self‑Signed TLS
 
 Generate a self‑signed certificate, create a Kubernetes TLS secret, and configure NGINX Ingress to serve your app over HTTPS. Best for dev/test; use ACME/ACM in prod.
 
@@ -132,7 +132,7 @@ HTTPS (expect 200 OK; `-k` ignores self‑signed verification):
 curl -v https://prod.dev.linuxforall.in -k
 ```
 
-## 🏁 Conclusion — Why Use Self‑Signed TLS?
+## Conclusion — Why Use Self‑Signed TLS?
 
 * Simulate real HTTPS behavior
 * Validate TLS configurations

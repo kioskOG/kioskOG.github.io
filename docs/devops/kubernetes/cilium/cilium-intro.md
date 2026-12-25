@@ -93,7 +93,7 @@ The ability to gain visibility and troubleshoot issues is fundamental to the ope
 
 ---
 
-## 📚 Cilium Guides in this Series
+## Cilium Guides in this Series
 
 Explore the hands-on setup and monitoring guides in this series:
 

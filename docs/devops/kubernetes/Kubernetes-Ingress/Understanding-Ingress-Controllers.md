@@ -144,7 +144,7 @@ You’re all‑in on AWS and want native ACM/WAF/ALB/NLB integration.
 **Choose NGINX if**  
 You need flexibility, portability, and deep config control.
 
-## 📚 Ingress Hands-on Guides in this Series
+## Ingress Hands-on Guides in this Series
 
 Explore the complete hands-on tutorials in this NGINX Ingress series:
 

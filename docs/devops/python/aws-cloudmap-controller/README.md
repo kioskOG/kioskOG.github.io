@@ -20,7 +20,7 @@ timestamp: '2026-04-16T18:17:09Z'
 
 A lightweight Kubernetes controller that integrates Kubernetes **headless services** with **AWS Cloud Map** to enable seamless **service discovery**, compatible with **existing ECS-based architectures**.
 
-## 🚨 Problem Statement
+## Problem Statement
 
 In our current infrastructure, we operate **~200 services** on **Amazon ECS**, utilizing **AWS Cloud Map** for service discovery, which in turn creates Route 53 DNS records for those ECS services.
 
@@ -35,7 +35,7 @@ However, we faced the following operational challenges:
 - 📈 **Scalability Concerns:**
   With hundreds of services, **manual intervention** became unmanageable and risky.
 
-## ✅ Solution Approach
+## Solution Approach
 
 We decided to **migrate workloads to EKS**, but we wanted to **retain Cloud Map** as the central discovery mechanism. This would ensure **backward compatibility** without requiring any code changes.
 
@@ -48,7 +48,7 @@ We initially evaluated [`external-dns`](https://github.com/kubernetes-sigs/exter
 
 ---
 
-## 🛠️ What This Controller Does
+## What This Controller Does
 
 This custom controller addresses the above challenges by:
 
@@ -63,7 +63,7 @@ This custom controller addresses the above challenges by:
 
 ---
 
-## 🔧 How It Works
+## How It Works
 
 1. You create a Kubernetes **headless service** (ClusterIP: None) with annotations:
 
@@ -88,7 +88,7 @@ annotations:
 
 ---
 
-## 📦 Features Summary
+## Features Summary
 
 | Feature                                 | Status |
 |-----------------------------------------|--------|
@@ -104,9 +104,9 @@ annotations:
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-## 📦 Project Structure
+## Project Structure
 
 ```bash
 controller/
@@ -123,7 +123,7 @@ Dockerfile              # Multi-stage build for production-ready container
 
 ---
 
-## ☸️ How to Deploy the Controller on Kubernetes
+## How to Deploy the Controller on Kubernetes
 
 ### 1. Build and Push Docker Image
 
@@ -142,7 +142,7 @@ metadata:
   name: kube-system
 ```
 
-## 🔐 IAM Permissions Required
+## IAM Permissions Required
 
 To run this controller in AWS EKS, ensure the pod role or IRSA has these permissions:
 
@@ -264,7 +264,7 @@ spec:
 
 ---
 
-## 🧪 Example Test Service Manifest
+## Example Test Service Manifest
 
 ```yaml
 apiVersion: v1
@@ -308,7 +308,7 @@ spec:
 
 ---
 
-## 📊 Observability
+## Observability
 
 This controller emits Kubernetes `Events` that can be viewed via:
 ```bash
@@ -325,19 +325,19 @@ Example:
 
 ---
 
-## 📜 License
+## License
 
 Apache 2.0 License.
 
 ---
 
-## 🙌 Contributions
+## Contributions
 
 PRs welcome! This is a focused solution but extensible for health checks, weighted routing, TTLs, and more.
 
 ---
 
-## 🧠 Inspired By
+## Inspired By
 
 - AWS Cloud Map
 - Kubernetes ExternalDNS

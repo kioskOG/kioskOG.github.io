@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 7
 permalink: /docs/devops/System-Design/
 hero_tag: System Design
-hero_title: 🧩 System Design
+hero_title: System Design
 hero_intro: '<p>Concepts, roadmaps, and scalability principles for designing robust
   distributed systems. Foundational knowledge every platform engineer should have.</p>
 
@@ -27,7 +27,7 @@ timestamp: '2026-06-04T11:57:28Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="sd-guides">
-  <h2 id="sd-guides">📐 Concepts &amp; Roadmaps</h2>
+  <h2 id="sd-guides"><span class="ic-badge" aria-hidden="true"><i class="fas fa-compass-drafting"></i></span> Concepts &amp; Roadmaps</h2>
 
   <article class="project-card card-purple reveal">
     <div class="card-link">

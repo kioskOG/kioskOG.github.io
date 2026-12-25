@@ -18,14 +18,14 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 📌 2. Setting Up Grafana Tempo (Development Environment)
+# 2. Setting Up Grafana Tempo (Development Environment)
   We will install `Grafana Tempo` using `Docker Compose`, along with `Grafana` for visualization and `OpenTelemetry Collector` for trace ingestion.
 
 ---
 
-## 1️⃣ Prerequisites
+## 1⃣ Prerequisites
 
-### ✅ `Install Docker & Docker Compose`
+### `Install Docker & Docker Compose`
 
 * [Docker Installation Guide](https://docs.docker.com/engine/install/)
 * [Docker Compose Installation](https://docs.docker.com/compose/install/)
@@ -37,13 +37,13 @@ docker -v
 docker compose -v
 ```
 
-### ✅ Install Grafana (Optional, but recommended)
+### Install Grafana (Optional, but recommended)
 
 * [Grafana Installation Guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/)
 
 ---
 
-## 2️⃣ Setting Up Docker Compose for Tempo
+## 2⃣ Setting Up Docker Compose for Tempo
 We will create a `docker-compose.yaml` file to run Tempo, OpenTelemetry Collector, and Grafana.
 
 Step 1: Create a New Directory
@@ -96,7 +96,7 @@ services:
 
 ```
 
-### 3️⃣ Create Tempo Configuration
+### 3⃣ Create Tempo Configuration
 Create a `tempo-config.yml` file for Tempo.
 
 ```bash
@@ -135,7 +135,7 @@ Explanation:
 
 ---
 
-### 4️⃣ Create OpenTelemetry Collector Configuration
+### 4⃣ Create OpenTelemetry Collector Configuration
 
 Create a `otel-collector-config.yml` file.
 ```bash
@@ -192,9 +192,9 @@ docker ps
 
 ---
 
-### 6️⃣ Verify Setup
+### 6⃣ Verify Setup
 
-#### 🔹 Check Tempo Status
+#### Check Tempo Status
 
 Open Grafana UI at 👉 http://localhost:3000
 

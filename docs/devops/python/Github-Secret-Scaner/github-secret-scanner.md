@@ -16,7 +16,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🔐 GitHub Secrets Scanner
+# GitHub Secrets Scanner
 
 An end-to-end automated system that scans GitHub repositories for leaked secrets (like AWS keys, Slack tokens, private keys, etc.) on every code push. When a secret is detected, it sends a real-time email alert and logs the finding into a Kafka topic.
 
@@ -24,7 +24,7 @@ An end-to-end automated system that scans GitHub repositories for leaked secrets
 
 ---
 
-## 🚀 Features
+## Features
 
 - ✅ GitHub webhook integration (triggered on push)
 - 🔍 TruffleHog v3-based secrets scanning (filesystem mode)
@@ -35,7 +35,7 @@ An end-to-end automated system that scans GitHub repositories for leaked secrets
 
 ---
 
-## 🛠 Architecture Overview
+## Architecture Overview
 
 ```
 GitHub Push
@@ -53,7 +53,7 @@ Email Alert (SMTP)
 
 ---
 
-## 📦 Tech Stack
+## Tech Stack
 
 - **Python 3.12**  – API + scanning + consumer
 - **FastAPI** – Webhook server
@@ -64,7 +64,7 @@ Email Alert (SMTP)
 
 ---
 
-## 🧰 Requirements
+## Requirements
 
 - Docker + Docker Compose
 - Python 3.10+
@@ -87,7 +87,7 @@ Step | Task | Goal
 
 ---
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
 {: .note}
 > I have used the trufflehog binary in this case, if you want you can use trufflehog version 3 python library as well.
@@ -111,7 +111,7 @@ Edit `docker-compose.yml` with your EC2 IP (for advertised listeners).
 docker-compose up -d
 ```
 
-### 3. 🛠 Create Kafka Topic
+### 3. Create Kafka Topic
 
 ```bash
 # SSH into the Kafka container
@@ -201,7 +201,7 @@ python3 consumer.py
 
 ---
 
-## 📩 Email Configuration
+## Email Configuration
 
 Edit the `consumer.py` and set:
 
@@ -213,7 +213,7 @@ recipient_email = [{"name": "Alice", "email": "alice@example.com"}]
 
 ---
 
-## 🔐 Testing Secrets
+## Testing Secrets
 
 Add fake credentials to a test file in your repo:
 
@@ -231,7 +231,7 @@ Push the file and see TruffleHog + Kafka + Email in action!
 
 ---
 
-## 🧪 Troubleshooting
+## Troubleshooting
 
 | Issue | Fix |
 |------|-----|
@@ -241,7 +241,7 @@ Push the file and see TruffleHog + Kafka + Email in action!
 
 ---
 
-## 🧱 Roadmap
+## Roadmap
 
 - [ ] Add Slack/Jira integrations
 - [ ] Add HTML dashboard for scan history
@@ -249,7 +249,7 @@ Push the file and see TruffleHog + Kafka + Email in action!
 - [ ] Secret rotation suggestions using AWS APIs
 
 ---
-### ⚡ Should You Integrate TruffleHog into GitHub Actions Instead of Your Own Code?
+### Should You Integrate TruffleHog into GitHub Actions Instead of Your Own Code?
 
 | Option | Pros | Cons |
 |---|---|---|

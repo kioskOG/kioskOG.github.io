@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 3
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/cuda-and-gpu-architecture-explained/
+image: /docs/ai/AI-Infra/assets/cuda-gpu-factory-analogy.jpg
 description: Understand CUDA and NVIDIA GPU architecture in plain English using a simple factory analogy. Covers Kernels, Grids, Blocks, SMs, Warps, Threads, CUDA Cores, GPU memory speed, and a real 1080p image walkthrough.
 type: concept
 tags:

@@ -4,7 +4,7 @@ title: DevOps | Jatin Sharma
 nav_order: 3
 permalink: /docs/devops/
 hero_tag: DevOps Projects
-hero_title: ⚙️ DevOps Projects
+hero_title: DevOps Projects
 hero_intro: '<p>An overview of Docker, Kubernetes, Linux, Python, Monitoring, Cloud,
   and System Design projects in this documentation.</p>
 
@@ -33,14 +33,14 @@ timestamp: '2026-06-30T11:56:08Z'
 
 <!-- DevOps Focus Areas Bento Dashboard -->
 <section class="projects-section reveal" aria-labelledby="devops-heading">
-  <h2 id="devops-heading">⚙️ DevOps Focus Areas & Lab Guides</h2>
+  <h2 id="devops-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-gear"></i></span> DevOps Focus Areas & Lab Guides</h2>
 
   <div class="bento-projects-grid">
     <!-- Kubernetes (Wide - Row 1) -->
     <article class="project-card card-teal wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">☸️ Kubernetes & Orchestration</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-dharmachakra"></i></span> Kubernetes & Orchestration</h3>
           <a class="project-open" href="/docs/devops/kubernetes/" aria-label="View Kubernetes docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -72,7 +72,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-coral normal reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🐳 Containerization</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fab fa-docker"></i></span> Containerization</h3>
           <a class="project-open" href="/docs/devops/docker/" aria-label="View Docker docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -95,7 +95,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-brown normal reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🐧 Linux Admin & Security</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fab fa-linux"></i></span> Linux Admin & Security</h3>
           <a class="project-open" href="/docs/devops/Linux/" aria-label="View Linux docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -118,7 +118,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-orange normal reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">📊 Observability & Monitoring</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-chart-line"></i></span> Observability & Monitoring</h3>
           <a class="project-open" href="/docs/devops/monitoring/" aria-label="View Monitoring docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -137,7 +137,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-red normal reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">☁️ Cloud Infrastructure</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-cloud"></i></span> Cloud Infrastructure</h3>
           <a class="project-open" href="/docs/devops/Cloud/" aria-label="View Cloud docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -153,6 +153,8 @@ timestamp: '2026-06-30T11:56:08Z'
           <a class="tag" href="/docs/devops/Cloud/AWS/Setting-up-AWS-Glue-zero-ETL-integration-with-Salesforce/">AWS Glue zero-ETL integration with Salesforce</a>
           <a class="tag" href="/docs/devops/Cloud/AWS/AWS-DynamoDB-Cross-Account-Glue-Zero-ETL-Integration/">AWS DynamoDB Cross Account Glue Zero ETL Integration</a>
           <a class="tag" href="/docs/devops/Cloud/AWS/aws-privateLink-end-to-end/">AWS Private Link End to End</a>
+          <a class="tag" href="/docs/devops/Cloud/AWS/aws-sso-iam-identity-center-cli-guide/">AWS SSO CLI Guide</a>
+          <a class="tag" href="/docs/devops/Cloud/AWS/cross-account-subdomain-delegation-route-53/">Route 53 Subdomain Delegation</a>
           <a class="tag" href="/docs/devops/Cloud/Azure/Secure-Application-with-Microsoft-Entra-ID-OIDC/">AWS Application with Entra ID</a>
           <a class="tag" href="/docs/devops/Cloud/Azure/SSO-Internal-MCP/">Company SSO for an Internal MCP Server</a>
           <a class="tag" href="/docs/devops/Cloud/Azure/SSO-Internal-MCP/">Connect Claude Code to MCP with Microsoft Entra ID SSO</a>
@@ -164,7 +166,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-purple wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🐍 Automation & Tooling</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fab fa-python"></i></span> Automation & Tooling</h3>
           <a class="project-open" href="/docs/devops/python/" aria-label="View Python docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -184,7 +186,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-gold wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🧩 System Design Concepts</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-cubes"></i></span> System Design Concepts</h3>
           <a class="project-open" href="/docs/devops/System-Design/" aria-label="View System Design docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -202,7 +204,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-gold wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🌐 Networking Concepts</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-globe"></i></span> Networking Concepts</h3>
           <a class="project-open" href="/docs/devops/Networking/" aria-label="View Networking docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
@@ -218,7 +220,7 @@ timestamp: '2026-06-30T11:56:08Z'
     <article class="project-card card-gold wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
-          <h3 class="project-title">🐈 Git & GitHub Guides</h3>
+          <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fab fa-github"></i></span> Git & GitHub Guides</h3>
           <a class="project-open" href="/docs/devops/GitHub/" aria-label="View GitHub docs">
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>

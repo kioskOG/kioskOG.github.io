@@ -14,7 +14,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# ✨Deploy Wazuh Docker in single node configuration✨
+# Deploy Wazuh Docker in single node configuration
 
 This deployment is defined in the `docker-compose.yaml` file with one Wazuh manager containers, one Wazuh indexer containers, and one Wazuh dashboard container. It can be deployed by following these steps: 
 
@@ -63,7 +63,7 @@ docker ps
 
 ✨ ![running-containers](images/running-containers.png)
 
-## ⏱️ Deployment Time
+## Deployment Time
 The environment takes about 1 minute to get up (depending on your Docker host) for the first time since Wazuh Indexer must be started for the first time and the indexes and index patterns must be generated.
 
 ✨ Preview of Wazuh Dashboard:✨

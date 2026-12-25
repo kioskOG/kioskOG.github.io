@@ -19,7 +19,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 📌 Instrumenting a Python App for Distributed Tracing
+# Instrumenting a Python App for Distributed Tracing
 
 ## We'll create a simple Flask API that:
 ✅ Generates traces
@@ -31,7 +31,7 @@ timestamp: '2026-04-16T18:17:09Z'
 ✅ Stores them in Tempo
 
 
-## 1️⃣ Setup Project Directory
+## 1⃣ Setup Project Directory
 
 ```bash
 mkdir grafana-tempo && cd grafana-temo
@@ -39,7 +39,7 @@ mkdir otel-python-app && cd otel-python-app
 ```
 
 
-## 2️⃣ Setup a Flask Application
+## 2⃣ Setup a Flask Application
 Create a file `app.py`:
 
 ```py
@@ -122,7 +122,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
 ```
 
-## 3️⃣ Install Dependencies
+## 3⃣ Install Dependencies
 
 Create a file `requirements.txt`:
 
@@ -135,7 +135,7 @@ prometheus_flask_exporter
 ```
 
 
-## 4️⃣ Setup Dockerfile
+## 4⃣ Setup Dockerfile
 
 Create a file `Dockerfile`:
 
@@ -160,7 +160,7 @@ EXPOSE 5000
 CMD ["python3", "app.py"]
 ```
 
-## 5️⃣ Setup Grafana Tempo
+## 5⃣ Setup Grafana Tempo
 
 ```bash
 cd ../
@@ -168,7 +168,7 @@ pwd
 ## output:- grafana-tempo
 ```
 
-## 6️⃣ Create Docker Compose File
+## 6⃣ Create Docker Compose File
 
 Create a file `docker-compose.yml`:
 
@@ -255,7 +255,7 @@ networks:
 ```
 
 
-## 7️⃣ Create OpenTelemetry Collector Config
+## 7⃣ Create OpenTelemetry Collector Config
 
 Create a file `otel-collector-config.yml` 
 
@@ -289,7 +289,7 @@ service:
       exporters: [prometheus]
 ```
 
-## 8️⃣ Create Tempo Config
+## 8⃣ Create Tempo Config
 
 Create a file `tempo-config.yml`: 
 
@@ -347,7 +347,7 @@ overrides:
       generate_native_histograms: both
 ```
 
-## 9️⃣ Create Prometheus Config
+## 9⃣ Create Prometheus Config
 
 Create a file `prometheus.yml`:
 
@@ -364,7 +364,7 @@ scrape_configs:
       - targets: ["flask-otel-app:5001"]
 ```
 
-## 🔟 Create Grafana Datasource Config
+## Create Grafana Datasource Config
 
 Create a file `grafana-datasources.yml`:
 
@@ -425,7 +425,7 @@ docker compose logs -f grafana
 docker compose logs -f prometheus
 ```
 
-## ✨ This creates the following resources:
+## This creates the following resources:
 
 ```bash
  ✔ flask-otel-app                            Built 

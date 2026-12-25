@@ -14,17 +14,17 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🚀 **Uptime-Kuma Deployment Guide**
+# **Uptime-Kuma Deployment Guide**
 
 ---
 
-## 🎯 **Objective**
+## **Objective**
 
 Uptime Kuma is an easy-to-use self-hosted monitoring tool.
 
 ---
 
-## 📋 **Prerequisites**
+## **Prerequisites**
 
 - **Docker** and **Docker Compose** installed (**Compose v2 recommended**). Upgrade instructions can be found [here](https://docs.docker.com/compose/migrate/).
 - A host with **at least 1 CPU cores** and **1 GB of RAM**.
@@ -46,7 +46,7 @@ Uptime Kuma is an easy-to-use self-hosted monitoring tool.
 - Proxy support
 - 2FA support
 
-## ⚙️ **Setup Instructions**
+## **Setup Instructions**
 
 ```shell
 mkdir uptime-kuma

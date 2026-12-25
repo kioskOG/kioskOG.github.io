@@ -18,7 +18,7 @@ tags:
 timestamp: '2026-04-17T09:40:40Z'
 ---
 
-# 🚀 AWS Network Firewall Egress Filtering – Asymmetric Routing Trap ⚠️
+# AWS Network Firewall Egress Filtering – Asymmetric Routing Trap
 
 Today I deep-dived into setting up **AWS Network Firewall** purely for egress filtering. The architecture involved:
 
@@ -28,7 +28,7 @@ Route tables ensured all outbound traffic from private subnets went through the 
 
 ---
 
-## ⚙️ Networking Setup
+## Networking Setup
 
 We had three key subnets configured:
 
@@ -55,7 +55,7 @@ We had three key subnets configured:
 
 ---
 
-## ⚠️ The Problem: Stateful Suricata Rules Bypass
+## The Problem: Stateful Suricata Rules Bypass
 
 We implemented tight stateful Suricata rules within the AWS Network Firewall for egress filtering. Here's a snippet of the rules in use:
 
@@ -76,7 +76,7 @@ executed from my private instance still **succeeded**, indicating that the firew
 
 ---
 
-## 🔍 Root Cause: Asymmetric Routing
+## Root Cause: Asymmetric Routing
 
 The core issue turned out to be a classic **asymmetric routing problem**.
 
@@ -87,7 +87,7 @@ Because the AWS Network Firewall did not see both directions of the TCP session,
 
 ---
 
-## 🔄 Understanding Symmetric vs. Asymmetric Routing
+## Understanding Symmetric vs. Asymmetric Routing
 
 **Symmetric routing** means that both the outbound and return traffic for a given session follow the **exact same path**, ensuring that all packets belonging to a single connection flow through the same firewall (or firewall pair) in both directions.
 
@@ -135,7 +135,7 @@ With symmetric routing, both the forward and reverse paths for the TLS connectio
 
 ---
 
-## ✔️ The Solution
+## The Solution
 
 I fixed this by explicitly adding a route in the **public subnet’s (NAT subnet) route table**:
 
@@ -147,6 +147,6 @@ This crucial step forced \*\*return traffic from the NAT Gateway back to the pri
 
 ---
 
-## 💡 Key Takeaway
+## Key Takeaway
 
 When deploying AWS Network Firewall purely for egress filtering, **symmetric routing is critical**. Without it, your stateful rules will not function as intended — leading to either allowing traffic you expect to block or dropping sessions erratically due to incomplete session visibility. Always ensure both inbound and outbound traffic paths traverse your firewall.

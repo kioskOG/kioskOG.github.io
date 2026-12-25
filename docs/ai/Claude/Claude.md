@@ -5,7 +5,7 @@ parent: AI | Jatin Sharma
 nav_order: 3
 permalink: /docs/ai/Claude/
 hero_tag: Claude Code
-hero_title: 🤖 Claude Code
+hero_title: Claude Code
 hero_intro: '<p>Complete guides and workflows for Claude Code — setup, slash commands, free model providers via OpenRouter, and advanced context window management.</p>'
 nav_buttons:
 - href: /docs/ai/

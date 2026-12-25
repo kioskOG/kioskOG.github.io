@@ -19,7 +19,7 @@ timestamp: '2026-04-17T09:40:40Z'
 
 Networking · Kubernetes
 
-# 🧭 NGINX Ingress Routing (urlshortner) — Practical Examples
+# NGINX Ingress Routing (urlshortner) — Practical Examples
 
 Explore routing with NGINX Ingress on EKS: basic, path, host, wildcard, regex, and canary. Includes copy‑paste manifests and Route 53 tips.
 

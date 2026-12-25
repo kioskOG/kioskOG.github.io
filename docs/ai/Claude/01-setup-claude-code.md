@@ -23,7 +23,7 @@ This guide walks you through installing Claude Code, setting up the project we'l
 
 ---
 
-## 🧩 What is Claude Code?
+## What is Claude Code?
 
 Claude Code is a terminal-based AI coding agent built by Anthropic. Unlike Copilot or Cursor, Claude Code doesn't just complete lines — it **reads your entire project**, understands the codebase, and executes multi-step tasks autonomously using tools like file editing, Bash execution, and web search.
 
@@ -32,7 +32,7 @@ Claude Code is a terminal-based AI coding agent built by Anthropic. Unlike Copil
 
 ---
 
-## 💳 Pricing — What You Need to Know
+## Pricing — What You Need to Know
 
 Claude Code is **paid software**. It uses Anthropic's proprietary models (Sonnet, Opus, Haiku) under the hood.
 
@@ -47,7 +47,7 @@ Claude Code is **paid software**. It uses Anthropic's proprietary models (Sonnet
 
 ---
 
-## 🚀 Step 1 — Create a Claude Account & Subscribe
+## Step 1 — Create a Claude Account & Subscribe
 
 Before installing Claude Code, you need an active Anthropic account with an upgraded plan.
 
@@ -60,7 +60,7 @@ Once subscribed, you're authorized to use Claude Code.
 
 ---
 
-## 📦 Step 2 — Install Claude Code
+## Step 2 — Install Claude Code
 
 Installation is a single command. Open your Terminal (macOS/Linux) or Command Prompt (Windows):
 
@@ -83,7 +83,7 @@ claude --version
 
 ---
 
-## ▶️ Step 3 — Run Claude Code
+## Step 3 — Run Claude Code
 
 Navigate to any directory and run:
 
@@ -104,7 +104,7 @@ If prompted to log in, you'll be redirected to your browser to **Authorize** you
 
 ---
 
-## 🗂️ Step 4 — Set Up the Project
+## Step 4 — Set Up the Project
 
 We'll work on a pre-built Flask project called **Spendly** — a personal expense tracker. This simulates a real-world scenario where you join a project with an existing codebase.
 
@@ -151,7 +151,7 @@ You should see the **Spendly home page** with a landing page, registration UI, a
 
 ---
 
-## 🤖 Step 6 — Explore Claude's Project Understanding
+## Step 6 — Explore Claude's Project Understanding
 
 One of Claude Code's most powerful features is its ability to understand an entire codebase instantly. Ask Claude these three questions whenever you start a new project:
 
@@ -190,7 +190,7 @@ Claude returns a detailed file hierarchy — folders, their purpose, key files, 
 
 ---
 
-## 🐙 Step 7 — Push to GitHub
+## Step 7 — Push to GitHub
 
 Every feature we build will be committed and pushed to GitHub. This also prepares us for deployment later.
 
@@ -291,7 +291,7 @@ Search YouTube for setup guides for each of these.
 
 ---
 
-## ✅ Summary — Your Setup is Complete
+## Summary — Your Setup is Complete
 
 Here's what you've accomplished:
 

@@ -16,11 +16,11 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 📈 Docker-Based Monitoring Setup with Prometheus, Grafana, and cAdvisor
+# Docker-Based Monitoring Setup with Prometheus, Grafana, and cAdvisor
 
 ---
 
-## 🔧 Step 1: Create Docker Network
+## Step 1: Create Docker Network
 
 ```bash
 docker network create monitoring
@@ -28,7 +28,7 @@ docker network create monitoring
 
 ---
 
-## 📝 prometheus.yml
+## prometheus.yml
 
 ```yaml
 global:
@@ -48,7 +48,7 @@ scrape_configs:
 
 ---
 
-## 📝 grafana-datasources.yml
+## grafana-datasources.yml
 
 ```yaml
 apiVersion: 1
@@ -66,7 +66,7 @@ datasources:
 
 ---
 
-## 🐳 docker-compose.yml
+## docker-compose.yml
 
 ```yaml
 version: '3'
@@ -127,7 +127,7 @@ networks:
 
 ---
 
-## 🚀 Run the Monitoring Stack
+## Run the Monitoring Stack
 
 ```bash
 docker compose up -d
@@ -137,7 +137,7 @@ docker compose logs -f
 
 ---
 
-## ❓ FAQs
+## FAQs
 
 ### What are the system requirements for running Prometheus and Grafana on Docker?
 

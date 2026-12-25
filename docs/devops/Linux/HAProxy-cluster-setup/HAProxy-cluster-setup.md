@@ -19,7 +19,7 @@ timestamp: '2026-04-16T18:17:09Z'
 ---
 
 
-# 🔁 High Availability HAProxy Failover Setup with Keepalived and AWS Elastic IP
+# High Availability HAProxy Failover Setup with Keepalived and AWS Elastic IP
 
 This guide outlines a **production-grade Active-Standby failover setup** using **HAProxy**, **Keepalived**, and **AWS Elastic IP reassignment**, ensuring high availability without external load balancers.
 
@@ -43,7 +43,7 @@ Therefore, the application that was listening on the VIP associated with the sec
 
 ---
 
-## 📦 Components Used
+## Components Used
 
 * **HAProxy** – TCP Load Balancer for PostgreSQL
 * **Keepalived** – Health checking and VIP failover daemon
@@ -75,7 +75,7 @@ Therefore, the application that was listening on the VIP associated with the sec
 
 ---
 
-## 🛠️ Packages to Install (on both HAProxy nodes)
+## Packages to Install (on both HAProxy nodes)
 
 ```bash
 apt install haproxy keepalived psmisc unzip -y
@@ -89,7 +89,7 @@ sudo ./aws/install
 
 ---
 
-## 🛡️ AWS IAM Instance Profile
+## AWS IAM Instance Profile
 
 ### IAM Trust Policy
 
@@ -121,7 +121,7 @@ Attach the **AmazonEC2FullAccess** policy for now (use a restricted policy in pr
 {: .note}
 > I have used this below haproxy config because i have setup this haproxy for my [HA Postges Setup using Patroni](https://kioskog.github.io/docs/devops/Linux/Postgresql/SETTING-UP-A-POSTGRESQL-HA-CLUSTER/)
 
-## 🧠 HAProxy Configuration (`/etc/haproxy/haproxy.cfg`)
+## HAProxy Configuration (`/etc/haproxy/haproxy.cfg`)
 *(Identical config on both nodes)*
 
 ```conf
@@ -152,7 +152,7 @@ listen postgres
 
 ---
 
-## 🧪 Health Check Script (`/usr/local/bin/check-haproxy.sh`)
+## Health Check Script (`/usr/local/bin/check-haproxy.sh`)
 
 ```bash
 #!/bin/bash
@@ -166,7 +166,7 @@ fi
 
 ---
 
-## 🔄 Failover Script (`/usr/local/bin/ip-failover.sh`)
+## Failover Script (`/usr/local/bin/ip-failover.sh`)
 
 ```bash
 #!/bin/bash
@@ -229,7 +229,7 @@ chown root:root /usr/local/bin/ip-failover.sh
 
 ---
 
-## ⚙️ Keepalived Configuration (`/etc/keepalived/keepalived.conf`)
+## Keepalived Configuration (`/etc/keepalived/keepalived.conf`)
 
 ```conf
 global_defs {
@@ -278,7 +278,7 @@ vrrp_instance haproxy-vip {
 ## Node-2
 
 
-## 🧠 HAProxy Configuration (`/etc/haproxy/haproxy.cfg`)
+## HAProxy Configuration (`/etc/haproxy/haproxy.cfg`)
 
 ```conf
 global
@@ -308,7 +308,7 @@ listen postgres
 
 ---
 
-## 🧪 Health Check Script (`/usr/local/bin/check-haproxy.sh`)
+## Health Check Script (`/usr/local/bin/check-haproxy.sh`)
 
 ```bash
 #!/bin/bash
@@ -322,7 +322,7 @@ fi
 
 ---
 
-## 🔄 Failover Script (`/usr/local/bin/ip-failover.sh`)
+## Failover Script (`/usr/local/bin/ip-failover.sh`)
 
 ```bash
 #!/bin/bash
@@ -385,7 +385,7 @@ chown root:root /usr/local/bin/ip-failover.sh
 
 ---
 
-## ⚙️ Keepalived Configuration (`/etc/keepalived/keepalived.conf`)
+## Keepalived Configuration (`/etc/keepalived/keepalived.conf`)
 
 ```conf
 global_defs {
@@ -430,7 +430,7 @@ vrrp_instance haproxy-vip {
 ```
 
 ---
-## ✅ systemd Timer & Service
+## systemd Timer & Service
 
 >> ✅ systemd Service
 
@@ -477,7 +477,7 @@ systemctl list-timers ip-failover.timer
 ---
 
 
-## ✅ Final Checks
+## Final Checks
 
 * [x] Ensure scripts are **executable**: `chmod +x /usr/local/bin/*.sh`
 * [x] Ensure `aws` CLI has permissions via IAM Role (for ENI reassignment)
@@ -486,7 +486,7 @@ systemctl list-timers ip-failover.timer
 
 ---
 
-## 🧪 Test Failover
+## Test Failover
 
 ```bash
 # when you use this command to kill the haproxy, then you have to restart the keepalived service.
