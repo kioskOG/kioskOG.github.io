@@ -16,13 +16,13 @@ tags:
 timestamp: '2026-06-15T10:19:56Z'
 --- -->
 
-# 🛠️ Implementation: SAP HANA PCE Access via GCP (Solution 2)
+# Implementation: SAP HANA PCE Access via GCP (Solution 2)
 
 This document captures the **practical implementation** of Solution 2 for accessing SAP HANA Private Cloud Edition (PCE) securely using a VPN and DNS system hosted on the xxxxx GCP Project.
 
 ---
 
-## 📌 Overview
+## Overview
 
 This section briefly outlines what was built:
 
@@ -33,7 +33,7 @@ This section briefly outlines what was built:
 
 ---
 
-## 📁 GCP Project Setup
+## GCP Project Setup
 
 ```yaml
 GCP Project Name: sap-hana
@@ -57,7 +57,7 @@ Subnets:
 
 ---
 
-## 🔄 VPC Peering
+## VPC Peering
 
 ### VPC-Peering Configuration
 ```yaml
@@ -126,7 +126,7 @@ Ports on demand:
 
 ---
 
-## 📡 DNS Setup (Bind9)
+## DNS Setup (Bind9)
 
 ### GCP CloudDNS Config
 
@@ -216,7 +216,7 @@ nc -vz 10.60.0.13 53
 
 ---
 
-## 🌐 VPN Deployment (NetBird)
+## VPN Deployment (NetBird)
 
 ### VPN Server
 ```yaml
@@ -303,7 +303,7 @@ docker ps
 
 ---
 
-## 👥 User Access Flow
+## User Access Flow
 ### Office/Remote Users
 - Install VPN client (NetBird)
 - Connect to VPN from corporate/personal network
@@ -314,7 +314,7 @@ docker ps
 
 ---
 
-## 🧪 Validation Checklist
+## Validation Checklist
 
 | Test Case                            | Result (✅/❌) | Notes                         |
 |-------------------------------------|---------------|-------------------------------|
@@ -355,7 +355,7 @@ netbird up --management-url https://abc.example.com --admin-url https://abc.exam
 
 ---
 
-## 📬 Contacts
+## Contacts
 - Project Owner: <name/email>
 - VPN Access Request: [VPN Endpoint](https://abc.example.com/peers)
                       [Zitadel Endpoint](https://abc.example.com/ui/console)

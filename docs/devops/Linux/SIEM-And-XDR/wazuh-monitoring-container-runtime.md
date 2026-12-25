@@ -19,12 +19,12 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-## Objective  
+## Objective
 Learn how to monitor Docker container runtime logs on Linux endpoints using Wazuh to detect web attacks and other suspicious activity.
 
 ---
 
-## Overview  
+## Overview
 Docker container runtime logs are stored at:  
 `/var/lib/docker/containers/<CONTAINER_ID>/<CONTAINER_ID>-json.log`  
 
@@ -32,9 +32,9 @@ This guide demonstrates monitoring runtime logs of a web container using Wazuh t
 
 ---
 
-## Step 1: Wazuh Agent Configuration  
+## Step 1: Wazuh Agent Configuration
 
-### 1.1 **Configure Wazuh Agent to Monitor Logs**  
+### 1.1 **Configure Wazuh Agent to Monitor Logs**
    Edit the Wazuh agent configuration file at `/var/ossec/etc/ossec.conf` and add the following:
 
    ```xml

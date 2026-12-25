@@ -44,7 +44,7 @@ Serverless computing allows applications to run without the need to manage infra
    - Knative Serving allows applications to handle HTTP requests efficiently with autoscaling and scale-to-zero capabilities.
    - It provides features like traffic splitting, revision management, and service discovery for deploying and managing applications.
 
-## 📚 Knative Guides in this Series
+## Knative Guides in this Series
 
 Explore the deep dives and practical walkthroughs in this Knative series:
 

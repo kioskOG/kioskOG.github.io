@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 4
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/nvidia-ai-software-stack-explained/
+image: /docs/ai/AI-Infra/assets/nvidia-ai-software-stack.jpg
 description: A plain-English guide to the NVIDIA AI software stack — CUDA, cuDNN, NCCL, TensorRT, TensorRT-LLM, Triton, Dynamo, NIM, NeMo, RAPIDS, DALI, NGC, and industry SDKs like Omniverse, DeepStream, Metropolis, Isaac, Morpheus, DRIVE, Merlin, Riva, Clara, and BioNeMo.
 type: concept
 tags:

@@ -16,7 +16,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🔐 Vault Docker Setup along with Basics of vault & Dynamic creds generate for mysql(RDS) 🔐
+# Vault Docker Setup along with Basics of vault & Dynamic creds generate for mysql(RDS)
 
 ## What is Vault?
 Secure, store, and tightly control access to tokens, passwords, certificates, encryption keys for protecting secrets, and other sensitive data using a UI, CLI, or HTTP API.
@@ -25,13 +25,13 @@ Secure, store, and tightly control access to tokens, passwords, certificates, en
 
 ---
 
-## 🚀 Vault setup with http using docker
+## Vault setup with http using docker
 
-### 📋 Prerequisites
+### Prerequisites
 - **Docker** and **Docker Compose** installed.
 - Basic understanding of Docker commands.
 
-### 1️⃣ docker-compose file.
+### 1⃣ docker-compose file.
 
 ```yaml
   version: '3.3'
@@ -58,7 +58,7 @@ Secure, store, and tightly control access to tokens, passwords, certificates, en
         - IPC_LOCK
       entrypoint: vault server -config /vault/config/config.hcl
 ```
-### 2️⃣ /config/config.hcl
+### 2⃣ /config/config.hcl
 ```hcl
     ui = true
     disable_mlock = "true"
@@ -77,13 +77,13 @@ Secure, store, and tightly control access to tokens, passwords, certificates, en
     cluster_addr = "http://vault-poc.dev.linuxforall.in:8201"
 ```
 
-### 3️⃣ Start docker compose & exec into container
+### 3⃣ Start docker compose & exec into container
 ```bash
 docker-compose up -d
 docker exec -it vault-new /bin/sh
 ```
 
-### 4️⃣ Once logged into the vault container, Initialize vault
+### 4⃣ Once logged into the vault container, Initialize vault
 ```bash
 vault operator init
 ```
@@ -93,13 +93,13 @@ vault operator init
 
 ![vault-operator-init](images/vault-operator-init.png)
 
-### 5️⃣ While still in the vault container, execute the command below thrice with any of the 3 unseal keys. Please observe the below logs
+### 5⃣ While still in the vault container, execute the command below thrice with any of the 3 unseal keys. Please observe the below logs
 ```bash
 vault operator unseal
 ```
 ![vault-operator-unseal](images/vault-operator-unseal.png)
 
-### 6️⃣ Exit the docker-container and install vault CLI if not done already in local system
+### 6⃣ Exit the docker-container and install vault CLI if not done already in local system
 ```bash
 
 sudo apt update && sudo apt install gpg wget
@@ -109,20 +109,20 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashi
 sudo apt update && sudo apt install vault
 ```
 
-### 7️⃣ For the login you will need to export the Vault adress and use the root token from the above steps
+### 7⃣ For the login you will need to export the Vault adress and use the root token from the above steps
 ```bash
 export VAULT_ADDR="http://vault-poc.dev.linuxforall.in:8200"
 ```
 
-### 8️⃣ vault login
+### 8⃣ vault login
 ```bash
 vault login
 ```
 
 
-# 🔐 Vault setup with https using docker
+# Vault setup with https using docker
 
-### 1️⃣ docker-compose file.
+### 1⃣ docker-compose file.
 
 ```yaml
 version: '3.3'
@@ -151,7 +151,7 @@ services:
     entrypoint: vault server -config /vault/config/config.hcl
 ```
 
-### 2️⃣ config/config.hcl
+### 2⃣ config/config.hcl
 
 ```yaml
 ui = true
@@ -172,13 +172,13 @@ listener "tcp" {
 api_addr = "https://vault2-poc.dev.linuxforall.in:8300"
 cluster_addr = "https://vault2-poc.dev.linuxforall.in:8301"
 ```
-### 3️⃣ Start docker compose & exec into container
+### 3⃣ Start docker compose & exec into container
 ```bash
 docker-compose up -d
 docker exec -it vault-new /bin/sh
 ```
 
-### 4️⃣ Notes for HTTPS Setup
+### 4⃣ Notes for HTTPS Setup
 
 {: .note}
 > Follow the same steps as the HTTP setup for the remaining configuration.**
@@ -196,7 +196,7 @@ Get "https://vault2-poc.dev.linuxforall.in:8300/v1/sys/seal-status": tls: failed
 ```
 
 
-# 📚 Some Basics of Hashicorp Vault
+# Some Basics of Hashicorp Vault
 
 # Vault: Read, List, Write, and Delete Secrets
 
@@ -204,7 +204,7 @@ This guide covers the fundamental operations for managing secrets in Vault, incl
 
 ---
 
-## 📌 Enable a Secret Engine
+## Enable a Secret Engine
 
 To use a new path in Vault, you must enable it under a secret engine:
 
@@ -212,7 +212,7 @@ To use a new path in Vault, you must enable it under a secret engine:
 vault secrets enable -path=my kv
 ```
 
-### ✏️ Write Secrets
+### Write Secrets
 > Store a key-value pair in Vault:
 ```shell
 vault kv put my/path key-1=value-1
@@ -243,7 +243,7 @@ vault kv delete my/path
 ```
 
 
-# 📋 Examples
+# Examples
 * 1️⃣ Create or Update a Secret
 > Add or update the key `foo` in the secret mount with the value bar=baz:
 ```shell
@@ -269,7 +269,7 @@ vault kv metadata get -mount=secret foo
 ```
 
 
-## 🔐 Vault Secret Engine Operations
+## Vault Secret Engine Operations
 * 1️⃣ List Secret Engines
 ```shell
 vault secrets list
@@ -287,7 +287,7 @@ vault secrets enable -path=aws aws
 vault secrets disable aws
 ```
 
-#### 🎉 You're All Set!
+#### You're All Set!
 > You now know how to enable secret engines, write, read, list, and delete secrets in Vault. Use these commands to manage secrets securely and effectively. 🏆
 
 
@@ -329,7 +329,7 @@ vault write database/roles/readonly \
     default_ttl="1h" \
     max_ttl="24h"
 ```
-### Read database config & roles details about 
+### Read database config & roles details about
 ```shell
 vault read database/config/iamrds
 vault read database/roles/readonly

@@ -28,7 +28,7 @@ Managing the context window effectively is one of the most critical skills for w
 
 ---
 
-## 🧠 What is Context in Programming?
+## What is Context in Programming?
 
 In day-to-day software development, **context** is the complete set of background information and artifacts required to understand a problem and implement the correct solution.
 
@@ -45,7 +45,7 @@ Without context, neither a human engineer nor an AI tool can write correct, reli
 
 ---
 
-## 🪟 What is a Context Window?
+## What is a Context Window?
 
 > **A context window is the maximum amount of information (measured in tokens) that an LLM like Claude can see, hold in working memory, and process at one time while generating a response.**
 
@@ -67,7 +67,7 @@ If your codebase or conversation exceeds this window, the model cannot access ea
 
 ---
 
-## 📏 Claude Code's Context Window Capacity
+## Claude Code's Context Window Capacity
 
 Here are the key dimensions of Claude Code's context window:
 
@@ -78,7 +78,7 @@ Here are the key dimensions of Claude Code's context window:
 
 ---
 
-## 📈 The Compounding Token Multiplier
+## The Compounding Token Multiplier
 
 Because LLMs are fundamentally **stateless**, Claude Code has no persistent memory between turns. To maintain continuity, **the entire conversation history is re-sent as input with every new prompt**.
 
@@ -113,7 +113,7 @@ Developing multiple features in one single session causes exponential context co
 
 ---
 
-## 🔍 Internal Breakdown of the 200K Context Window
+## Internal Breakdown of the 200K Context Window
 
 While Claude Sonnet offers a 200K token context window, only about **~150K tokens are directly available for your active work**. The rest is reserved for system internals.
 
@@ -160,7 +160,7 @@ This displays the exact token distribution across system prompts, tool schemas, 
 
 ---
 
-## 💡 Why Context Window Management Matters
+## Why Context Window Management Matters
 
 1. **Cost Optimization:** Claude Code usage is billed per token. A bloated context window resends thousands of unnecessary tokens with every prompt, significantly increasing costs.
 2. **Workflow Modularity:** Maintaining short, focused sessions enforces clean git commits and clear architectural separation.
@@ -168,7 +168,7 @@ This displays the exact token distribution across system prompts, tool schemas, 
 
 ---
 
-## 🛠️ Strategies to Manage and Recover Context
+## Strategies to Manage and Recover Context
 
 ### 1. Auto-Compaction (Built-In)
 
@@ -243,7 +243,7 @@ Files matching `.claudeignore` rules will not be read into Claude's context wind
 
 ---
 
-## 💻 Terminal vs. GUI Access Modes
+## Terminal vs. GUI Access Modes
 
 Claude Code can be accessed via the terminal, the Claude desktop app, or the VS Code GUI extension. 
 
@@ -255,7 +255,7 @@ While GUI extensions offer visual diffs, the **terminal remains the native, powe
 
 ---
 
-## ✅ Best Practices Checklist
+## Best Practices Checklist
 
 | Best Practice | Description |
 |---|---|
@@ -268,7 +268,7 @@ While GUI extensions offer visual diffs, the **terminal remains the native, powe
 
 ---
 
-## 🔥 Key Takeaway
+## Key Takeaway
 
 {: .note}
 > **Treat context like RAM.** Keep it lean, monitor it with `/context`, compact it proactively with `/compact`, and start fresh sessions per feature to keep Claude Code fast, accurate, and cost-effective.

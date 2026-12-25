@@ -20,7 +20,7 @@ Slash Commands are one of Claude Code's most powerful features — and one of th
 
 ---
 
-## 🤔 What are Slash Commands?
+## What are Slash Commands?
 
 > **Slash Commands are shortcuts you type inside a Claude Code session, starting with `/`, that trigger a specific predefined action or workflow instantly — without writing a full prompt.**
 
@@ -34,7 +34,7 @@ The result is Slash Commands — you type one word, and an entire workflow execu
 
 ---
 
-## 🗂️ Types of Slash Commands
+## Types of Slash Commands
 
 There are two categories:
 
@@ -47,7 +47,7 @@ Custom commands are perfect for project-specific repetitive workflows — for ex
 
 ---
 
-## 💡 You've Already Used One
+## You've Already Used One
 
 Even if this is your first time hearing the term, you used a Slash Command in the previous video.
 
@@ -61,7 +61,7 @@ That's a Slash Command. Instead of prompting *"Please end this session"*, Claude
 
 ---
 
-## 📋 Sessions — The Foundation
+## Sessions — The Foundation
 
 Before diving deeper into commands, you need to understand **sessions** — because most Slash Commands revolve around them.
 
@@ -87,7 +87,7 @@ Sessions are **automatically saved** to disk and can be resumed at any time, eve
 
 ---
 
-### ▶️ Resuming Old Sessions
+### Resuming Old Sessions
 
 ```bash
 claude -r
@@ -95,7 +95,7 @@ claude -r
 
 This opens a list of all your previous sessions. Select one to resume it exactly where you left off — Claude remembers everything.
 
-### 🔀 Switching Mid-Session
+### Switching Mid-Session
 
 If you're already inside a session and want to jump to a different one:
 
@@ -107,7 +107,7 @@ Claude shows your session list and lets you switch without exiting.
 
 ---
 
-## ✅ Best Practices for Sessions
+## Best Practices for Sessions
 
 {: .important}
 > **One session = One task.** This is the golden rule. Mixing multiple features in one session pollutes the context and degrades Claude's focus.
@@ -125,7 +125,7 @@ Close each session when the feature is done. Start fresh for the next one.
 
 ---
 
-### 🏷️ Rename Sessions Immediately
+### Rename Sessions Immediately
 
 When Claude starts a new session, it auto-names it based on your first prompt — which is usually ugly and unhelpful.
 
@@ -139,7 +139,7 @@ Now when you run `claude -r`, you'll see a clean, meaningful list instead of aut
 
 ---
 
-### 💾 Commit at Milestones
+### Commit at Milestones
 
 Every time you complete a meaningful step inside a session, create a Git commit. This gives you checkpoints to roll back to if something goes wrong.
 
@@ -148,9 +148,9 @@ Every time you complete a meaningful step inside a session, create a Git commit.
 
 ---
 
-## 📎 Command Reference
+## Command Reference
 
-### 🔤 `/btw` — Ask a Side Question
+### `/btw` — Ask a Side Question
 
 This is one of the most underrated commands. Suppose Claude is building your Login feature and you suddenly wonder:
 
@@ -171,7 +171,7 @@ Claude answers the question **outside** the session context. After reading it, p
 
 ---
 
-### 📤 `/export` — Save a Conversation
+### `/export` — Save a Conversation
 
 Before making large refactoring changes, export your conversation as a backup:
 
@@ -187,7 +187,7 @@ Read session-backup.md to understand the login feature we built.
 
 ---
 
-### 🔁 `/logout` and `/login`
+### `/logout` and `/login`
 
 ```
 /logout    ← Signs out of Claude Code
@@ -203,7 +203,7 @@ After `/logout`, restarting Claude walks you through theme selection → login m
 
 ---
 
-## 🤖 Claude Models — Choosing the Right One
+## Claude Models — Choosing the Right One
 
 Claude Code uses Anthropic's three models, each designed for different use cases:
 
@@ -226,7 +226,7 @@ This workflow gives you the best results at the lowest token cost. We'll follow 
 
 ---
 
-### 🔀 `/model` — Switch Models
+### `/model` — Switch Models
 
 ```
 /model
@@ -240,7 +240,7 @@ A selection menu appears. Choose:
 
 ---
 
-## 📊 Usage & Stats Commands
+## Usage & Stats Commands
 
 ### `/usage` — Token Consumption
 
@@ -317,7 +317,7 @@ Generates a detailed **HTML report** analyzing:
 
 ---
 
-## ⚙️ Configuration Commands
+## Configuration Commands
 
 ### `/config` — Settings Panel
 
@@ -337,7 +337,7 @@ Opens Claude Code's settings. Key options include:
 
 ---
 
-### 🔐 `/permissions` — Tool Access Control
+### `/permissions` — Tool Access Control
 
 Claude Code is an AI agent backed by tools:
 
@@ -380,7 +380,7 @@ You can scope permissions to:
 
 ---
 
-### 🎨 `/theme` — Appearance
+### `/theme` — Appearance
 
 ```
 /theme
@@ -394,7 +394,7 @@ Switch between:
 
 ---
 
-### 🎙️ `/voice` — Voice Input Mode
+### `/voice` — Voice Input Mode
 
 ```
 /voice
@@ -410,7 +410,7 @@ Run `/voice` again to disable it.
 
 ---
 
-## 📋 Quick Reference — All Commands at a Glance
+## Quick Reference — All Commands at a Glance
 
 | Command | Category | What It Does |
 |---|---|---|
@@ -436,7 +436,7 @@ Run `/voice` again to disable it.
 
 ---
 
-## 🔥 One-Line Summary
+## One-Line Summary
 
 {: .note}
 > Slash Commands turn repeated, manual workflows into single keystrokes — keeping your context clean, your sessions organized, and your coding momentum unbroken.

@@ -12,7 +12,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🚀 How to Deploy Traefik Ingress Controller on Kubernetes using Helm with Prometheus & Grafana Integration.
+# How to Deploy Traefik Ingress Controller on Kubernetes using Helm with Prometheus & Grafana Integration.
 
 ## Table of Contents
 - [🚀 How to Deploy Traefik Ingress Controller on Kubernetes using Helm with Prometheus & Grafana Integration.](#-how-to-deploy-traefik-ingress-controller-on-kubernetes-using-helm-with-prometheus--grafana-integration)
@@ -64,26 +64,26 @@ timestamp: '2026-04-16T18:17:09Z'
 
 ## step 1
 
-### 1.1: 🌟 Create a new namespace called traefik
+### 1.1: Create a new namespace called traefik
 
 ```shell
 kubectl create ns traefik
 ```
 
-### 1.2: 🌟 Add Traefik Labs chart repository to Helm:
+### 1.2: Add Traefik Labs chart repository to Helm:
 
 ```shell
 helm repo add traefik https://traefik.github.io/charts
 ```
 
-### 1.3: 🌟 You can update & list the chart repository by running:
+### 1.3: You can update & list the chart repository by running:
 
 ```shell
 helm repo update
 helm repo list
 ```
 
-### 1.4: 🌟 And install it with the Helm command line:
+### 1.4: And install it with the Helm command line:
 
 ```shell
 helm install traefik traefik/traefik -n traefik
@@ -95,7 +95,7 @@ helm install traefik traefik/traefik -n traefik
 > Examples are provided [here](https://github.com/traefik/traefik-helm-chart/blob/master/EXAMPLES.md)
 
 
-### 🌟 Installing with Custom Values
+### Installing with Custom Values
 * You can set Traefik command line flags using `additionalArguments`. Example of installation with logging set to `DEBUG`:
 ```shell
 helm install --namespace=traefik-v2 \
@@ -112,7 +112,7 @@ helm install traefik traefik/traefik -f values.yaml -n traefik
 
 ![Traefik](images/traefik_deployed.png)
 
-### Step 2:🌟 Access Traefik dashboard without exposing it
+### Step 2:Access Traefik dashboard without exposing it
 ```plaintext
 This Chart does not expose the Traefik local dashboard by default.
 Enabling the API in production is not recommended, because it will expose all configuration elements, including sensitive data.

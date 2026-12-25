@@ -5,7 +5,7 @@ parent: AI | Jatin Sharma
 nav_order: 7
 permalink: /docs/ai/Exams-Prep/
 hero_tag: Exams Prep
-hero_title: 🎓 AI Certification Exam Prep
+hero_title: AI Certification Exam Prep
 hero_intro: '<p>Interactive study engines, practice banks, timed mock exams, memory hooks, and comprehensive curricula for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01).</p>'
 nav_buttons:
 - href: /docs/ai/
@@ -78,6 +78,23 @@ timestamp: '2026-10-31T12:00:00Z'
         <span class="tag">GPU Architectures</span>
         <span class="tag">InfiniBand</span>
         <span class="tag">Kubernetes</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="project-card card-gold reveal">
+    <div class="card-link">
+      <div class="project-head">
+        <h3 class="project-title">AWS AIF-C01 Practice Tests (192 Questions)</h3>
+        <a class="project-open" href="/docs/ai/Exams-Prep/aws-aif-c01-practice-tests/">Launch Tests <i class="fas fa-play" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Interactive AWS Certified AI Practitioner (v1.1) simulator with 192 curated questions weighted like the official 65Q/90min blueprint (20% AI/ML, 24% GenAI, 28% Foundation Models, 14% Responsible AI, 14% Security). Supports untimed practice mode, timed mocks, flagging, and browser-saved progress.</p>
+      <div class="tags">
+        <span class="tag">AWS</span>
+        <span class="tag">AIF-C01</span>
+        <span class="tag">192 Questions</span>
+        <span class="tag">65Q / 90min Mock</span>
+        <span class="tag">Timed &amp; Practice</span>
       </div>
     </div>
   </article>

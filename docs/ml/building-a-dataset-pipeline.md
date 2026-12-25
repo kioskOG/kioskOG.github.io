@@ -13,7 +13,7 @@ tags:
 timestamp: '2026-06-30T11:56:08Z'
 ---
 
-## 🏗️ Why Are We Building a Model from Scratch?
+## Why Are We Building a Model from Scratch?
 
 You might be wondering, if MLOps is about operations, why are we learning how to build a model?
 That's a fair question. Let me explain this with a DevOps example.
@@ -26,7 +26,7 @@ We are going to apply the same thinking to MLOps. You do not need to become a da
 
 ---
 
-## 🤖 About the Model
+## About the Model
 
 In this series, we will follow the full journey of a machine learning project:
 - From a local prototype
@@ -40,7 +40,7 @@ Because we already know the outcome for past employees (stayed vs. left), this i
 
 ---
 
-## 📊 Why Data Comes First
+## Why Data Comes First
 
 Before we train any ML model, the first thing we need is data. Everything else like training, tuning and deployment depends on this.
 
@@ -50,7 +50,7 @@ The data does not come from a single team or a single system. It is spread acros
 
 ---
 
-## 🗄️ Data Sources: Where the Data Lives
+## Data Sources: Where the Data Lives
 
 For an employee attrition model, data typically needs to be pulled from various enterprise systems. The data from these systems will be in different formats. For example, DOCS, SQL databases, XML exports, CSV dumps, JSON APIs, and more.
 
@@ -58,7 +58,7 @@ This is the core problem we need to solve. We need to unify the data from differ
 
 ---
 
-## 🛡️ PII Handling & Compliance
+## PII Handling & Compliance
 
 Before we even think about training a model, we must talk about compliance.
 If the data contains employees personal information (PII) like names, email addresses, or phone numbers, we cannot use it as is.
@@ -72,7 +72,7 @@ So here is what typically happens (it is mandatory):
 
 ---
 
-## 🔄 The Dataset Pipeline (ETL)
+## The Dataset Pipeline (ETL)
 
 When you work with large amounts of data, it is not possible to handle everything manually.
 So, once the data sources and compliance rules are clear, the Data Engineering team builds a dataset pipeline. This pipeline is commonly called ETL, which stands for Extract, Transform, and Load.
@@ -86,7 +86,7 @@ The ETL process involves orchestrating multiple tools: connectors, validators, t
 
 ---
 
-## 🛠️ Tools Used For the ETL Pipeline
+## Tools Used For the ETL Pipeline
 
 The following are the commonly used tools to build this kind of dataset pipeline:
 1. **Apache Airflow (Orchestration):** It schedules and coordinates all pipeline tasks as a DAG (Directed Acyclic Graph).
@@ -98,7 +98,7 @@ Each tool does one job well, and Airflow coordinates everything.
 
 ---
 
-## ⚙️ Example: Airflow DAG Tasks
+## Example: Airflow DAG Tasks
 
 In Airflow, each step runs as a task in a DAG.
 Each task is a step that runs in sequence (Like a CI/CD pipeline).
@@ -109,7 +109,7 @@ Each task in Airflow is independent and observable. Meaning if task 3 (validatio
 
 ---
 
-## 📉 Data Size: From Raw to Final CSV
+## Data Size: From Raw to Final CSV
 
 Let’s talk about data size. One of the most common questions is, how big is the data at each stage?
 
@@ -117,7 +117,7 @@ Let’s talk about data size. One of the most common questions is, how big is th
 
 ---
 
-## 👥 Who Does What?
+## Who Does What?
 
 Building the dataset pipeline is a collaborative effort between multiple teams:
 1. **Data Engineering:** Builds the ETL pipeline with connectors to HRMS, payroll APIs, and databases. Orchestrates with Airflow, transforms with Spark.
@@ -136,7 +136,7 @@ Here is what you would be responsible for as a DevOps/Platform engineer on this 
 
 ---
 
-## 🎯 Summary
+## Summary
 
 Building the dataset is the very first step in any MLOps workflow, and the most complex one.
 In a real-world enterprise setup, you are not just loading a CSV file. You pull data from multiple systems, handle compliance requirements, transform different formats, validate data quality, and finally produce a clean dataset that data scientists can trust.

@@ -12,7 +12,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🚀 Kubernetes backup with Velero
+# Kubernetes backup with Velero
 
 - [Overview](#overview)
 - [Create a identity providers for eks cluster](#1-create-a-identity-providers-for-eks-cluster)

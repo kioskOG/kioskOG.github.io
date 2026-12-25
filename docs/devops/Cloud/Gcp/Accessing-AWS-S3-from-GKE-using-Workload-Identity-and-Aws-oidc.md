@@ -19,13 +19,13 @@ timestamp: '2026-04-16T18:17:09Z'
 ---
 
 
-# ☁️ Accessing AWS Services from GKE using Workload Identity and AWS OIDC
+# Accessing AWS Services from GKE using Workload Identity and AWS OIDC
 
 > "We had a need to securely connect our GKE workloads to AWS Services without hardcoding credentials. This guide is a result of solving that challenge end-to-end."
 
 ---
 
-## 🧩 The Real-World Problem
+## The Real-World Problem
 
 In our hybrid cloud architecture, some services run on **Google Kubernetes Engine (GKE)**, but object storage like logs, exports, and backups reside in **AWS**. The challenge was: **How do we securely allow GKE pods to access AWS services like S3 without embedding AWS credentials?**
 
@@ -39,11 +39,11 @@ That's where **Workload Identity Federation** and **AWS Web Identity Token-based
 
 ---
 
-## ✅ Goal:
+## Goal:
 
 Allow a GKE workload (Pod) to authenticate to AWS IAM without hardcoded credentials, using OIDC federation & access AWS Services.
 
-## 🔧 Prerequisites
+## Prerequisites
 
 ### Step 1: Prerequisites
 
@@ -53,7 +53,7 @@ Allow a GKE workload (Pod) to authenticate to AWS IAM without hardcoded credenti
 
 ---
 
-## 🛠️ Implementation Steps
+## Implementation Steps
 
 ### Step 2: Create Kubernetes Service Account (KSA)
 
@@ -98,7 +98,7 @@ Allow a GKE workload (Pod) to authenticate to AWS IAM without hardcoded credenti
 
 ---
 
-## 🧪 Aftermath & Observations
+## Aftermath & Observations
 
 After deploying the pod, we ran into a few errors around token audience mismatch and missing IAM trust permissions. Once corrected:
 
@@ -116,9 +116,9 @@ This was **zero secrets** authentication working in production. 🎯
 
 ---
 
-## 🧰 See Full Implementation in Steps Below
+## See Full Implementation in Steps Below
 
-## ✅ Step 1: Verify Workload Identity on GKE Cluster
+## Step 1: Verify Workload Identity on GKE Cluster
 
 ```bash
 gcloud container clusters describe <CLUSTER_NAME> \
@@ -134,7 +134,7 @@ Expected Output:
 
 ---
 
-## ✅ Step 2: Create and Annotate GSA + KSA
+## Step 2: Create and Annotate GSA + KSA
 
 ### Create Kubernetes Namespace
 
@@ -180,7 +180,7 @@ kubectl apply -f gke-service-account.yaml
 
 ---
 
-## ✅ Step 3: Create AWS OIDC Provider Web Identity Federation
+## Step 3: Create AWS OIDC Provider Web Identity Federation
 
 ```bash
 GKE_OIDC_ISSUER_URI="https://container.googleapis.com/v1/projects/<PROJECT_ID>/locations/<CLUSTER_ZONE>/clusters/<CLUSTER_NAME>"
@@ -205,7 +205,7 @@ aws iam create-open-id-connect-provider \
 ```
 
 
-## ✅ Step 4: Now Create an AWS IAM Role & Configure it for Web Identity Federation
+## Step 4: Now Create an AWS IAM Role & Configure it for Web Identity Federation
 
 ### Create IAM Role Trust Policy:
 
@@ -247,7 +247,7 @@ aws iam create-open-id-connect-provider \
 
 ---
 
-## ✅ Step 4: Create Test Pod to Validate Access
+## Step 4: Create Test Pod to Validate Access
 
 ```bash
 vim aws-access-test.yaml
@@ -297,7 +297,7 @@ spec:
 
 ---
 
-## ✅ Step 5: Deploy and Verify
+## Step 5: Deploy and Verify
 
 ```bash
 kubectl apply -f aws-access-test.yaml
@@ -314,7 +314,7 @@ S3 list command completed. Pod will sleep now...
 
 ---
 
-## 🧪 Next: Deploy Python App Using boto3
+## Next: Deploy Python App Using boto3
 
 You can now deploy a custom app using the same token mechanism to use AWS services securely via IAM Role federation.
 
@@ -398,7 +398,7 @@ spec:
 ```
 
 
-## 🕵️‍♂️ Debugging Identity Token (JWT)
+## Debugging Identity Token (JWT)
 
 ### Where we got to know the *aud* & *sub* used in AWS IAM Role Trust Policy?
 

@@ -5,7 +5,7 @@ parent: AI | Jatin Sharma
 nav_order: 6
 permalink: /docs/ai/AI-Infra/
 hero_tag: AI Infrastructure
-hero_title: ⚡ AI Infrastructure
+hero_title: AI Infrastructure
 hero_intro: '<p>Plain-English guides to AI processors, storage, CUDA, GPU architecture, the NVIDIA software stack, AI data center networking, and cluster operations.</p>'
 nav_buttons:
 - href: /docs/ai/

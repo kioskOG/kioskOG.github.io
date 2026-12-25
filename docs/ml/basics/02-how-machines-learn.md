@@ -235,13 +235,13 @@ Notice what is happening here:
 
 ### Analyzing the Three Diagram Examples:
 
-#### 1. The Triangle [ ▲ ] $\longrightarrow$ Prediction: `triangle` (99% Confidence - Green)
+#### 1. The Triangle [ ] $\longrightarrow$ Prediction: `triangle` (99% Confidence - Green)
 - **Why?** The triangle in validation matches the triangles in the training set closely. The model recognized 3 straight lines and 3 sharp angles with almost total certainty.
 
-#### 2. The Tilted Square [ ◆ ] $\longrightarrow$ Prediction: `square` (65% Confidence - Amber)
+#### 2. The Tilted Square [ ] $\longrightarrow$ Prediction: `square` (65% Confidence - Amber)
 - **Why?** In the training data, squares were mostly upright. When shown a tilted square (diamond), the model still sees 4 equal straight sides and 4 right angles, but the rotation confuses it slightly. It correctly predicts `"square"`, but with lower confidence (65%).
 
-#### 3. The Plus Sign [ ✛ ] $\longrightarrow$ Prediction: `square` (17% Confidence - Red)
+#### 3. The Plus Sign [ ] $\longrightarrow$ Prediction: `square` (17% Confidence - Red)
 - **Why?** Look closely at the training dataset on the left: **there was never a plus sign in the training data!**
 - Because the model *must* pick from the classes it knows, it looks for the closest rough match (4 symmetrical arms resembles 4 corners) and weakly guesses `"square"` with a dismal **17% confidence**.
 - This is a critical lesson in machine learning: **A model only knows what you teach it.** When exposed to completely new concepts, it will make low-confidence guesses.

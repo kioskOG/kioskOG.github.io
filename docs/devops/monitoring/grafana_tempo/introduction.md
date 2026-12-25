@@ -17,22 +17,22 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 📌 Introduction to Distributed Tracing & Grafana Tempo
+# Introduction to Distributed Tracing & Grafana Tempo
 Grafana Tempo is an open-source, easy-to-use, and high-scale distributed tracing backend. Tempo lets you search for traces, generate metrics from spans, and link your tracing data with logs and metrics.
 
-## 1️⃣ What is Distributed Tracing?
+## 1⃣ What is Distributed Tracing?
 
-### 🔹 Problem Statement
+### Problem Statement
 * In modern `microservices` and `distributed systems`, requests flow across multiple services.
 * Traditional `logging & metrics` can show individual system health but fail to `track a request across multiple services`.
 * Without visibility, debugging `slow performance` or `failures` is difficult.
 
-### 🔹 Solution: Distributed Tracing
+### Solution: Distributed Tracing
 * Distributed tracing allows you to `track a request` as it travels through multiple microservices.
 * Each `unit of work` (API call, database query, etc.) is captured as a `span`.
 * These spans form a `trace`, giving a complete picture of request flow.
 
-### 🔹 Example:
+### Example:
 #### Imagine a shopping website:
 
 1. `User clicks "Buy"` → Request goes to API Gateway
@@ -44,9 +44,9 @@ Without tracing, debugging why `checkout is slow` would be a nightmare!
 With tracing, you can see which service is slow and fix it.
 
 
-## 2️⃣ Why Use Grafana Tempo?
+## 2⃣ Why Use Grafana Tempo?
 
-### 🔹 Existing Tracing Tools
+### Existing Tracing Tools
 
 * `Jaeger`: Open-source but requires `indexing` (which slows performance).
 
@@ -57,7 +57,7 @@ With tracing, you can see which service is slow and fix it.
 * `OpenTelemetry`: Open source, as well as vendor and tool-agnostic.
 
 
-### 🔹 Why Tempo?
+### Why Tempo?
 
 ✅ `Scalable & Lightweight` – Handles high-volume traces efficiently.
 
@@ -70,14 +70,14 @@ With tracing, you can see which service is slow and fix it.
 ✅ `Built for Grafana` – Seamless visualization in Grafana UI.
 
 
-### 3️⃣ Tempo Core Concepts
+### 3⃣ Tempo Core Concepts
 
-#### 🔹 `Tracing Components`
+#### `Tracing Components`
 1. `Trace` – A full journey of a request across services.
 2. `Span` – A single unit of work inside a trace (e.g., an HTTP request, DB query).
 3. `Context Propagation` – Passes tracing data across services.
 
-### 🔹 Example Trace Structure
+### Example Trace Structure
 
 ```bash
 Trace ID: 12345  
@@ -91,16 +91,16 @@ This shows that `Payment Service took 20ms` and `Inventory Service took 20ms`, w
 
 ---
 
-## 4️⃣ Tempo Architecture Overview
+## 4⃣ Tempo Architecture Overview
 
-### 🔹 How Tempo Works
+### How Tempo Works
 
 1. `Application emits traces` → Using OpenTelemetry SDKs.
 2. `Traces are sent to Tempo` → Collected using OpenTelemetry Collector.
 3. `Tempo stores traces` → In object storage like S3 or MinIO.
 4. `Grafana queries Tempo` → Visualizes traces in dashboards.
 
-## 🔹 Architecture Diagram
+## Architecture Diagram
 ```bash
 (Application) → (OpenTelemetry SDK) → (OTEL Collector) → (Tempo) → (Storage) → (Grafana)
 ```
@@ -113,7 +113,7 @@ This shows that `Payment Service took 20ms` and `Inventory Service took 20ms`, w
 
 ---
 
-## 5️⃣ Where Tempo Fits in the Observability Stack
+## 5⃣ Where Tempo Fits in the Observability Stack
 
 ### Observability has 3 pillars:
 

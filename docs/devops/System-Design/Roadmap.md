@@ -15,9 +15,9 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🛠️ System Design Learning Roadmap
+# System Design Learning Roadmap
 
-## 📘 Introduction
+## Introduction
 
 System design involves creating a detailed blueprint of a system's architecture, components, modules, interfaces, and data to fulfill specific requirements. It includes outlining a structured plan for building, implementing, and maintaining the system, ensuring it meets functional, technical, and business needs. This process addresses considerations of scalability, performance, security, and usability, aiming to develop an efficient and effective solution.
 
@@ -25,7 +25,7 @@ System design involves creating a detailed blueprint of a system's architecture,
 
 ---
 
-## 🧽 Roadmap Overview
+## Roadmap Overview
 
 1. **Foundational Concepts**
 2. **Core System Components**
@@ -35,7 +35,7 @@ System design involves creating a detailed blueprint of a system's architecture,
 
 ---
 
-# 📘 Study Timeline
+# Study Timeline
 
 | Week | Focus |
 |-----|--------------------------------------------|
@@ -48,115 +48,115 @@ System design involves creating a detailed blueprint of a system's architecture,
 
 ---
 
-## 1. 🧱 Foundational Concepts
+## 1. Foundational Concepts
 
-### 🔹 What is System Design?
+### What is System Design?
 - Purpose and importance of system design
 - High-level vs. low-level design
 
-### 🔹 Scalability
+### Scalability
 - Horizontal vs. vertical scaling
 - Load balancing strategies
 
-### 🔹 Reliability
+### Reliability
 - Fault tolerance
 - Redundancy and replication
 
-### 🔹 Availability
+### Availability
 - High availability strategies
 - Uptime planning
 
-### 🔹 Maintainability
+### Maintainability
 - Modular design
 - Code readability and documentation
 
-### 🔹 Performance
+### Performance
 - Latency vs. throughput
 - Optimization techniques
 
 ---
 
-## 2. 🧰 Core System Components
+## 2. Core System Components
 
-### 🔹 Databases
+### Databases
 - SQL vs. NoSQL
 - Indexing, partitioning, replication
 
-### 🔹 Caching
+### Caching
 - In-memory caches (Redis, Memcached)
 - Cache invalidation strategies
 
-### 🔹 Load Balancers
+### Load Balancers
 - Layer 4 vs. Layer 7
 - Health checks and failover
 
-### 🔹 Message Queues
+### Message Queues
 - Asynchronous processing (RabbitMQ, Kafka)
 - Delivery guarantees
 
-### 🔹 Content Delivery Networks (CDNs)
+### Content Delivery Networks (CDNs)
 - Edge caching
 - Latency reduction
 
-### 🔹 Proxies
+### Proxies
 - Forward and reverse proxies
 - Use cases
 
-### 🔹 Web Servers
+### Web Servers
 - HTTP request handling
 - Connection management
 
-### 🔹 Application Servers
+### Application Servers
 - Business logic handling
 
-### 🔹 Search Engines
+### Search Engines
 - Elasticsearch, Solr
 - Full-text search
 
-### 🔹 Logging and Monitoring
+### Logging and Monitoring
 - Centralized logging systems
 - Real-time monitoring and alerting
 
 ---
 
-## 3. 🚀 Advanced Topics
+## 3. Advanced Topics
 
-### 🔹 Microservices Architecture
+### Microservices Architecture
 - Service decomposition
 - Inter-service communication
 
-### 🔹 Event-Driven Architecture
+### Event-Driven Architecture
 - Event sourcing
 - CQRS
 
-### 🔹 API Design
+### API Design
 - RESTful APIs
 - GraphQL, gRPC
 
-### 🔹 Security
+### Security
 - Authentication and authorization
 - Data encryption
 
-### 🔹 Data Consistency
+### Data Consistency
 - Strong vs. eventual consistency
 
-### 🔹 Rate Limiting
+### Rate Limiting
 - Preventing abuse
 - Token bucket, leaky bucket algorithms
 
-### 🔹 CAP Theorem
+### CAP Theorem
 - Trade-offs analysis
 
-### 🔹 Database Sharding
+### Database Sharding
 - Horizontal partitioning
 
-### 🔹 Distributed Systems
+### Distributed Systems
 - Consensus algorithms (Paxos, Raft)
 - Handling failures
 
 ---
 
-## 4. 🧪 Practical Case Studies
+## 4. Practical Case Studies
 
 Design systems like:
 - TinyURL (URL Shortener)
@@ -169,7 +169,7 @@ Design systems like:
 
 ---
 
-## 5. 🌟 Interview Preparation
+## 5. Interview Preparation
 
 - Practice common system design problems
 - Mock interviews
@@ -177,7 +177,7 @@ Design systems like:
 
 ---
 
-# 📊 Goals By End of 3 Months
+# Goals By End of 3 Months
 - Master core design patterns and trade-offs.
 - Be interview-ready for System Design rounds.
 - Design production-ready systems confidently.
@@ -185,7 +185,7 @@ Design systems like:
 
 ---
 
-## 📚 Recommended Resources
+## Recommended Resources
 
 - [System Design Primer](https://github.com/donnemartin/system-design-primer)
 - [Designing Data-Intensive Applications](https://dataintensive.net/)
@@ -197,8 +197,8 @@ Design systems like:
 - [Awesome Scalability](https://github.com/binhnguyennus/awesome-scalability/blob/master/README.md)
 
 
-# 📚 Further Resources
+# Further Resources
 
 ---
 
-# Happy Learning! 🎓
+# Happy Learning!

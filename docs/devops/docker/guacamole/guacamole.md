@@ -20,7 +20,7 @@ This guide demonstrates how to deploy **Apache Guacamole**, **HAProxy**, and sup
 
 ---
 
-## 🧱 Architecture Overview
+## Architecture Overview
 
 ```
                     ┌────────────┐
@@ -36,7 +36,7 @@ This guide demonstrates how to deploy **Apache Guacamole**, **HAProxy**, and sup
 
 ---
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 haproxy/
@@ -56,9 +56,9 @@ haproxy/
 
 ---
 
-## 🛠️ Step-by-Step Setup
+## Step-by-Step Setup
 
-### 1. 🔐 Generate SSL Certificate
+### 1. Generate SSL Certificate
 
 ```bash
 mkdir haproxy
@@ -73,7 +73,7 @@ openssl req -x509 -nodes -newkey rsa:2048 \
 cat certs/haproxy.crt certs/haproxy.key > certs/haproxy.pem
 ```
 
-### 2. 🧪 Prepare PostgreSQL Init Script
+### 2. Prepare PostgreSQL Init Script
 
 ```bash
 mkdir -p init
@@ -87,7 +87,7 @@ ls -la initdb.sql
 
 ---
 
-## 📄 HAProxy Configuration (`haproxy.cfg`)
+## HAProxy Configuration (`haproxy.cfg`)
 
 ```bash
 # Global Settings
@@ -137,7 +137,7 @@ backend guacamole
 
 ---
 
-## 🐳 Docker Compose Setup (`docker-compose.yaml`)
+## Docker Compose Setup (`docker-compose.yaml`)
 
 > See full file in repository. Services include:
 
@@ -239,13 +239,13 @@ networks:
 
 ---
 
-### 3. 🚀 Launch All Services
+### 3. Launch All Services
 
 ```bash
 docker compose up --build -d
 ```
 
-### 4. 📜 View Logs
+### 4. View Logs
 
 ```bash
 docker compose logs haproxy -f
@@ -254,7 +254,7 @@ docker compose logs guacamole -f
 
 ---
 
-## 🔐 Guacamole with TOTP (2FA)
+## Guacamole with TOTP (2FA)
 
 Guacamole is configured with TOTP enabled using environment variables:
 
@@ -271,7 +271,7 @@ environment:
 
 ---
 
-## ✅ Accessing Services
+## Accessing Services
 
 * Guacamole: `https://guacamole.kioskog.example.com/guacamole/`
 * HAProxy stats: `http://guacamole.kioskog.example.com:8404/stats`
@@ -281,7 +281,7 @@ environment:
 > The database initialization scripts will have created a default administrative user called **guacadmin** with the password **guacadmin**. You should log in and change your password immediately.
 ---
 
-## 🧹 Clean Up
+## Clean Up
 
 ```bash
 docker compose down -v
@@ -289,7 +289,7 @@ docker compose down -v
 
 ---
 
-## 📘 Notes
+## Notes
 
 * The SSL certificate here is self-signed. Use Let's Encrypt or real certs in production.
 * Consider volume persistence for production DB/data durability.
@@ -297,7 +297,7 @@ docker compose down -v
 
 ---
 
-## 📎 References
+## References
 
 * [Guacamole Documentation](https://guacamole.apache.org/doc/gug/)
 * [HAProxy Configuration Manual](https://cbonte.github.io/haproxy-dconv/)

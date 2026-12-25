@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 2
 permalink: /docs/devops/kubernetes/
 hero_tag: Kubernetes
-hero_title: ☸️ Kubernetes Projects
+hero_title: Kubernetes Projects
 hero_intro: '<p>Orchestrating, scaling, and managing containerized applications at
   production scale. Covering EKS, Helm, CNI plugins, ingress controllers, autoscaling,
   and GitOps tooling.</p>
@@ -26,7 +26,7 @@ timestamp: '2026-06-02T18:19:29Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="k8s-guides">
-  <h2 id="k8s-guides">☸️ Core Platform</h2>
+  <h2 id="k8s-guides"><span class="ic-badge" aria-hidden="true"><i class="fas fa-dharmachakra"></i></span> Core Platform</h2>
 
   <article class="project-card card-teal reveal">
     <div class="card-link">
@@ -145,7 +145,7 @@ timestamp: '2026-06-02T18:19:29Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="k8s-ingress">
-  <h2 id="k8s-ingress">🔀 Ingress &amp; Networking</h2>
+  <h2 id="k8s-ingress"><span class="ic-badge" aria-hidden="true"><i class="fas fa-code-branch"></i></span> Ingress &amp; Networking</h2>
 
   <article class="project-card card-purple reveal">
     <div class="card-link">
@@ -198,7 +198,7 @@ timestamp: '2026-06-02T18:19:29Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="k8s-aws">
-  <h2 id="k8s-aws">☁️ AWS / EKS</h2>
+  <h2 id="k8s-aws"><span class="ic-badge" aria-hidden="true"><i class="fas fa-cloud"></i></span> AWS / EKS</h2>
 
   <article class="project-card card-orange reveal">
     <div class="card-link">

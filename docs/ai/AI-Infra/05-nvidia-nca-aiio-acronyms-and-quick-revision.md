@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 7
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/nvidia-nca-aiio-acronyms-and-quick-revision/
+image: /docs/ai/AI-Infra/assets/nvidia-ai-software-stack.jpg
 description: Complete acronym list and quick-revision scenario cheat sheet for the NVIDIA-Certified Associate AI Infrastructure and Operations (NCA-AIIO) exam, grouped by topic in plain English.
 type: concept
 tags:

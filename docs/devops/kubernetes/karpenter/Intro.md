@@ -97,7 +97,7 @@ Beyond just scaling, Karpenter also:
 
 ---
 
-## 📚 Karpenter Deep Dive Series
+## Karpenter Deep Dive Series
 
 Explore the hands-on guides for deploying, configuring, and monitoring Karpenter in production:
 

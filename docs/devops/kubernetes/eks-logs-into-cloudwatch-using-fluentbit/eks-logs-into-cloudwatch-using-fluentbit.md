@@ -19,13 +19,13 @@ tags:
 timestamp: '2026-04-17T09:40:40Z'
 ---
 
-# 📊 AWS CloudWatch Logging with Fluent Bit on Kubernetes
+# AWS CloudWatch Logging with Fluent Bit on Kubernetes
 
 This guide walks you through setting up \*\*Fluent Bit\*\* as a DaemonSet in your \*\*Amazon EKS cluster\*\* to send container, host, and dataplane logs to \*\*AWS CloudWatch Logs\*\*. This ensures robust observability for your Kubernetes workloads.
 
 ---
 
-## ✨ 1. Create Namespace: `amazon-cloudwatch`
+## 1. Create Namespace: `amazon-cloudwatch`
 
 First, we need to create a dedicated Kubernetes namespace for our CloudWatch logging components.
 
@@ -43,7 +43,7 @@ Apply this YAML using `kubectl apply -f <filename>` or directly with `kubectl cr
 
 ---
 
-## 📝 2. Create ConfigMap: `fluent-bit-cluster-info`
+## 2. Create ConfigMap: `fluent-bit-cluster-info`
 
 Next, we'll create a ConfigMap to store essential cluster-specific information that Fluent Bit will use.
 
@@ -67,11 +67,11 @@ kubectl create configmap fluent-bit-cluster-info \
 
 ---
 
-## 📦 3. Deploy Fluent Bit as a DaemonSet to Send Logs
+## 3. Deploy Fluent Bit as a DaemonSet to Send Logs
 
 To enable Fluent Bit to collect and send logs to CloudWatch, we need to set up appropriate IAM permissions and Kubernetes resources.
 
-### 🔑 IAM Role for Service Account (IRSA) Policy
+### IAM Role for Service Account (IRSA) Policy
 
 Create an IAM policy that allows Fluent Bit to write to CloudWatch Logs. This policy will be associated with a Kubernetes Service Account via \*\*IAM Roles for Service Accounts (IRSA)\*\*.
 
@@ -103,7 +103,7 @@ Create an IAM policy that allows Fluent Bit to write to CloudWatch Logs. This po
 
 Attach the necessary CloudWatch Logs write permissions to this IAM Role. For example, `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:PutLogEvents`, `logs:DescribeLogGroups`, `logs:DescribeLogStreams`.
 
-### ☸️ Kubernetes Manifests (ServiceAccount, ClusterRole, ConfigMap, DaemonSet)
+### Kubernetes Manifests (ServiceAccount, ClusterRole, ConfigMap, DaemonSet)
 
 Apply the following comprehensive YAML to create the Service Account, ClusterRole, ClusterRoleBinding, a detailed Fluent Bit configuration ConfigMap, and the Fluent Bit DaemonSet itself.
 
@@ -471,7 +471,7 @@ spec:
 
 ---
 
-## ✅ 4. Verify Fluent Bit Setup in CloudWatch
+## 4. Verify Fluent Bit Setup in CloudWatch
 
 Once you've applied the Kubernetes manifests, you can verify that Fluent Bit is successfully sending logs to CloudWatch Logs.
 

@@ -5,7 +5,7 @@ parent: Devops
 nav_order: 6
 permalink: /docs/devops/Cloud/
 hero_tag: Cloud
-hero_title: ☁️ Cloud Projects
+hero_title: Cloud Projects
 hero_intro: '<p>AWS, GCP, Oracle Cloud, and multi-cloud architecture patterns. IaC,
   cross-cloud identity, workload identity, VPC comparisons, and cost optimization
   guides.</p>
@@ -26,7 +26,7 @@ timestamp: '2026-06-30T11:56:08Z'
 ---
 
 <section class="projects-section reveal" aria-labelledby="cloud-gcp">
-  <h2 id="cloud-gcp">🌐 GCP Projects</h2>
+  <h2 id="cloud-gcp"><span class="ic-badge" aria-hidden="true"><i class="fas fa-globe"></i></span> GCP Projects</h2>
 
   <article class="project-card card-teal reveal">
     <div class="card-link">
@@ -80,7 +80,7 @@ timestamp: '2026-06-30T11:56:08Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="cloud-aws">
-  <h2 id="cloud-aws">☁️ AWS Projects</h2>
+  <h2 id="cloud-aws"><span class="ic-badge" aria-hidden="true"><i class="fas fa-cloud"></i></span> AWS Projects</h2>
 
   <article class="project-card card-orange reveal">
     <div class="card-link">
@@ -129,6 +129,28 @@ timestamp: '2026-06-30T11:56:08Z'
   <article class="project-card card-orange reveal">
     <div class="card-link">
       <div class="project-head">
+        <h3 class="project-title">AWS SSO (IAM Identity Center) CLI Guide</h3>
+        <a class="project-open" href="/docs/devops/Cloud/AWS/aws-sso-iam-identity-center-cli-guide/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Configure AWS SSO (IAM Identity Center) with AWS CLI v2, manage multi-account profiles, add a quick login alias, and verify your identity.</p>
+      <div class="tags"><span class="tag">AWS</span><span class="tag">SSO</span><span class="tag">IAM</span><span class="tag">CLI</span></div>
+    </div>
+  </article>
+
+  <article class="project-card card-orange reveal">
+    <div class="card-link">
+      <div class="project-head">
+        <h3 class="project-title">Cross-Account Subdomain Delegation (Route 53)</h3>
+        <a class="project-open" href="/docs/devops/Cloud/AWS/cross-account-subdomain-delegation-route-53/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Delegate dev, qa, and stage subdomains from a central parent AWS account to child accounts with Route 53 NS records.</p>
+      <div class="tags"><span class="tag">AWS</span><span class="tag">Route 53</span><span class="tag">DNS</span><span class="tag">Multi-Account</span></div>
+    </div>
+  </article>
+
+  <article class="project-card card-orange reveal">
+    <div class="card-link">
+      <div class="project-head">
         <h3 class="project-title">AWS DynamoDB Cross Account Glue Zero ETL Integration</h3>
         <a class="project-open" href="/docs/devops/Cloud/AWS/AWS-DynamoDB-Cross-Account-Glue-Zero-ETL-Integration/">View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
       </div>
@@ -140,7 +162,7 @@ timestamp: '2026-06-30T11:56:08Z'
 </section>
 
 <section class="projects-section reveal" aria-labelledby="cloud-iac">
-  <h2 id="cloud-iac">🛠️ IaC &amp; Multi-Cloud</h2>
+  <h2 id="cloud-iac"><span class="ic-badge" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></span> IaC &amp; Multi-Cloud</h2>
 
   <article class="project-card card-brown reveal">
     <div class="card-link">

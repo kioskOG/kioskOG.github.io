@@ -606,57 +606,118 @@
   }
 
   // =========================================================================
-  // 9. TEXT DECODE — letters scramble cleanly, then resolve into headline
+  // 9. TEXT DECODE — typographic scramble wave with accent edge & clean settle
   // =========================================================================
   function decodeHeadline(el) {
-    if (!el) return;
+    if (!el || el.dataset.tdRunning === '1') return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/+#';
-    // Walk text nodes so nested <em>, <br>, <span> markup stays intact
-    var nodes = [];
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    var n;
-    while ((n = walker.nextNode())) {
-      if (n.nodeValue && n.nodeValue.trim().length > 0) {
-        nodes.push({ node: n, target: n.nodeValue });
-      }
-    }
-    if (!nodes.length) return;
-    var total = nodes.reduce(function (sum, item) { return sum + item.target.length; }, 0);
-    var start = null;
-    var duration = 680;
+
+    var origHTML = el.innerHTML;
+    var origHeight = el.getBoundingClientRect().height;
+    el.dataset.tdRunning = '1';
+    el.style.minHeight = Math.ceil(origHeight) + 'px';
     el.classList.add('is-decoding');
+
+    var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·+';
+    var charSpans = [];
+
+    // Wrap every visible character inside a lightweight span while keeping <em>/<br> intact
+    function wrapTextNodes(parent) {
+      Array.from(parent.childNodes).forEach(function (node) {
+        if (node.nodeType === 3) {
+          var text = node.nodeValue;
+          if (!text || !text.trim()) return;
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < text.length; i++) {
+            var ch = text[i];
+            if (ch === ' ' || ch === '\n' || ch === '\t') {
+              frag.appendChild(document.createTextNode(ch));
+            } else {
+              var span = document.createElement('span');
+              span.className = 'td-ch td-pending';
+              span.dataset.target = ch;
+              // Match width closely during scramble so the headline never jumps
+              span.textContent = glyphs[(i * 7 + ch.charCodeAt(0)) % glyphs.length];
+              frag.appendChild(span);
+              charSpans.push(span);
+            }
+          }
+          parent.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && node.tagName !== 'BR') {
+          wrapTextNodes(node);
+        }
+      });
+    }
+
+    wrapTextNodes(el);
+    if (!charSpans.length) {
+      el.innerHTML = origHTML;
+      el.style.minHeight = '';
+      el.classList.remove('is-decoding');
+      delete el.dataset.tdRunning;
+      return;
+    }
+
+    var caret = document.createElement('span');
+    caret.className = 'td-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    charSpans[0].parentNode.insertBefore(caret, charSpans[0].nextSibling);
+
+    var total = charSpans.length;
+    var duration = 960;
+    var start = null;
+    var lastGlyphTick = 0;
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
 
     function frame(ts) {
       if (start === null) start = ts;
-      var progress = Math.min(1, (ts - start) / duration);
-      var resolved = Math.floor(progress * total);
-      var seen = 0;
+      var raw = Math.min(1, (ts - start) / duration);
+      var eased = easeOutCubic(raw);
+      var resolved = Math.floor(eased * total);
+      var shouldShuffle = ts - lastGlyphTick >= 42;
+      if (shouldShuffle) lastGlyphTick = ts;
 
-      nodes.forEach(function (item) {
-        var out = '';
-        var str = item.target;
-        for (var i = 0; i < str.length; i++) {
-          var ch = str[i];
-          if (ch === ' ' || ch === '\n' || ch === '\t' || seen < resolved) {
-            out += ch;
-          } else if (seen < resolved + 5) {
-            out += glyphs[(Math.floor(ts / 35) + i * 7 + seen * 3) % glyphs.length];
-          } else {
-            out += glyphs[(i * 11 + seen * 5) % glyphs.length];
+      for (var i = 0; i < total; i++) {
+        var sp = charSpans[i];
+        if (i < resolved) {
+          if (!sp.classList.contains('td-done')) {
+            sp.textContent = sp.dataset.target;
+            sp.className = 'td-ch td-done';
           }
-          seen++;
+        } else if (i < resolved + 3) {
+          if (shouldShuffle || !sp.classList.contains('td-active')) {
+            sp.textContent = glyphs[(Math.floor(ts / 40) + i * 5) % glyphs.length];
+          }
+          sp.className = 'td-ch td-active';
+        } else {
+          if (shouldShuffle && (i + Math.floor(ts / 120)) % 3 === 0) {
+            sp.textContent = glyphs[(Math.floor(ts / 90) + i * 11) % glyphs.length];
+          }
+          sp.className = 'td-ch td-pending';
         }
-        item.node.nodeValue = out;
-      });
+      }
 
-      if (progress < 1) {
+      // Ride caret smoothly right beside the leading edge of the wave
+      var anchorIdx = Math.min(total - 1, Math.max(0, resolved));
+      var anchor = charSpans[anchorIdx];
+      if (anchor && anchor.parentNode && caret.previousSibling !== anchor) {
+        anchor.parentNode.insertBefore(caret, anchor.nextSibling);
+      }
+
+      if (raw < 1) {
         requestAnimationFrame(frame);
       } else {
-        nodes.forEach(function (item) { item.node.nodeValue = item.target; });
+        // Restore exact clean original HTML (zero leftover spans / SEO intact)
+        el.innerHTML = origHTML;
+        el.style.minHeight = '';
         el.classList.remove('is-decoding');
+        delete el.dataset.tdRunning;
       }
     }
+
     requestAnimationFrame(frame);
   }
 
@@ -664,6 +725,183 @@
     var headline = document.querySelector('.bb-title, .ph-title');
     if (!headline) return;
     setTimeout(function () { decodeHeadline(headline); }, 180);
+  }
+
+  // =========================================================================
+  // 10. CONTINUE READING STRIP (homepage, reads existing ks_recent_docs)
+  // =========================================================================
+  function initContinueReading() {
+    var sec = document.getElementById('hm-continue');
+    var grid = document.getElementById('hm-continue-grid');
+    var clearBtn = document.getElementById('hm-continue-clear');
+    if (!sec || !grid) return;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    function render() {
+      var recents = [];
+      try { recents = JSON.parse(localStorage.getItem('ks_recent_docs') || '[]'); } catch (e) {}
+      if (!recents || !recents.length) {
+        sec.hidden = true;
+        grid.innerHTML = '';
+        return;
+      }
+      grid.innerHTML = recents.slice(0, 3).map(function (item) {
+        return (
+          '<a class="hm-continue-card" href="' + esc(item.url) + '">' +
+          '  <span class="hm-continue-meta"><span>' + esc(item.section || 'Guide') + '</span><i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
+          '  <span class="hm-continue-title">' + esc(item.title) + '</span>' +
+          '  <span class="hm-continue-sub">Continue reading</span>' +
+          '</a>'
+        );
+      }).join('');
+      sec.hidden = false;
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        try { localStorage.removeItem('ks_recent_docs'); } catch (e) {}
+        render();
+      });
+    }
+    render();
+  }
+
+  // =========================================================================
+  // 11. DIAGRAM & INFOGRAPHIC LIGHTBOX (click any img / mermaid SVG to zoom)
+  // =========================================================================
+  function initDiagramLightbox() {
+    var article = document.querySelector('.doc-article');
+    if (!article) return;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'ks-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Zoomed diagram view');
+    overlay.innerHTML =
+      '<button type="button" class="ks-lightbox-close" aria-label="Close zoom"><i class="fas fa-xmark"></i></button>' +
+      '<div class="ks-lightbox-stage"></div>' +
+      '<div class="ks-lightbox-caption"></div>';
+    document.body.appendChild(overlay);
+
+    var stage = overlay.querySelector('.ks-lightbox-stage');
+    var caption = overlay.querySelector('.ks-lightbox-caption');
+    var closeBtn = overlay.querySelector('.ks-lightbox-close');
+
+    function close() {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function () { stage.innerHTML = ''; caption.textContent = ''; }, 200);
+    }
+
+    function openNode(el, label) {
+      stage.innerHTML = '';
+      var clone = el.cloneNode(true);
+      clone.removeAttribute('width');
+      clone.removeAttribute('height');
+      clone.style.maxWidth = '92vw';
+      clone.style.maxHeight = '86vh';
+      stage.appendChild(clone);
+      caption.textContent = label || 'Click anywhere or press Esc to close';
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    article.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, #nca-app, .exam-app-wrapper')) return;
+      var img = e.target.closest('img:not(.no-lightbox)');
+      if (img) {
+        openNode(img, img.alt || '');
+        return;
+      }
+      var svg = e.target.closest('.mermaid svg');
+      if (svg) {
+        openNode(svg, 'Mermaid diagram — press Esc to close');
+      }
+    });
+
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+    });
+  }
+
+  // =========================================================================
+  // 12. ARROW-KEY SERIES NAVIGATION (Left / Right on doc pages)
+  // =========================================================================
+  function initSeriesArrowNav() {
+    var nav = document.querySelector('.doc-page-nav');
+    if (!nav) return;
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var active = document.activeElement;
+      var tag = (active && active.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (active && active.isContentEditable)) return;
+      if (active && active.closest && active.closest('#nca-app, #aif-app, .exam-app-wrapper, .ks-search-overlay.open, .ks-lightbox.is-open, dialog[open]')) return;
+      var lb = document.querySelector('.ks-lightbox.is-open, .ks-search-overlay.open');
+      if (lb) return;
+      var ncaQuiz = document.getElementById('quiz');
+      var aifQuiz = document.getElementById('aif-quiz');
+      if ((ncaQuiz && !ncaQuiz.hidden) || (aifQuiz && !aifQuiz.hidden)) return;
+
+      var link = e.key === 'ArrowLeft'
+        ? nav.querySelector('a.prev, a:not(.next)')
+        : nav.querySelector('a.next');
+      if (link && link.href) window.location.href = link.href;
+    });
+  }
+
+  // =========================================================================
+  // 13. KEYBOARD SHORTCUTS SHEET ('?' key)
+  // =========================================================================
+  function initShortcutsSheet() {
+    var overlay = document.createElement('div');
+    overlay.className = 'ks-shortcuts-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Keyboard shortcuts');
+    overlay.innerHTML =
+      '<div class="ks-shortcuts-card">' +
+      '  <div class="ks-shortcuts-head">' +
+      '    <h3>Keyboard shortcuts</h3>' +
+      '    <button type="button" class="ks-shortcuts-close" aria-label="Close"><i class="fas fa-xmark"></i></button>' +
+      '  </div>' +
+      '  <ul class="ks-shortcuts-list">' +
+      '    <li><span>Expand inline search</span><span><kbd>/</kbd></span></li>' +
+      '    <li><span>Open full search modal</span><span><kbd>⌘</kbd><kbd>K</kbd></span></li>' +
+      '    <li><span>Previous / next guide</span><span><kbd>←</kbd><kbd>→</kbd></span></li>' +
+      '    <li><span>Close popup / search / zoom</span><span><kbd>Esc</kbd></span></li>' +
+      '    <li><span>Toggle this sheet</span><span><kbd>?</kbd></span></li>' +
+      '  </ul>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var closeBtn = overlay.querySelector('.ks-shortcuts-close');
+    function close() { overlay.classList.remove('is-open'); }
+    function toggle() { overlay.classList.toggle('is-open'); }
+
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) { close(); return; }
+      if (e.key !== '?' || e.metaKey || e.ctrlKey || e.altKey) return;
+      var active = document.activeElement;
+      var tag = (active && active.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (active && active.isContentEditable)) return;
+      e.preventDefault();
+      toggle();
+    });
   }
 
   // =========================================================================
@@ -675,6 +913,10 @@
     initThemePresetsDropdown();
     initDocTocRail();
     initTextDecode();
+    initContinueReading();
+    initDiagramLightbox();
+    initSeriesArrowNav();
+    initShortcutsSheet();
     initScrollReveal();
     initMobileNav();
     initFooterYear();

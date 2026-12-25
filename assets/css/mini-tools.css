@@ -1,0 +1,438 @@
+/* =====================================================================
+   MINI INTERACTIVE TOOLS (MIG Calculator, PUE Estimator, AWS SSO Gen)
+   Lightweight, zero-dependency, 100% token-driven across all 7 themes.
+   ===================================================================== */
+
+.mt-card {
+  margin: 28px 0;
+  padding: 24px 26px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  color: var(--text-body);
+}
+
+.mt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+}
+
+.mt-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.mt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-blue);
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 22%, transparent);
+}
+
+.mt-badge.is-warn {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+html[data-theme="dark"] .mt-badge.is-warn,
+html[data-theme="plum-gold"] .mt-badge.is-warn {
+  color: #fbbf24;
+}
+
+.mt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.mt-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-heading);
+}
+
+.mt-pill.is-active,
+.mt-pill-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--bg);
+}
+
+html[data-theme="forest-cream"] .mt-pill.is-active,
+html[data-theme="forest-cream"] .mt-pill-primary {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="plum-gold"] .mt-pill.is-active,
+html[data-theme="plum-gold"] .mt-pill-primary {
+  background: #F3BF4C;
+  border-color: #F3BF4C;
+  color: #2C2830;
+}
+
+.mt-pill:active { transform: scale(0.96); }
+
+.mt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mt-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mt-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mt-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.mt-field label span {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  color: var(--accent-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-input,
+.mt-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-heading);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mt-input:focus,
+.mt-select:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mt-range {
+  width: 100%;
+  accent-color: var(--accent-blue);
+  cursor: pointer;
+}
+
+/* Metric KPI tile */
+.mt-stat {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.mt-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.mt-stat-val {
+  margin-top: 4px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.mt-stat-val.is-accent { color: var(--accent-blue); }
+
+.mt-stat-sub {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Stacked progress / slice bars */
+.mt-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.mt-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mt-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+}
+
+.mt-bar-fill {
+  height: 100%;
+  background: var(--accent-blue);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mt-bar-fill.is-overhead {
+  background: #d97706;
+  opacity: 0.85;
+}
+
+/* MIG profile stepper rows */
+.mt-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.mt-prof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.mt-prof-info {
+  min-width: 0;
+}
+
+.mt-prof-name {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.mt-prof-meta {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.mt-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mt-step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-step-btn:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.mt-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mt-step-count {
+  min-width: 18px;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+/* Output code block + 1-click copy */
+.mt-output-wrap {
+  position: relative;
+  margin-top: 14px;
+}
+
+.mt-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: 12px 12px 0 0;
+  background: var(--pre-bar, #1e242b);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+}
+
+.mt-output-pre {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border-radius: 0 0 12px 12px !important;
+  background: var(--pre-bg, #12161b) !important;
+  color: #f3f0ea !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 0.8rem !important;
+  line-height: 1.55 !important;
+  overflow-x: auto;
+  border: 0 !important;
+}
+
+.mt-copy-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mt-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Dynamic account rows in AWS SSO generator */
+.mt-acct-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mt-acct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.mt-rm-btn {
+  width: 34px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mt-rm-btn:hover {
+  border-color: #c1121f;
+  color: #c1121f;
+}
+
+.mt-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+@media (max-width: 760px) {
+  .mt-grid-2,
+  .mt-grid-3,
+  .mt-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .mt-acct-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mt-card {
+    padding: 18px 16px;
+  }
+}

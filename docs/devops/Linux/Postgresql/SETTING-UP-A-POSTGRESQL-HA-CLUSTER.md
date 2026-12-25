@@ -15,7 +15,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🛡️ Setting Up a High Availability (HA) PostgreSQL Cluster with Patroni, etcd, and HAProxy
+# Setting Up a High Availability (HA) PostgreSQL Cluster with Patroni, etcd, and HAProxy
 
 Setting up a High Availability (HA) cluster for PostgreSQL typically involves configuring multiple nodes to ensure data availability and reliability. There are various ways to achieve this, in this tutorial I deploy 3 PostgreSQL nodes with Patroni for HA setting up etcd for consensus, and using HAProxy to manage client connections.
 
@@ -66,7 +66,7 @@ The need for shared storage in a PostgreSQL high availability (HA) cluster depen
 
 ---
 
-## ⚠️ Important Architectural Consideration
+## Important Architectural Consideration
 
 To achieve **true high availability**, you must avoid any single points of failure. This setup includes:
 
@@ -77,7 +77,7 @@ To achieve **true high availability**, you must avoid any single points of failu
 
 ---
 
-## 🧠 Shared Storage Considerations
+## Shared Storage Considerations
 
 ### Local Disks:
 
@@ -130,7 +130,7 @@ Use Cases:
    * Deployments with specific requirements that benefit from a hybrid approach.
 
 
-## ✅ Prerequisites:
+## Prerequisites:
 
 {: .note}
 > This setup uses AWS EC2 (Ubuntu 24.04 minimal) with PostgreSQL 16 and t2.medium instances.
@@ -563,11 +563,11 @@ systemctl start patroni
 patronictl -c /etc/patroni.yml list
 ```
 
-### 🧠 Prevention Tips
+### Prevention Tips
 >> * Ensure Patroni doesn't hit the `bootstrap:` block again after initial cluster creation.
 >> Avoid enabling both bootstrap: and initdb: on all nodes. It should run only once, from the initial node that forms the cluster.
 
-## 12. 📁 Create patroni data directory on `node1`,`node2` and `node3`:
+## 12. Create patroni data directory on `node1`,`node2` and `node3`:
 
 ```bash
 sudo mkdir -p  /data/patroni
@@ -575,7 +575,7 @@ sudo chown postgres:postgres /data/patroni/
 sudo chmod 700 /data/patroni/
 ```
 
-## 13. 🔧 Create systemd file for patroni on `node1`,`node2`,`node3`:
+## 13. Create systemd file for patroni on `node1`,`node2`,`node3`:
 
 ```bash
 vim /etc/systemd/system/patroni.service
@@ -604,7 +604,7 @@ sudo systemctl daemon-reload
 sudo systemctl start patroni
 ```
 
-## 15. 🧰 Configure HAProxy (node5)
+## 15. Configure HAProxy (node5)
 
 update `/etc/haproxy/haproxy.cfg` on `haproxy` node with below lines:
 
@@ -651,7 +651,7 @@ sudo systemctl restart haproxy
 > To setup Haproxy HA setup follow the below guide
 > [High Availability HAProxy Failover Setup with Keepalived and AWS Elastic IP](https://kioskog.github.io/docs/devops/Linux/HAProxy-cluster-setup/HAProxy-cluster-setup/)
 
-## 18. 🔁 Test Failover
+## 18. Test Failover
 
 Active node is `node1` , let’s `stop patroni service` on `node1` and check failover:
 
@@ -793,7 +793,7 @@ postgres=# \l
 ```
 
 
-## 22. 🔄 Switchover Test
+## 22. Switchover Test
 
 `Initiate a switchover`, which gracefully switches the roles of the current primary and a selected secondary. `This is a controlled operation`
 
@@ -867,7 +867,7 @@ curl -s http://192.168.0.179:2379/v3/kv/range \
 
 ```
 
-## ✅ Conclusion
+## Conclusion
 
 * Patroni ensures HA by monitoring nodes and promoting replicas as needed
 * etcd provides distributed consensus

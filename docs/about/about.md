@@ -5,7 +5,7 @@ permalink: /docs/about/
 hero_tag: About Me
 profile_image: /profile-image.png
 profile_alt: Jatin Sharma
-hero_title: 👋 Jatin Sharma
+hero_title: Jatin Sharma
 hero_intro: '<p>Hello! I''m <strong>Jatin Sharma</strong>, a passionate <strong>DevOps
   Engineer</strong> focused on building robust, scalable, and automated cloud solutions.</p>
   <p>I specialize in <strong>infrastructure automation</strong>, <strong>CI/CD pipelines</strong>,
@@ -36,13 +36,13 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- About sections use the same glass styling as projects -->
 <section class="projects-section reveal" aria-labelledby="skills-heading">
-  <h2 id="skills-heading">🌐 Skills & Expertise</h2>
+  <h2 id="skills-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-globe"></i></span> Skills & Expertise</h2>
 
   <!-- Cloud Platforms -->
   <article class="project-card card-teal reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🌩 Cloud Platforms</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-cloud"></i></span> Cloud Platforms</h3>
         <span class="project-open">Core Stack</span>
       </div>
       <p class="project-desc">Hands-on across AWS, GCP, and Oracle Cloud with production workloads and IaC.</p>
@@ -70,7 +70,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-brown reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🖥️ Operating Systems</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-server"></i></span> Operating Systems</h3>
         <span class="project-open">Daily Drivers</span>
       </div>
       <div class="tags">
@@ -84,7 +84,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-gold reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🛠️ Config Management & IaC</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></span> Config Management & IaC</h3>
         <span class="project-open">Automate Everything</span>
       </div>
       <div class="tags">
@@ -98,7 +98,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-orange reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🚢 Containers & Orchestration</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-ship"></i></span> Containers & Orchestration</h3>
         <span class="project-open">Platform</span>
       </div>
       <div class="tags">
@@ -114,7 +114,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-purple reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🚀 CI/CD</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-rocket"></i></span> CI/CD</h3>
         <span class="project-open">Pipelines</span>
       </div>
       <div class="tags">
@@ -128,7 +128,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-teal reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">📊 Monitoring & Logging</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-chart-line"></i></span> Monitoring & Logging</h3>
         <span class="project-open">Observability</span>
       </div>
       <div class="tags">
@@ -144,7 +144,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-coral reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🧑‍💻 Programming & Scripting</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-code"></i></span> Programming & Scripting</h3>
         <span class="project-open">Languages</span>
       </div>
       <div class="tags">
@@ -157,7 +157,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-brown reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🌟 Version Control & Collaboration</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-star"></i></span> Version Control & Collaboration</h3>
         <span class="project-open">Code Hosting</span>
       </div>
       <div class="tags">
@@ -170,7 +170,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-red reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🗄️ Databases</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-database"></i></span> Databases</h3>
         <span class="project-open">Storage</span>
       </div>
       <div class="tags">
@@ -183,7 +183,7 @@ timestamp: '2026-06-03T10:14:12Z'
   <article class="project-card card-gold reveal">
     <div class="card-link" tabindex="0">
       <div class="project-head">
-        <h3 class="project-title">🎯 Platforms & Tools</h3>
+        <h3 class="project-title"><span class="ic-badge" aria-hidden="true"><i class="fas fa-toolbox"></i></span> Platforms & Tools</h3>
         <span class="project-open">Ecosystem</span>
       </div>
       <div class="tags">
@@ -203,7 +203,7 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- Journey -->
 <section class="projects-section reveal" aria-labelledby="journey-heading">
-  <h2 id="journey-heading">🚀 My Journey</h2>
+  <h2 id="journey-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-rocket"></i></span> My Journey</h2>
   <article class="project-card card-purple reveal">
     <div class="card-link" tabindex="0">
       <p class="project-desc">
@@ -215,7 +215,7 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- Philosophy -->
 <section class="projects-section reveal" aria-labelledby="philosophy-heading">
-  <h2 id="philosophy-heading">💡 Personal Philosophy</h2>
+  <h2 id="philosophy-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-lightbulb"></i></span> Personal Philosophy</h2>
   <article class="project-card card-teal reveal">
     <div class="card-link" tabindex="0">
       <p class="project-desc">
@@ -227,7 +227,7 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- Hobbies -->
 <section class="projects-section reveal" aria-labelledby="hobbies-heading">
-  <h2 id="hobbies-heading">✨ Hobbies</h2>
+  <h2 id="hobbies-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span> Hobbies</h2>
   <article class="project-card card-coral reveal">
     <div class="card-link" tabindex="0">
       <p class="project-desc">
@@ -239,7 +239,7 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- CTA -->
 <section class="projects-section reveal" aria-labelledby="cta-heading" style="text-align:center">
-  <h2 id="cta-heading">🤝 Let’s Connect!</h2>
+  <h2 id="cta-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-handshake"></i></span> Let’s Connect!</h2>
   <p class="project-desc" style="text-align:center">Feel free to reach out or browse my DevOps notes.</p>
   <a href="{{ '/docs/about/contact/' | relative_url }}" class="btn">Get in Touch <i class="fas fa-envelope" aria-hidden="true"></i></a>
   <a href="{{ '/docs/devops/' | relative_url }}" class="btn">DevOps Projects <i class="fas fa-project-diagram" aria-hidden="true"></i></a>

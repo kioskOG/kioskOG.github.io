@@ -14,7 +14,7 @@ tags:
 timestamp: '2026-06-30T12:56:16Z'
 ---
 
-# 🧠 Setting Up a Google Open Knowledge Format (OKF) Knowledge Base
+# Setting Up a Google Open Knowledge Format (OKF) Knowledge Base
 
 The **Open Knowledge Format (OKF)** is a vendor-neutral, open-source specification introduced by Google Cloud in June 2026. It standardizes how organizational documentation is structured so that it is easily discoverable, traversable, and readable by both humans and AI agents.
 
@@ -22,7 +22,7 @@ This guide walks you through setting up an OKF-compliant knowledge base from scr
 
 ---
 
-## 💡 The Core Philosophy
+## The Core Philosophy
 
 OKF relies on the **"LLM-Wiki"** design pattern. It operates under three core constraints:
 1. **"Just Markdown"**: Content is written in plain Markdown. It can be read in any editor (Obsidian, VS Code, Vim) and renders natively on GitHub/Jekyll.
@@ -31,7 +31,7 @@ OKF relies on the **"LLM-Wiki"** design pattern. It operates under three core co
 
 ---
 
-## 📁 1. Directory Structure
+## 1. Directory Structure
 
 A typical OKF repository represents a **knowledge bundle**. Here is how to organize it:
 
@@ -52,7 +52,7 @@ my-knowledge-base/
 
 ---
 
-## 📝 2. YAML Frontmatter Specification
+## 2. YAML Frontmatter Specification
 
 Every non-reserved `.md` file in an OKF bundle must contain a parseable YAML frontmatter block at the very top, enclosed by triple dashes (`---`).
 
@@ -87,7 +87,7 @@ timestamp: '2026-06-30T12:00:00Z'
 
 ---
 
-## 🔗 3. Creating the Knowledge Graph (Linking)
+## 3. Creating the Knowledge Graph (Linking)
 
 Nodes are connected into a network (the "Brain") using standard Markdown links. 
 
@@ -99,7 +99,7 @@ Nodes are connected into a network (the "Brain") using standard Markdown links.
 
 ---
 
-## 🤖 4. Integrating with AI Agents
+## 4. Integrating with AI Agents
 
 Once your knowledge base conforms to the OKF format, you can connect it directly to LLMs and AI agents.
 
@@ -131,7 +131,7 @@ When loading the markdown files into a vector index (e.g. Pinecone, Qdrant) via 
 
 ---
 
-## 🛠️ 5. Migrating an Existing Folder (Bulk Update)
+## 5. Migrating an Existing Folder (Bulk Update)
 
 If you have a folder full of plain markdown files, you can use this Python script to automatically scan the files and append compliant OKF frontmatter variables:
 

@@ -18,7 +18,7 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-## 🚀 Wazuh: Unified XDR and SIEM Security Platform
+## Wazuh: Unified XDR and SIEM Security Platform
 
 Wazuh is a security platform that provides unified XDR and SIEM protection for endpoints and cloud workloads. The solution is composed of a single universal agent and three central components: 
 

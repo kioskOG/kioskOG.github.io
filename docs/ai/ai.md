@@ -4,7 +4,7 @@ title: AI | Jatin Sharma
 nav_order: 5
 permalink: /docs/ai/
 hero_tag: Artificial Intelligence
-hero_title: 🤖 Artificial Intelligence
+hero_title: Artificial Intelligence
 hero_intro: '<p>Building autonomous systems and scalable AI agents that think like
   humans.</p>
 
@@ -33,7 +33,7 @@ timestamp: '2026-06-30T11:56:08Z'
 
 <!-- Artificial Intelligence Projects -->
 <section class="projects-section reveal" aria-labelledby="ai-heading">
-  <h2 id="ai-heading">🤖 AI Systems & Workflows</h2>
+  <h2 id="ai-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-robot"></i></span> AI Systems & Workflows</h2>
 
   <div class="bento-projects-grid">
     <article class="project-card card-gold wide reveal">
@@ -163,6 +163,7 @@ timestamp: '2026-06-30T11:56:08Z'
           <a class="tag" href="/docs/ai/Exams-Prep/nca-aiio-practice-tests/">NCA-AIIO Practice Tests</a>
           <a class="tag" href="/docs/ai/Exams-Prep/nvidia-nca-aiio/">NVIDIA NCA-AIIO</a>
           <a class="tag" href="/docs/ai/Exams-Prep/aws-aif-c01/">AWS AIF-C01</a>
+          <a class="tag" href="/docs/ai/Exams-Prep/aws-aif-c01-practice-tests/">AWS AIF-C01 Practice Tests</a>
         </div>
       </div>
     </article>

@@ -70,7 +70,7 @@ What we’re about to do is as follows:
 2. Then give that GCP IAM Service Account’s OIDC jwt (that the Pod now has access to via a simple curl from the metadata endpoint) access to an assume an AWS IAM Role (via AWS STS’s AssumeRoleWithWebIdentity against a Google identity). That gives it access to AWS APIs.
 
 
-## 🟦 EKS vs. GKE Access Patterns
+## EKS vs. GKE Access Patterns
 
 | Feature                      | EKS                             | GKE                                            |
 | ---------------------------- | ------------------------------- | ---------------------------------------------- |

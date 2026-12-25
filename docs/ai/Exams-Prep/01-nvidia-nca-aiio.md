@@ -6,6 +6,7 @@ parent_url: /docs/ai/Exams-Prep/
 nav_order: 2
 author: Jatin Sharma
 permalink: /docs/ai/Exams-Prep/nvidia-nca-aiio/
+image: /docs/ai/AI-Infra/assets/nvidia-ai-software-stack.jpg
 description: Complete NCA-AIIO exam cheat sheet covering all 3 domains (Essential AI Knowledge, AI Infrastructure, AI Operations), rapid-recall product trigger table, exam traps, keyword shortcuts, and a 7-day study plan.
 type: concept
 tags:
@@ -29,7 +30,7 @@ The **NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)** 
 
 ---
 
-## 📋 Exam at a Glance
+## Exam at a Glance
 
 NCA-AIIO is **50 multiple-choice questions in 60 minutes** (~72 seconds each). It is online and remotely proctored through **Certiverse**, costs **$125 USD**, and is valid for **2 years**. NVIDIA does not publish a pass mark; third-party guides cite around **70%** (aim for **85%+** on mocks). Some questions are **multi-select**.
 
@@ -52,7 +53,7 @@ NCA-AIIO is **50 multiple-choice questions in 60 minutes** (~72 seconds each). I
 
 ---
 
-## 🧠 Domain 1: Essential AI Knowledge (38%)
+## Domain 1: Essential AI Knowledge (38%)
 
 This domain tests whether you can place a workload on the right concept and the right NVIDIA tool.
 
@@ -123,7 +124,7 @@ Common *"which factor"* question:
 
 ---
 
-## ⚡ Domain 2: AI Infrastructure (40%)
+## Domain 2: AI Infrastructure (40%)
 
 The biggest domain. Know which component solves which bottleneck: **compute, GPU-to-GPU, node-to-node, storage, power, or cooling**.
 
@@ -199,7 +200,7 @@ The biggest domain. Know which component solves which bottleneck: **compute, GPU
 
 ---
 
-## 🛠️ Domain 3: AI Operations (22%)
+## Domain 3: AI Operations (22%)
 
 This domain asks which tool you use to monitor, schedule, share, or manage GPUs. If you already know Kubernetes/EKS, you have a big edge here.
 
@@ -248,7 +249,7 @@ This domain asks which tool you use to monitor, schedule, share, or manage GPUs.
 
 ---
 
-## ⚡ Rapid-Recall Table: Product → Purpose → Trigger Words
+## Rapid-Recall Table: Product → Purpose → Trigger Words
 
 Cover the middle and right columns daily and quiz yourself. Many exam questions boil down to *"which NVIDIA product does X?"*
 
@@ -286,7 +287,7 @@ Cover the middle and right columns daily and quiz yourself. Many exam questions 
 
 ---
 
-## 🎯 How to Tackle Exam Questions
+## How to Tackle Exam Questions
 
 Most questions are short scenarios with **one bottleneck** or **one requirement** hidden inside. Spot it, then pick the NVIDIA component built for exactly that.
 
@@ -328,7 +329,7 @@ Most questions are short scenarios with **one bottleneck** or **one requirement*
 
 ---
 
-## 🗓️ Fast-Track 7-Day Study Plan (~2 hrs/day)
+## Fast-Track 7-Day Study Plan (~2 hrs/day)
 
 Book the exam for **Day 8** now — a fixed date keeps the pace honest.
 
@@ -347,7 +348,7 @@ Book the exam for **Day 8** now — a fixed date keeps the pace honest.
 
 ---
 
-## 📚 Plain-English Deep-Dive Series
+## Plain-English Deep-Dive Series
 
 Want simpler analogies behind the concepts? Read the 5-part AI Infrastructure series:
 
@@ -359,7 +360,7 @@ Want simpler analogies behind the concepts? Read the 5-part AI Infrastructure se
 
 ---
 
-## 🚀 Test Your Knowledge
+## Test Your Knowledge
 
 Ready to practice? Pick either simulator below:
 

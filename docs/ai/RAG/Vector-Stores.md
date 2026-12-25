@@ -47,7 +47,7 @@ flowchart TD
 
 ---
 
-## 🗺️ The Roadmap
+## The Roadmap
 In this guide, we will explore:
 * **The "Why":** A real-world movie catalog example illustrating why we need vector stores.
 * **The "What":** What exactly is a vector store, its core features, and how it handles semantic similarity.
@@ -56,7 +56,7 @@ In this guide, we will explore:
 
 ---
 
-## 🎬 Why We Need Vector Stores: A Real-World Example
+## Why We Need Vector Stores: A Real-World Example
 
 To understand **why** we need vector stores, let’s consider a real-world scenario.
 
@@ -171,7 +171,7 @@ A smaller angular distance indicates a higher similarity. The system concludes t
 
 ---
 
-### 🛑 The Three Core Challenges
+### The Three Core Challenges
 
 When building this semantic system, you face three primary engineering bottlenecks:
 

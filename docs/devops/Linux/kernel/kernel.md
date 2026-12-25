@@ -23,7 +23,7 @@ The Linux kernel is the main component of a Linux operating system (OS) and is t
 
 ---
 
-## What the kernel does? 
+## What the kernel does?
 The kernel has 4 jobs:
 
 1. **Memory management:** Keep track of how much memory is used to store what, and where

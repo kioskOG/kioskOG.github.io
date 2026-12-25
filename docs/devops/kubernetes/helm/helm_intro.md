@@ -124,7 +124,7 @@ helm uninstall <release_name>  # Uninstall a Helm release
 helm list               # List all installed releases
 ```
 
-## 📖 Helm Learning Path
+## Helm Learning Path
 
 Explore the detailed guides in this Helm series:
 

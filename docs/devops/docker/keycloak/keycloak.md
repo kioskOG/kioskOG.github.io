@@ -15,22 +15,22 @@ timestamp: '2026-04-16T18:17:09Z'
 ---
 
 
-# 🚀 SOP: Keycloak Deployment using docker
+# SOP: Keycloak Deployment using docker
 
 [Keycloak](https://www.keycloak.org/) is an open source identity and access management tool. It provides user federation, strong authentication, user management, and fine-grained authorization for modern applications and services.
 
-## 🎯 Objective
+## Objective
 Deploy Keycloak in a docker environment for Authentication & Authorization.
 
 ---
 
-## ✅ Prerequisites
+## Prerequisites
 - A ubuntu system with docker & docker compose installed.
 - A domain Name.
 
 ---
 
-## 📋 Steps
+## Steps
 
 # Docker Compose
 

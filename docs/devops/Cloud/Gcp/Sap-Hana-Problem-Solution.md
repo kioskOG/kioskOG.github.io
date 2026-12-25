@@ -142,7 +142,7 @@ Check the diagram below for a clearer understanding of this solution:
 
 ---
 
-## 🛠️ Step-by-Step Implementation
+## Step-by-Step Implementation
 
 Ready to build this solution? Follow our detailed hands-on setup guide:
 

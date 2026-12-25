@@ -17,13 +17,13 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🧩 Setting Up a Highly Available 3-Node etcd Cluster on Ubuntu
+# Setting Up a Highly Available 3-Node etcd Cluster on Ubuntu
 
 This guide walks you through setting up a 3-node etcd cluster on Ubuntu 24.04 using systemd-based configuration. The cluster will use static IPs and each node will communicate securely using peer URLs.
 
 ---
 
-## 🖥️ Infrastructure Plan
+## Infrastructure Plan
 
 {: .note}
 > This setup uses AWS EC2 (Ubuntu 24.04 minimal) with t2.medium instances.
@@ -38,7 +38,7 @@ This guide walks you through setting up a 3-node etcd cluster on Ubuntu 24.04 us
 
 ---
 
-## 📦 Step 1: Install etcd
+## Step 1: Install etcd
 
 >> Perform this operation on all the nodes.
 
@@ -49,7 +49,7 @@ sudo apt install -y etcd-server
 
 ---
 
-## ⚙️ Step 2: Configure `/etc/default/etcd` for Each Node
+## Step 2: Configure `/etc/default/etcd` for Each Node
 
 ### Node0 – etcd0 (`192.168.0.179`)
 
@@ -98,7 +98,7 @@ DAEMON_ARGS="--enable-v2=true"
 
 ---
 
-## 🚀 Step 3: Start etcd Cluster
+## Step 3: Start etcd Cluster
 
 On **each node**:
 
@@ -111,7 +111,7 @@ sudo systemctl restart etcd
 
 ---
 
-## ✅ Step 4: Validate Cluster Health
+## Step 4: Validate Cluster Health
 
 ```bash
 # Install the etcd client
@@ -144,7 +144,7 @@ cdbfcb3f6267ef8e, started, etcd1, http://192.168.0.60:2380, http://192.168.0.60:
 
 ---
 
-## 📌 Notes
+## Notes
 
 * You can use `curl http://<ip>:2379/v2/keys` to verify the v2 API
 * `etcdctl get /foo` only works after data is added (e.g., `put` via `etcdctl`)

@@ -20,13 +20,13 @@ tags:
 timestamp: '2026-04-17T09:40:40Z'
 ---
 
-# 🚦 AWS Load Balancer Controller Setup for EKS
+# AWS Load Balancer Controller Setup for EKS
 
 This guide outlines the steps to install and configure the `AWS Load Balancer Controller` in your Amazon EKS cluster. This controller allows you to use Application Load Balancers (ALBs) and Network Load Balancers (NLBs) directly from Kubernetes, enabling advanced traffic management and seamless integration with AWS services.
 
 ---
 
-## 🔑 1. Create IAM Role & Service Account for AWS Load Balancer Controller
+## 1. Create IAM Role & Service Account for AWS Load Balancer Controller
 
 The AWS Load Balancer Controller requires specific AWS IAM permissions to manage Elastic Load Balancers (ELB), EC2 security groups, and other related resources on your behalf. We'll set this up using \*\*IAM Roles for Service Accounts (IRSA)\*\*.
 
@@ -308,7 +308,7 @@ kubectl apply -f aws-load-balancer-controller-service-account.yaml
 
 ---
 
-## 📦 2. Install the AWS Load Balancer Controller using Helm V3
+## 2. Install the AWS Load Balancer Controller using Helm V3
 
 We'll use Helm to deploy the controller, which is the recommended method for managing Kubernetes applications.
 
@@ -341,7 +341,7 @@ helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-contro
 
 ---
 
-## ✅ 3. Verify the Controller Installation
+## 3. Verify the Controller Installation
 
 After installation, it's crucial to verify that the controller and its webhook service are running correctly.
 
@@ -376,7 +376,7 @@ kubectl -n kube-system get deployment aws-load-balancer-controller -o yaml
 
 ---
 
-## 👀 4. Review Controller Logs & TLS Certificates
+## 4. Review Controller Logs & TLS Certificates
 
 ### Verify AWS Load Balancer Controller Logs
 
@@ -411,7 +411,7 @@ You can then decode `ca.crt` and `tls.crt` using online tools to verify their co
 
 ---
 
-## 📚 Reference
+## Reference
 
 For more detailed information, refer to the official AWS Load Balancer Controller documentation:
 

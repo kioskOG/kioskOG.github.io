@@ -6,7 +6,7 @@ parent_url: /docs/ml/
 nav_order: 1
 permalink: /docs/ml/basics/
 hero_tag: Machine Learning Fundamentals
-hero_title: 🧠 Basics of AI and ML
+hero_title: Basics of AI and ML
 hero_intro: '<p>A simple, beginner-friendly guide to understanding Artificial Intelligence, Machine Learning, Deep Learning, and the complete 7-step ML lifecycle.</p>'
 nav_buttons:
 - href: /docs/ml/
@@ -25,7 +25,7 @@ timestamp: '2026-11-21T11:30:00Z'
 
 <!-- Basics of AI and ML Series Hub -->
 <section class="projects-section reveal" aria-labelledby="basics-heading">
-  <h2 id="basics-heading">📚 Basics of AI and ML Series</h2>
+  <h2 id="basics-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-book-open"></i></span> Basics of AI and ML Series</h2>
   <p class="section-lead" style="color: var(--text-dim); margin-bottom: 2rem; max-width: 800px;">
     Machine learning doesn't have to be complicated. Whether you are an infrastructure engineer, a software developer, or someone curious about AI, this guide explains how machines learn and how real-world ML systems are built from start to finish in plain, simple English.
   </p>

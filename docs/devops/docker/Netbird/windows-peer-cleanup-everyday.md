@@ -17,13 +17,13 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🧹 Netbird Peer Cleaner
+# Netbird Peer Cleaner
 
 A simple tool to automate the cleanup of stale Windows peers from a Netbird VPN setup.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 netbird-peer-cleaner/
@@ -56,7 +56,7 @@ requests
 colorama
 ```
 
-## 🧠 `main.py`
+## `main.py`
 
 ```python
 import requests
@@ -136,7 +136,7 @@ print(f"✅ Cleanup of Windows peers complete. {deleted_count} deleted, {failed_
 
 ---
 
-## 🐳 Dockerfile
+## Dockerfile
 
 ```dockerfile
 # Stage 1: Build
@@ -166,7 +166,7 @@ CMD ["python", "main.py"]
 
 ---
 
-## 🐙 Cron Job
+## Cron Job
 
 ```
 0 1 * * * docker compose -f /root/netbird-peer-cleaner/docker-compose.yaml up --build --remove-orphans --abort-on-container-exit >> /var/log/netbird-cleaner.log 2>&1
@@ -176,7 +176,7 @@ Runs everyday at 1 AM , builds and executes the container, and logs output.
 
 ---
 
-## 📄 .env
+## .env
 
 ```
 NETBIRD_TOKEN="<your_api_token_here>"
@@ -184,7 +184,7 @@ NETBIRD_TOKEN="<your_api_token_here>"
 
 ---
 
-## 📦 docker-compose.yml
+## docker-compose.yml
 
 ```yaml
 services:
@@ -196,7 +196,7 @@ services:
 
 ---
 
-## ✅ Summary
+## Summary
 
 This automation:
 

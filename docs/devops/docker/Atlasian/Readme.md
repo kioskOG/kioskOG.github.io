@@ -14,16 +14,16 @@ tags:
 timestamp: '2026-04-16T18:17:09Z'
 ---
 
-# 🚀 **Atlasian Deployment Guide**
+# **Atlasian Deployment Guide**
 
 ---
 
-## 🎯 **Objective**
+## **Objective**
 Terraform Pull Request Automation tool.
 
 ---
 
-## 📋 **Prerequisites**
+## **Prerequisites**
 - An EC2 Instance with **Docker** and **Docker Compose** installed (**Compose v2 recommended**). Upgrade instructions can be found [here](https://docs.docker.com/compose/migrate/).
 - Github Account & a Private Repo
 - A host with **at least 1 CPU cores** and **1 GB of RAM**.
@@ -33,7 +33,7 @@ Terraform Pull Request Automation tool.
 
 
 ## Atlantis integartion with GitHub
-## ⚙️ **Setup Instructions**
+## **Setup Instructions**
 
 ### 1. Create a **Dockerfile** & **docker-compose.yaml**
 
@@ -144,7 +144,7 @@ http://<Instance-Public-IP>:4000/
 > * Choose **Active** & save
 
 
-### 10. How to test 
+### 10. How to test
 - Create a develop branch in repo
 - create main.tf with below details
 
@@ -215,7 +215,7 @@ docker run -itd -p 4000:4141 --name atlantis atlantis server --automerge --autop
 docker run -itd -p 4000:4141 --name atlantis atlantis server --automerge --autoplan-modules --gh-user=jerinrathnam --gh-token=nNeckni0N#C*54urnDBUCc0h3f#BFU --repo-allowlist=github.com/easydeploy-cloud/*
 ```
 
-### 💡 Using IAM User for AWS Communication
+### Using IAM User for AWS Communication
 ```shell
 ## To ssh into the Atlantis Docker Container
 docker exec -it atlantis /bin/sh

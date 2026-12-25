@@ -40,7 +40,7 @@ timestamp: '2026-04-16T18:17:09Z'
 6. [Check karpenter logs](#check-karpenter-logs)
 7. [Troubleshot](#troubleshot)
 
-## Setting up Karpenter on Existing EKS Cluster 🪵🪚
+## Setting up Karpenter on Existing EKS Cluster
 
 ## Prerequisites
 

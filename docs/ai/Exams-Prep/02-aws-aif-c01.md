@@ -5,6 +5,7 @@ parent: AI Certification Exams Prep
 parent_url: /docs/ai/Exams-Prep/
 nav_order: 3
 permalink: /docs/ai/Exams-Prep/aws-aif-c01/
+image: /assets/images/hero-bg.png
 description: Complete study guide for AWS Certified AI Practitioner (AIF-C01 v1.1), covering AI/ML fundamentals, Generative AI, Bedrock, SageMaker, Prompt Engineering, and Responsible AI.
 type: concept
 tags:
@@ -22,11 +23,11 @@ timestamp: '2026-10-31T12:00:00Z'
 The **AWS Certified AI Practitioner (AIF-C01, Exam Guide v1.1)** is a foundational AWS certification validating comprehensive knowledge of artificial intelligence, machine learning concepts, generative AI technologies, and associated AWS services.
 
 {: .important}
-> **Interactive Practice Available:** Drill the 200 curated exam questions (100 Core + 100 Scenario questions with Easy/Medium/Hard ratings) or take a full-length 90-minute mock exam with instant scoring in our [Exam Crack Buddy Console](/docs/ai/Exams-Prep/exam-crack-buddy/).
+> **Interactive Practice Available:** Drill questions in [Exam Crack Buddy](/docs/ai/Exams-Prep/exam-crack-buddy/), or take blueprint-weighted 65Q / 90min mock tests in [AWS AIF-C01 Practice Tests (192 Questions)](/docs/ai/Exams-Prep/aws-aif-c01-practice-tests/).
 
 ---
 
-## 📋 Exam Blueprint & Facts
+## Exam Blueprint & Facts
 
 | Attribute | Specification |
 |---|---|
@@ -54,7 +55,7 @@ The **AWS Certified AI Practitioner (AIF-C01, Exam Guide v1.1)** is a foundation
 
 ---
 
-## 🗓️ 10-Day Sprint Plan
+## 10-Day Sprint Plan
 
 - **Day 1 — Domain 1 (Part A):** AI/ML/DL/GenAI/agentic hierarchy, supervised vs unsupervised vs reinforcement learning, inference types, model fit, evaluation metrics. Practice D1 Q1–10.
 - **Day 2 — Domain 1 (Part B):** The machine learning lifecycle, SageMaker AI capabilities, AWS managed AI services map, traditional ML vs foundation models. Practice D1 Q11–20.
@@ -69,7 +70,7 @@ The **AWS Certified AI Practitioner (AIF-C01, Exam Guide v1.1)** is a foundation
 
 ---
 
-## 🧩 Domain 1: Fundamentals of AI & ML (20%)
+## Domain 1: Fundamentals of AI & ML (20%)
 
 ### 1. Fundamental Terminology
 - **Machine Learning (ML):** Developing algorithms that generalize patterns from empirical training data rather than relying on explicit procedural code.
@@ -107,7 +108,7 @@ The **AWS Certified AI Practitioner (AIF-C01, Exam Guide v1.1)** is a foundation
 
 ---
 
-## ⚡ Domain 2: Fundamentals of Generative AI (24%)
+## Domain 2: Fundamentals of Generative AI (24%)
 
 ### 1. Mechanics of Generative Models
 - **Tokens:** The fundamental discrete atomic chunks (words, characters, or subwords) processed by language models. In English, $1,000 \text{ tokens} \approx 750 \text{ words}$.
@@ -133,7 +134,7 @@ The **AWS Certified AI Practitioner (AIF-C01, Exam Guide v1.1)** is a foundation
 
 ---
 
-## 🚀 Domain 3: Applications of Foundation Models (28%)
+## Domain 3: Applications of Foundation Models (28%)
 
 ### 1. Inference Parameters
 
@@ -181,7 +182,7 @@ Low Cost / Fast ─────────────────────�
 
 ---
 
-## 🛡️ Domain 4: Guidelines for Responsible AI (14%)
+## Domain 4: Guidelines for Responsible AI (14%)
 
 ### 1. The Core Pillars of Responsible AI
 - **Fairness:** Ensuring model predictions do not exhibit algorithmic bias or discriminate against protected groups.
@@ -205,7 +206,7 @@ Low Cost / Fast ─────────────────────�
 
 ---
 
-## 🔒 Domain 5: Security, Compliance, & Governance (14%)
+## Domain 5: Security, Compliance, & Governance (14%)
 
 ### 1. Shared Responsibility Model for Generative AI
 - **AWS Responsibility:** Physical data center security, host infrastructure, hardware virtualization, foundational model security (for AWS-provided models), and compliance certifications (SOC, HIPAA, ISO).
@@ -225,7 +226,7 @@ Low Cost / Fast ─────────────────────�
 
 ---
 
-## 🎯 Test Day Traps & Exam Tips
+## Test Day Traps & Exam Tips
 
 1. **Unscored Questions:** 15 of the 65 questions are pretest items that do not count toward your score. Never stress over an unusually difficult question; maintain pace and answer every item.
 2. **No Negative Marking:** Unanswered questions receive zero marks. Never leave any question blank. If uncertain, eliminate obviously flawed options and select your best guess.
@@ -235,9 +236,9 @@ Low Cost / Fast ─────────────────────�
 
 ---
 
-## 🚀 Take a Timed Practice Exam
+## Take a Timed Practice Exam
 
 Master the concepts above by practicing with the official question pool and testing under full exam timer conditions:
 
-[Launch Exam Crack Buddy Simulator →](/docs/ai/Exams-Prep/exam-crack-buddy/){: .btn .btn-primary }
+[Launch AWS 192Q Practice Tests →](/docs/ai/Exams-Prep/aws-aif-c01-practice-tests/){: .btn .btn-primary } [Launch Exam Crack Buddy Simulator →](/docs/ai/Exams-Prep/exam-crack-buddy/){: .btn }
 

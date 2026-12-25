@@ -6,6 +6,7 @@ parent_url: /docs/ai/AI-Infra/
 nav_order: 6
 author: Jatin Sharma
 permalink: /docs/ai/AI-Infra/sharing-monitoring-and-managing-gpu-clusters/
+image: /docs/ai/AI-Infra/assets/cuda-gpu-factory-analogy.jpg
 description: A simple, practical guide to GPU monitoring (nvidia-smi walkthrough, DCGM, NetQ), GPU sharing decision flowchart (Passthrough, MIG, vGPU, Run:ai), MIG CLI commands, Slurm vs Kubernetes, GPU Operator, BCM, and Fleet Command.
 type: concept
 tags:
@@ -194,6 +195,262 @@ Inside a MIG-capable GPU, the hardware splits into a fixed number of **compute s
 {: .note}
 > **One important catch — placement rules!**  
 > Even if the math adds up, MIG requires slices to sit in **contiguous, properly aligned hardware slots** (you can't stitch scattered gaps together). Always double-check valid layouts with **`nvidia-smi mig -lgipp`** before creating instances.
+
+<div class="mt-card" id="mig-calc" aria-label="Interactive MIG Partition Calculator">
+  <div class="mt-head">
+    <div>
+      <span class="mt-eyebrow"><i class="fas fa-microchip" aria-hidden="true"></i> Interactive Tool</span>
+      <h3 class="mt-title">MIG Partition Calculator</h3>
+    </div>
+    <span class="mt-badge" id="mig-status-badge">Ready</span>
+  </div>
+
+  <div class="mt-grid-2" style="margin-bottom:14px">
+    <div class="mt-field">
+      <label for="mig-gpu-select">GPU Model</label>
+      <select class="mt-select" id="mig-gpu-select">
+        <option value="h100_80">H100 / A100 (80 GB)</option>
+        <option value="a100_40">A100 (40 GB)</option>
+        <option value="h200_141">H200 (141 GB)</option>
+        <option value="b200_180">B200 (180 GB)</option>
+        <option value="a30_24">A30 (24 GB)</option>
+      </select>
+    </div>
+    <div class="mt-field">
+      <label for="mig-gpu-id">GPU Index (for CLI)</label>
+      <input class="mt-input" id="mig-gpu-id" type="number" min="0" max="15" value="0" />
+    </div>
+  </div>
+
+  <div class="mt-presets">
+    <button type="button" class="mt-pill" id="mig-preset-max">Max smallest slices</button>
+    <button type="button" class="mt-pill" id="mig-preset-mixed">Balanced mixed layout</button>
+    <button type="button" class="mt-pill" id="mig-preset-clear">Clear</button>
+  </div>
+
+  <div class="mt-profiles" id="mig-profiles"></div>
+
+  <div class="mt-grid-3">
+    <div class="mt-stat">
+      <div class="mt-stat-label">Instances</div>
+      <div class="mt-stat-val is-accent" id="mig-stat-count">0</div>
+      <div class="mt-stat-sub" id="mig-stat-max">Max 7</div>
+    </div>
+    <div class="mt-stat">
+      <div class="mt-stat-label">Compute Slices</div>
+      <div class="mt-stat-val" id="mig-stat-comp">0 / 7</div>
+      <div class="mt-stat-sub" id="mig-stat-comp-left">7 free</div>
+    </div>
+    <div class="mt-stat">
+      <div class="mt-stat-label">Memory Allocated</div>
+      <div class="mt-stat-val" id="mig-stat-vram">0 GB</div>
+      <div class="mt-stat-sub" id="mig-stat-vram-left">80 GB free</div>
+    </div>
+  </div>
+
+  <div class="mt-bars">
+    <div class="mt-bar-row">
+      <div class="mt-bar-meta"><span>Compute slices</span><span id="mig-bar-comp-lbl">0 / 7</span></div>
+      <div class="mt-bar-track"><div class="mt-bar-fill" id="mig-bar-comp" style="width:0%"></div></div>
+    </div>
+    <div class="mt-bar-row">
+      <div class="mt-bar-meta"><span>Memory slices</span><span id="mig-bar-mem-lbl">0 / 8</span></div>
+      <div class="mt-bar-track"><div class="mt-bar-fill" id="mig-bar-mem" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="mt-output-wrap">
+    <div class="mt-output-head">
+      <span>Generated nvidia-smi command</span>
+      <button type="button" class="mt-copy-btn" id="mig-copy-btn">Copy</button>
+    </div>
+    <pre class="mt-output-pre" id="mig-cmd"># Select one or more profiles above</pre>
+  </div>
+  <p class="mt-note">Always verify exact slot placement on your hardware with <code>nvidia-smi mig -lgipp</code> before creating instances.</p>
+</div>
+
+<script>
+(function () {
+  var SPECS = {
+    h100_80: {
+      comp: 7, mem: 8, vram: 80,
+      profiles: [
+        { name: '1g.10gb', c: 1, m: 1, gb: 10 },
+        { name: '1g.20gb', c: 1, m: 2, gb: 20 },
+        { name: '2g.20gb', c: 2, m: 2, gb: 20 },
+        { name: '3g.40gb', c: 3, m: 4, gb: 40 },
+        { name: '4g.40gb', c: 4, m: 4, gb: 40 },
+        { name: '7g.80gb', c: 7, m: 8, gb: 80 }
+      ],
+      mixed: { '3g.40gb': 1, '2g.20gb': 2 }
+    },
+    a100_40: {
+      comp: 7, mem: 8, vram: 40,
+      profiles: [
+        { name: '1g.5gb',  c: 1, m: 1, gb: 5 },
+        { name: '1g.10gb', c: 1, m: 2, gb: 10 },
+        { name: '2g.10gb', c: 2, m: 2, gb: 10 },
+        { name: '3g.20gb', c: 3, m: 4, gb: 20 },
+        { name: '4g.20gb', c: 4, m: 4, gb: 20 },
+        { name: '7g.40gb', c: 7, m: 8, gb: 40 }
+      ],
+      mixed: { '3g.20gb': 1, '2g.10gb': 2 }
+    },
+    h200_141: {
+      comp: 7, mem: 8, vram: 141,
+      profiles: [
+        { name: '1g.18gb', c: 1, m: 1, gb: 18 },
+        { name: '1g.35gb', c: 1, m: 2, gb: 35 },
+        { name: '2g.35gb', c: 2, m: 2, gb: 35 },
+        { name: '3g.71gb', c: 3, m: 4, gb: 71 },
+        { name: '4g.71gb', c: 4, m: 4, gb: 71 },
+        { name: '7g.141gb', c: 7, m: 8, gb: 141 }
+      ],
+      mixed: { '3g.71gb': 1, '2g.35gb': 2 }
+    },
+    b200_180: {
+      comp: 7, mem: 8, vram: 180,
+      profiles: [
+        { name: '1g.23gb', c: 1, m: 1, gb: 23 },
+        { name: '1g.45gb', c: 1, m: 2, gb: 45 },
+        { name: '2g.45gb', c: 2, m: 2, gb: 45 },
+        { name: '3g.90gb', c: 3, m: 4, gb: 90 },
+        { name: '4g.90gb', c: 4, m: 4, gb: 90 },
+        { name: '7g.180gb', c: 7, m: 8, gb: 180 }
+      ],
+      mixed: { '3g.90gb': 1, '2g.45gb': 2 }
+    },
+    a30_24: {
+      comp: 4, mem: 4, vram: 24,
+      profiles: [
+        { name: '1g.6gb',  c: 1, m: 1, gb: 6 },
+        { name: '2g.12gb', c: 2, m: 2, gb: 12 },
+        { name: '4g.24gb', c: 4, m: 4, gb: 24 }
+      ],
+      mixed: { '2g.12gb': 1, '1g.6gb': 2 }
+    }
+  };
+
+  var sel = document.getElementById('mig-gpu-select');
+  var gpuIdEl = document.getElementById('mig-gpu-id');
+  var listEl = document.getElementById('mig-profiles');
+  var badgeEl = document.getElementById('mig-status-badge');
+  var cmdEl = document.getElementById('mig-cmd');
+  var copyBtn = document.getElementById('mig-copy-btn');
+  if (!sel || !listEl) return;
+
+  var counts = {};
+
+  function used() {
+    var spec = SPECS[sel.value];
+    var c = 0, m = 0, gb = 0, n = 0;
+    spec.profiles.forEach(function (p) {
+      var k = counts[p.name] || 0;
+      c += p.c * k; m += p.m * k; gb += p.gb * k; n += k;
+    });
+    return { c: c, m: m, gb: gb, n: n };
+  }
+
+  function render() {
+    var spec = SPECS[sel.value];
+    var u = used();
+
+    listEl.innerHTML = spec.profiles.map(function (p) {
+      var k = counts[p.name] || 0;
+      var canAdd = (u.c + p.c <= spec.comp) && (u.m + p.m <= spec.mem);
+      return '<div class="mt-prof-row">' +
+        '<div class="mt-prof-info"><div class="mt-prof-name">' + p.name + '</div>' +
+        '<div class="mt-prof-meta">' + p.c + ' compute · ' + p.m + ' mem slice</div></div>' +
+        '<div class="mt-stepper">' +
+        '<button type="button" class="mt-step-btn" data-act="dec" data-p="' + p.name + '"' + (k === 0 ? ' disabled' : '') + '>−</button>' +
+        '<span class="mt-step-count">' + k + '</span>' +
+        '<button type="button" class="mt-step-btn" data-act="inc" data-p="' + p.name + '"' + (!canAdd ? ' disabled' : '') + '>+</button>' +
+        '</div></div>';
+    }).join('');
+
+    var shownGb = Math.min(u.gb, spec.vram);
+    var freeC = spec.comp - u.c;
+    var freeM = spec.mem - u.m;
+
+    document.getElementById('mig-stat-count').textContent = u.n;
+    document.getElementById('mig-stat-max').textContent = 'Max ' + spec.comp + ' instances';
+    document.getElementById('mig-stat-comp').textContent = u.c + ' / ' + spec.comp;
+    document.getElementById('mig-stat-comp-left').textContent = freeC + ' free';
+    document.getElementById('mig-stat-vram').textContent = shownGb + ' GB';
+    document.getElementById('mig-stat-vram-left').textContent = Math.max(0, spec.vram - shownGb) + ' GB unallocated';
+    document.getElementById('mig-bar-comp-lbl').textContent = u.c + ' / ' + spec.comp;
+    document.getElementById('mig-bar-mem-lbl').textContent = u.m + ' / ' + spec.mem;
+    document.getElementById('mig-bar-comp').style.width = (u.c / spec.comp * 100) + '%';
+    document.getElementById('mig-bar-mem').style.width = (u.m / spec.mem * 100) + '%';
+
+    if (u.n === 0) {
+      badgeEl.textContent = 'Empty layout';
+      badgeEl.className = 'mt-badge';
+      cmdEl.textContent = '# Select one or more profiles above';
+      return;
+    }
+
+    if (freeC === 0 && freeM === 0) {
+      badgeEl.textContent = '100% allocated';
+      badgeEl.className = 'mt-badge';
+    } else if (freeC === 0 && freeM > 0) {
+      badgeEl.textContent = 'Compute full (' + freeM + ' mem slice idle)';
+      badgeEl.className = 'mt-badge is-warn';
+    } else {
+      badgeEl.textContent = 'Fits (' + freeC + ' compute free)';
+      badgeEl.className = 'mt-badge';
+    }
+
+    var args = [];
+    spec.profiles.forEach(function (p) {
+      var k = counts[p.name] || 0;
+      for (var i = 0; i < k; i++) args.push(p.name);
+    });
+    var gid = parseInt(gpuIdEl.value, 10) || 0;
+    cmdEl.textContent =
+      'sudo nvidia-smi -i ' + gid + ' -mig 1\n' +
+      'sudo nvidia-smi mig -i ' + gid + ' -cgi ' + args.join(',') + ' -C';
+  }
+
+  listEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.mt-step-btn');
+    if (!b) return;
+    var p = b.dataset.p;
+    if (b.dataset.act === 'inc') counts[p] = (counts[p] || 0) + 1;
+    else counts[p] = Math.max(0, (counts[p] || 0) - 1);
+    render();
+  });
+
+  sel.addEventListener('change', function () {
+    counts = Object.assign({}, SPECS[sel.value].mixed);
+    render();
+  });
+  gpuIdEl.addEventListener('input', render);
+
+  document.getElementById('mig-preset-max').addEventListener('click', function () {
+    var spec = SPECS[sel.value];
+    counts = {};
+    counts[spec.profiles[0].name] = spec.comp;
+    render();
+  });
+  document.getElementById('mig-preset-mixed').addEventListener('click', function () {
+    counts = Object.assign({}, SPECS[sel.value].mixed);
+    render();
+  });
+  document.getElementById('mig-preset-clear').addEventListener('click', function () {
+    counts = {};
+    render();
+  });
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(cmdEl.textContent);
+    copyBtn.textContent = 'Copied';
+    setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1400);
+  });
+
+  counts = Object.assign({}, SPECS[sel.value].mixed);
+  render();
+})();
+</script>
 
 ### Two Quick MIG Gotchas to Know
 1. **GPU Instances (GI) vs Compute Instances (CI):** The limits above are for **GPU Instances** (each with dedicated memory and SMs). Inside a GI, you can further divide compute units into multiple **Compute Instances** (listed with `nvidia-smi mig -lcip`) that share that GI's memory bandwidth.

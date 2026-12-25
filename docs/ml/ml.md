@@ -4,7 +4,7 @@ title: ML | Jatin Sharma
 nav_order: 4
 permalink: /docs/ml/
 hero_tag: Machine Learning
-hero_title: 🧠 Machine Learning
+hero_title: Machine Learning
 hero_intro: <p>Exploring machine learning models, distributed training, and AI infrastructure.</p>
 type: concept
 tags:
@@ -14,7 +14,7 @@ timestamp: '2026-06-03T10:14:12Z'
 
 <!-- Machine Learning Projects -->
 <section class="projects-section reveal" aria-labelledby="ml-heading">
-  <h2 id="ml-heading">🧠 Machine Learning Focus</h2>
+  <h2 id="ml-heading"><span class="ic-badge" aria-hidden="true"><i class="fas fa-brain"></i></span> Machine Learning Focus</h2>
 
   <div class="bento-projects-grid">
     <article class="project-card card-teal wide reveal">

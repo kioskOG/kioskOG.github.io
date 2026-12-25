@@ -15,7 +15,7 @@ timestamp: '2026-06-04T11:57:28Z'
 
 # Introduction to System Design
 
-## ✍️ 1.1 What is System Design?
+## 1.1 What is System Design?
 
 >> System Design is the process of defining the architecture, components, modules, interfaces, and data for a system to satisfy specified requirements.
 
@@ -24,7 +24,7 @@ Think about it like this:
    - Building a small script = No big design needed.
    - Building an Instagram scale app = You need a **proper design** to handle millions of users, images, videos, scaling, security, etc.
 
-### ✅ System Design is about:
+### System Design is about:
 
    - How your system will handle millions of users?
    - How will it stay reliable if servers crash?
@@ -33,7 +33,7 @@ Think about it like this:
    - How secure and optimized will it be?
 
 
-### ✍️ 1.2 Why System Design is Important?
+### 1.2 Why System Design is Important?
 
    - **Scalability**: Your app should handle 1 user → 1M users easily.
    - **Reliability**: Systems shouldn't crash if 1 server fails.
@@ -43,7 +43,7 @@ Think about it like this:
 
 >> In real world, even if your code is perfect, if the system crashes under load, users leave 🚀
 
-### ✍️ 1.3 Types of System Design
+### 1.3 Types of System Design
 
 Type | Focus Area
 High-Level Design (HLD) | Big picture (services, APIs, databases, scaling, caching)
@@ -57,7 +57,7 @@ In interviews or real projects:
 
 ---
 
-### 🚀 Mini Challenge for You:
+### Mini Challenge for You:
 (Optional but recommended for better learning!)
 
 > 🧠 Question:
@@ -65,7 +65,7 @@ Imagine you are building a basic chat app (like WhatsApp).
 
 How would you start thinking about it from a system design point of view? (not code – just broad ideas)
 
-### 🚀 System design thought process would look like this for a Chat App:
+### System design thought process would look like this for a Chat App:
 
 
 Layer | Focus
@@ -79,7 +79,7 @@ Caching | Redis/Memcached for fast message reads, online status etc.
 Monitoring & Alerts | Track server health, latency, failures using CloudWatch, Datadog, etc.
 
 
-### 🧠 In short:
+### In short:
 When you think system design, break it into these:
 
 ```bash

@@ -14,12 +14,12 @@ tags:
 - domains
 timestamp: '2026-04-16T18:17:09Z'
 ---
-# 🌐 Custom domain names using Kubernetes CoreDNS
+# Custom domain names using Kubernetes CoreDNS
 
 ![coredns](./images/coredns.png)
 
 
-## **✨ Introduction**
+## **Introduction**
 
 🎯 **CoreDNS** is the DNS service discovery plugin for Kubernetes. It replaces the older `kube-dns` and is pre-installed in the `kube-system` namespace.
 
@@ -27,7 +27,7 @@ timestamp: '2026-04-16T18:17:09Z'
 
 ---
 
-### **🔍 Getting Started**
+### **Getting Started**
 
 📜 Check the current CoreDNS setup:
 ```shell
@@ -44,7 +44,7 @@ kubectl describe configmap coredns -n kube-system
 
 ### To provide a custom confiuration, we can use the coredns custom confgmap.
 
-#### 🛠️ Customizing CoreDNS
+#### Customizing CoreDNS
 > 1) Save the following as `create custome-configmap.yaml`
 ```yaml
 apiVersion: v1
@@ -119,13 +119,13 @@ kubectl get deploy,svc -n kong
 ```
 
 
-### 🧩 Explanation:
+### Explanation:
 
 > 🔄 Incoming domain `apache2.kong.devops.com` will be rewritten as `apache2.kong.svc.cluster.local.`
 
 > 🔄 Incoming domain `nginx.default.devops.com` will be rewritten as `nginx.default.svc.cluster.local.`
 
-### 🧪 Testing:
+### Testing:
 > Let us try resolving with `.devops.com` . Andunderstand how that works.
 
 > ✅ `nginx.default.devops.com` → should resolve to `nginx.default.svc.cluster.local.`

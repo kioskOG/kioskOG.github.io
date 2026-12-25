@@ -490,5 +490,5 @@ kube-system       kube-root-ca.crt                                       1      
 <!-- https://medium.com/@amitmavgupta/cilium-installing-cilium-in-eks-with-no-kube-proxy-86f54a56c360 -->
 
 
-## 🌟Conclusion 🌟
+## Conclusion
 Hopefully, this post gave you a good overview of how to install Cilium on EKS in ENI or Overlay mode with no kube-proxy. Thank you for Reading !! 🙌🏻😁📃, see you in the next blog.
