@@ -51,6 +51,23 @@ timestamp: '2026-10-31T12:00:00Z'
   <article class="project-card card-gold reveal">
     <div class="card-link">
       <div class="project-head">
+        <h3 class="project-title">NCA-AIIO Practice Tests (200 Questions)</h3>
+        <a class="project-open" href="/docs/ai/Exams-Prep/nca-aiio-practice-tests/">Launch Tests <i class="fas fa-play" aria-hidden="true"></i></a>
+      </div>
+      <p class="project-desc">Interactive practice simulator with 200 original scenario questions across four full 50-question tests weighted like the official blueprint (38% AI knowledge, 40% infrastructure, 22% operations). Supports untimed practice mode, timed exam mode (real pace or double time), flagging, explanations, keyboard shortcuts, and browser-saved progress.</p>
+      <div class="tags">
+        <span class="tag">NVIDIA</span>
+        <span class="tag">NCA-AIIO</span>
+        <span class="tag">200 Scenarios</span>
+        <span class="tag">4 Full Tests</span>
+        <span class="tag">Timed &amp; Practice</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="project-card card-gold reveal">
+    <div class="card-link">
+      <div class="project-head">
         <h3 class="project-title">NVIDIA NCA-AIIO Exam Guide</h3>
         <a class="project-open" href="/docs/ai/Exams-Prep/nvidia-nca-aiio/">View Notes <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
       </div>

@@ -1,20 +1,12 @@
 ---
-layout: full-bleed-glass
+layout: doc-page
 title: "Exam Crack Buddy — AI Certification Practice & Mocks"
 parent: AI Certification Exams Prep
 parent_url: /docs/ai/Exams-Prep/
 nav_order: 1
+author: Jatin Sharma
 permalink: /docs/ai/Exams-Prep/exam-crack-buddy/
-hero_tag: "Interactive Simulator"
-hero_title: "⚡ Exam Crack Buddy"
-hero_intro: "<p>Interactive exam console for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01). Practice 400+ curated core and scenario questions with difficulty filters, test yourself under timed mock exam conditions, and master key objectives with memory hooks.</p>"
-nav_buttons:
-- href: /docs/ai/Exams-Prep/
-  label: All Exam Guides
-  icon: fas fa-arrow-left
-- href: /docs/ai/Exams-Prep/assets/exam-crack-buddy.zip
-  label: Download Offline Bundle
-  icon: fas fa-download
+description: "Interactive exam console for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01) with 400+ curated core and scenario questions, timed mocks, and memory hooks."
 type: concept
 tags:
 - ai
@@ -24,11 +16,21 @@ tags:
 timestamp: '2026-10-31T12:00:00Z'
 ---
 
+<p>Interactive exam console for <strong>NVIDIA NCA-AIIO</strong> and <strong>AWS Certified AI Practitioner (AIF-C01)</strong>. Practice 400+ curated core and scenario questions with difficulty filters, test yourself under timed mock exam conditions, and master key objectives with memory hooks. <a href="/docs/ai/Exams-Prep/assets/exam-crack-buddy.zip" download>Download Offline Bundle (.ZIP)</a></p>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
 
 <style>
+/* Give interactive simulator full content width while keeping the left navigation pane */
+@media (min-width: 901px) {
+  .doc-layout { grid-template-columns: 260px 1fr !important; }
+  .doc-article { max-width: 100% !important; padding: 28px 32px 64px !important; }
+}
+.doc-right-sidebar,
+.mobile-toc-btn { display: none !important; }
+
 /* ==========================================================================
    Exam Crack Buddy Console Styling
    ========================================================================== */

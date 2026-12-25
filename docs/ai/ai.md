@@ -128,7 +128,7 @@ timestamp: '2026-06-30T11:56:08Z'
       </div>
     </article>
 
-    <article class="project-card card-gold normal reveal">
+    <article class="project-card card-gold wide reveal">
       <div class="card-link" tabindex="0">
         <div class="project-head">
           <h3 class="project-title">AI Infra</h3>
@@ -136,10 +136,15 @@ timestamp: '2026-06-30T11:56:08Z'
             View Docs <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
         </div>
-        <p class="project-desc">AI Infra is a collection of resources for learning about AI infrastructure, including CPUs, GPUs, DPUs, TPUs, LPUs, and NPUs.</p>
+        <p class="project-desc">Plain-English guides to AI processors, storage, CUDA &amp; GPU architecture, the NVIDIA software stack, AI data center networking, and GPU cluster operations.</p>
         <div class="tags">
           <a class="tag" href="/docs/ai/AI-Infra/cpu-vs-gpu-vs-dpu-vs-tpu-vs-lpu-vs-npu/">CPU vs GPU vs DPU vs TPU vs LPU vs NPU</a>
           <a class="tag" href="/docs/ai/AI-Infra/NVMe-vs-NFS-vs-Distributed-vs-Parallel-File-Systems/">NVMe vs NFS vs Distributed vs Parallel File Systems</a>
+          <a class="tag" href="/docs/ai/AI-Infra/cuda-and-gpu-architecture-explained/">CUDA &amp; GPU Architecture</a>
+          <a class="tag" href="/docs/ai/AI-Infra/nvidia-ai-software-stack-explained/">NVIDIA Software Stack</a>
+          <a class="tag" href="/docs/ai/AI-Infra/ai-data-center-hardware-and-networking/">Data Center Hardware &amp; Networking</a>
+          <a class="tag" href="/docs/ai/AI-Infra/sharing-monitoring-and-managing-gpu-clusters/">MIG, vGPU, DCGM, K8s &amp; Slurm</a>
+          <a class="tag" href="/docs/ai/AI-Infra/nvidia-nca-aiio-acronyms-and-quick-revision/">NCA-AIIO Cheat Sheet</a>
         </div>
       </div>
     </article>
@@ -155,6 +160,7 @@ timestamp: '2026-06-30T11:56:08Z'
         <p class="project-desc">Interactive exam simulator, comprehensive study notes, 400+ practice questions across Core and Scenario sets, and timed mock tests for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01).</p>
         <div class="tags">
           <a class="tag" href="/docs/ai/Exams-Prep/exam-crack-buddy/">Exam Crack Buddy</a>
+          <a class="tag" href="/docs/ai/Exams-Prep/nca-aiio-practice-tests/">NCA-AIIO Practice Tests</a>
           <a class="tag" href="/docs/ai/Exams-Prep/nvidia-nca-aiio/">NVIDIA NCA-AIIO</a>
           <a class="tag" href="/docs/ai/Exams-Prep/aws-aif-c01/">AWS AIF-C01</a>
         </div>
