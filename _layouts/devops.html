@@ -13,7 +13,7 @@
   <!-- Theme Blocker Script -->
   <script>
     (function () {
-      var savedTheme = localStorage.getItem('theme-preset') || 'light';
+      var savedTheme = localStorage.getItem('theme-preset') || 'forest-cream';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -165,17 +165,22 @@
     {% include site-nav.html main_id="content" %}
 
     <!-- HERO -->
-    <header class="page-hero">
-      <span class="hero-label">// Protocol: {{ page.hero_tag | default: 'Platform Engineering' }}</span>
-      <h1 class="hero-title">
-        Deploying <span class="ink-underline">Infrastructure & Clusters</span> at scale.
-      </h1>
-      <p class="hero-intro">
-        Orchestration, automation, security configuration, and observability for resilient web-scale platforms.
-      </p>
-      <div class="hero-actions">
-        <a href="#content" class="btn-human">Explore Focus Areas <i class="fas fa-arrow-right"></i></a>
-        <a href="{{ '/docs/about/contact/' | relative_url }}" class="btn-text">Get in Touch</a>
+    {%- assign devops_count = site.pages | where: "layout", "doc-page" | where_exp: "p", "p.url contains '/docs/devops/'" | size -%}
+    <header class="ph-hero" aria-labelledby="devops-hero-title">
+      <div class="ph-watermark" aria-hidden="true">DEVOPS</div>
+      <div class="ph-inner">
+        <div class="ph-copy">
+          <div class="ph-pill-row">
+            <span class="ph-tag"><span class="ph-dot" aria-hidden="true"></span> {{ page.hero_tag | default: 'Platform Engineering' }}</span>
+            <span class="ph-count">{{ devops_count }} guides</span>
+          </div>
+          <h1 id="devops-hero-title" class="ph-title">Deploying <em>Infrastructure &amp; Clusters</em> at scale.</h1>
+          <p class="ph-intro">Orchestration, automation, security configuration, and observability for resilient web-scale platforms.</p>
+          <div class="ph-actions">
+            <a href="#content" class="ph-btn-solid">Explore focus areas <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ '/docs/about/contact/' | relative_url }}" class="ph-btn-outline">Get in Touch</a>
+          </div>
+        </div>
       </div>
     </header>
 

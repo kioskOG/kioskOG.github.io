@@ -13,7 +13,7 @@
   <!-- Theme Blocker Script -->
   <script>
     (function () {
-      var savedTheme = localStorage.getItem('theme-preset') || 'light';
+      var savedTheme = localStorage.getItem('theme-preset') || 'forest-cream';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -196,18 +196,23 @@
     {% include site-nav.html main_id="content" %}
 
     <!-- HERO -->
-    <header class="page-hero">
-      <span class="hero-label">// Protocol: {{ page.hero_tag | default: 'Artificial Intelligence' }}</span>
-      <h1 class="hero-title">
-        Building <span class="ink-underline">Autonomous Systems</span> that think like humans.
-      </h1>
-      <p class="hero-intro">
-        Bridging the gap between computational power and human-centric design. Focused on agentic workflows, scalable
-        inference, and ethical AI development.
-      </p>
-      <div class="hero-actions">
-        <a href="#content" class="btn-human">Explore Documentation <i class="fas fa-arrow-right"></i></a>
-        <a href="{{ '/docs/about/contact/' | relative_url }}" class="btn-text">Get in Touch</a>
+    {%- assign ai_count = site.pages | where: "layout", "doc-page" | where_exp: "p", "p.url contains '/docs/ai/'" | size -%}
+    <header class="ph-hero" aria-labelledby="ai-hero-title">
+      <div class="ph-watermark" aria-hidden="true">AI&nbsp;INFRA</div>
+      <div class="ph-inner">
+        <div class="ph-copy">
+          <div class="ph-pill-row">
+            <span class="ph-tag"><span class="ph-dot" aria-hidden="true"></span> {{ page.hero_tag | default: 'Artificial Intelligence' }}</span>
+            <span class="ph-count">{{ ai_count }} guides</span>
+          </div>
+          <h1 id="ai-hero-title" class="ph-title">Building <em>Autonomous Systems</em> that think like humans.</h1>
+          <p class="ph-intro">Bridging computational power and human-centric design — covering GPU infrastructure, agentic workflows, RAG, MCP, and scalable inference.</p>
+          <div class="ph-actions">
+            <a href="#content" class="ph-btn-solid">Explore guides <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ '/docs/ai/Exams-Prep/nca-aiio-practice-tests/' | relative_url }}" class="ph-btn-outline">200Q Simulator</a>
+            <a href="{{ '/docs/about/contact/' | relative_url }}" class="ph-btn-outline">Get in Touch</a>
+          </div>
+        </div>
       </div>
     </header>
 

@@ -1,0 +1,1165 @@
+---
+layout: doc-page
+title: "NCA-AIIO Practice Tests — 200 Free Scenario Questions"
+parent: AI Certification Exams Prep
+parent_url: /docs/ai/Exams-Prep/
+nav_order: 4
+author: Jatin Sharma
+permalink: /docs/ai/Exams-Prep/nca-aiio-practice-tests/
+description: "Free NVIDIA NCA-AIIO practice exam: 200 original scenario questions with explanations, in untimed practice mode or timed exam mode, weighted like the official blueprint."
+type: concept
+tags:
+- ai
+- exams
+- nvidia
+- nca-aiio
+- practice
+timestamp: '2026-12-25T05:58:00Z'
+---
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+
+<style>
+/* Give interactive simulator full content width while keeping the left navigation pane */
+@media (min-width: 901px) {
+  .doc-layout { grid-template-columns: 260px 1fr !important; }
+  .doc-article { max-width: 100% !important; padding: 28px 32px 64px !important; }
+}
+.doc-right-sidebar,
+.mobile-toc-btn { display: none !important; }
+
+/* Scoped styling for NCA-AIIO Practice Tests inside doc-page layout */
+#nca-app {
+  --nca-bg: #ffffff;
+  --nca-surface: #f6f8fb;
+  --nca-ink: #10131a;
+  --nca-mut: #555c69;
+  --nca-line: #cfd4dc;
+  --nca-soft: #eef4fa;
+  --nca-blue: #0b4f8a;
+  --nca-on: #ffffff;
+  --nca-red: #c1121f;
+  --nca-rsoft: #fdeeee;
+  --nca-field: #0b4f8a;
+
+  color: var(--nca-ink);
+  background: var(--nca-bg);
+  border: 1px solid var(--nca-line);
+  border-radius: 16px;
+  overflow: clip;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  font-family: Literata, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 auto 24px;
+  max-width: 1120px;
+}
+
+html[data-theme="dark"] #nca-app,
+html[data-theme="dracula"] #nca-app,
+html[data-theme="nord"] #nca-app,
+html[data-theme="emerald"] #nca-app {
+  --nca-bg: #0f1217;
+  --nca-surface: #151a22;
+  --nca-ink: #eceef2;
+  --nca-mut: #a6adba;
+  --nca-line: #303846;
+  --nca-soft: #18212d;
+  --nca-blue: #8cc4f5;
+  --nca-on: #0f1217;
+  --nca-red: #ff8a8f;
+  --nca-rsoft: #2d191c;
+  --nca-field: #0a365f;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="plum-gold"] #nca-app {
+  --nca-bg: #342F39;
+  --nca-surface: #2C2830;
+  --nca-ink: #F5F1F8;
+  --nca-mut: #B0A3BC;
+  --nca-line: rgba(107, 88, 124, 0.5);
+  --nca-soft: rgba(107, 88, 124, 0.28);
+  --nca-blue: #F3BF4C;
+  --nca-on: #2C2830;
+  --nca-red: #F48F96;
+  --nca-rsoft: rgba(244, 143, 150, 0.14);
+  --nca-field: #252129;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="forest-cream"] #nca-app {
+  --nca-bg: #FAF6EF;
+  --nca-surface: #F5EFE6;
+  --nca-ink: #143326;
+  --nca-mut: #5C6B62;
+  --nca-line: rgba(26, 66, 49, 0.18);
+  --nca-soft: rgba(26, 66, 49, 0.09);
+  --nca-blue: #1A4231;
+  --nca-on: #FAF6EF;
+  --nca-red: #A62626;
+  --nca-rsoft: rgba(166, 38, 38, 0.09);
+  --nca-field: #1A4231;
+  box-shadow: 0 12px 32px rgba(20, 51, 38, 0.14);
+}
+
+#nca-app *,
+#nca-app *::before,
+#nca-app *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#nca-app [hidden] {
+  display: none !important;
+}
+
+#nca-app h1,
+#nca-app h2,
+#nca-app h3 {
+  font-family: Literata, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+  color: inherit;
+}
+
+#nca-app h2 { font-size: 26px; }
+#nca-app h3 { font-size: 19px; }
+#nca-app p { margin: 0; color: inherit; }
+
+#nca-app .band {
+  padding: clamp(24px, 4vw, 44px) clamp(18px, 4vw, 40px);
+}
+
+#nca-app .in {
+  max-width: 1040px;
+  margin: auto;
+}
+
+#nca-app button,
+#nca-app select {
+  font: inherit;
+  color: var(--nca-ink);
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--nca-line);
+  background: var(--nca-bg);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+#nca-app button:hover:not(:disabled) {
+  border-color: var(--nca-blue);
+}
+
+#nca-app button.go {
+  background: var(--nca-blue);
+  border-color: var(--nca-blue);
+  color: var(--nca-on);
+  font-weight: 600;
+}
+
+#nca-app button.go:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+#nca-app button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#nca-app :focus-visible {
+  outline: 3px solid var(--nca-red);
+  outline-offset: 2px;
+}
+
+#nca-app .mut {
+  color: var(--nca-mut);
+  font-size: 15px;
+}
+
+#nca-app .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+#nca-app .bar {
+  height: 10px;
+  background: var(--nca-line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#nca-app .bar i {
+  display: block;
+  height: 100%;
+  background: var(--nca-blue);
+  transition: width 0.25s ease;
+}
+
+/* Home & Results hero bands inside the card */
+#nca-app .hero {
+  background: var(--nca-field);
+  color: #ffffff;
+}
+
+#nca-app .hero h2.app-title {
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+#nca-app .hero h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+#nca-app .hero .in > p {
+  margin: 10px 0 24px;
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+#nca-app .modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+#nca-app .mode {
+  background: var(--nca-bg);
+  color: var(--nca-ink);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#nca-app .mode > p {
+  color: var(--nca-mut);
+  font-size: 15px;
+  flex: 1;
+}
+
+#nca-app .mode h2 {
+  font-size: 24px;
+  color: var(--nca-ink);
+}
+
+#nca-app .mode label {
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+  color: var(--nca-ink);
+}
+
+#nca-app .mode select {
+  width: 100%;
+  font-size: 16px;
+}
+
+#nca-app .mode dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-block: 1px solid var(--nca-line);
+  padding: 12px 0;
+}
+
+#nca-app dt {
+  font-size: 13px;
+  color: var(--nca-mut);
+}
+
+#nca-app dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--nca-ink);
+}
+
+#nca-app #resume {
+  background: #ffffff;
+  color: #10131a;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  justify-content: space-between;
+}
+
+#nca-app #resume button {
+  color: #10131a;
+  background: #ffffff;
+  border-color: #8a93a1;
+}
+
+#nca-app #resume .go {
+  background: #0b4f8a;
+  border-color: #0b4f8a;
+  color: #ffffff;
+}
+
+#nca-app .two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px;
+}
+
+#nca-app .dom {
+  margin-top: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+#nca-app .dom div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#nca-app #hist {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+#nca-app #hist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--nca-line);
+}
+
+#nca-app #hist b {
+  white-space: nowrap;
+}
+
+/* Quiz mode view */
+#nca-app #top {
+  position: sticky;
+  top: var(--nav-h, 64px);
+  z-index: 20;
+  background: var(--nca-field);
+  color: #ffffff;
+  padding: 12px clamp(16px, 4vw, 32px);
+}
+
+#nca-app #top .in {
+  max-width: 780px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#nca-app #top button {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+#nca-app #top button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+
+#nca-app #clock {
+  font-weight: 600;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+#nca-app #clock.low {
+  background: #ffffff;
+  color: #c1121f;
+  border-radius: 6px;
+  padding: 2px 10px;
+}
+
+#nca-app #top .bar {
+  max-width: 780px;
+  margin: 10px auto 0;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+#nca-app #top .bar i {
+  background: #ffffff;
+}
+
+#nca-app .q {
+  max-width: 780px;
+  margin: auto;
+  padding: 28px 18px 40px;
+}
+
+#nca-app .q h2#qt {
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.4;
+  margin: 10px 0 22px;
+  text-wrap: pretty;
+  color: var(--nca-ink);
+}
+
+#nca-app .opt {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: start;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--nca-bg);
+  color: var(--nca-ink);
+}
+
+#nca-app .opt b {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--nca-mut);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+#nca-app .multi .opt b {
+  border-radius: 5px;
+}
+
+#nca-app .opt span {
+  padding-top: 1px;
+  flex: 1;
+}
+
+#nca-app .opt em {
+  font-style: normal;
+  font-weight: 600;
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+#nca-app .opt[aria-checked="true"] {
+  border-color: var(--nca-blue);
+  background: var(--nca-soft);
+  box-shadow: inset 0 0 0 1px var(--nca-blue);
+}
+
+#nca-app .opt[aria-checked="true"] b {
+  background: var(--nca-blue);
+  border-color: var(--nca-blue);
+  color: var(--nca-on);
+}
+
+#nca-app .opt:disabled {
+  opacity: 1;
+}
+
+#nca-app .opt.ok {
+  border-color: var(--nca-blue);
+  background: var(--nca-soft);
+  box-shadow: inset 0 0 0 1px var(--nca-blue);
+}
+
+#nca-app .opt.ok em {
+  color: var(--nca-blue);
+}
+
+#nca-app .opt.no {
+  border-color: var(--nca-red);
+  background: var(--nca-rsoft);
+  box-shadow: inset 0 0 0 1px var(--nca-red);
+}
+
+#nca-app .opt.no b {
+  background: var(--nca-red);
+  border-color: var(--nca-red);
+  color: #ffffff;
+}
+
+#nca-app .opt.no em {
+  color: var(--nca-red);
+}
+
+#nca-app #why {
+  border-radius: 10px;
+  background: var(--nca-soft);
+  padding: 18px;
+  margin-top: 18px;
+  border: 1px solid var(--nca-line);
+}
+
+#nca-app #why h3 {
+  margin-bottom: 6px;
+  color: var(--nca-blue);
+}
+
+#nca-app #why.bad {
+  background: var(--nca-rsoft);
+  border-color: var(--nca-red);
+}
+
+#nca-app #why.bad h3 {
+  color: var(--nca-red);
+}
+
+#nca-app #why .mut {
+  margin-top: 10px;
+}
+
+#nca-app #foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--nca-bg);
+  border-top: 1px solid var(--nca-line);
+  padding: 12px clamp(16px, 4vw, 32px);
+}
+
+#nca-app #foot .in {
+  max-width: 780px;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#nca-app #foot button {
+  padding-inline: 14px;
+}
+
+#nca-app #flag[aria-pressed="true"] {
+  border-color: var(--nca-red);
+  color: var(--nca-red);
+  font-weight: 600;
+}
+
+/* Modal dialog */
+#nca-app dialog {
+  border: 1px solid var(--nca-line);
+  border-radius: 14px;
+  background: var(--nca-bg);
+  color: var(--nca-ink);
+  padding: 24px;
+  width: min(520px, calc(100vw - 32px));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+#nca-app dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#nca-app #grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#nca-app #grid button {
+  padding: 0;
+  position: relative;
+}
+
+#nca-app #grid .a {
+  background: var(--nca-soft);
+  border-color: var(--nca-blue);
+  font-weight: 600;
+}
+
+#nca-app #grid .f::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--nca-red);
+}
+
+#nca-app #grid .c {
+  outline: 2px solid var(--nca-ink);
+}
+
+/* Results view */
+#nca-app .score {
+  font-size: clamp(56px, 12vw, 108px);
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+}
+
+#nca-app .hero .row button {
+  color: #ffffff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+#nca-app .hero .row button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+#nca-app .hero .row .go {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b4f8a;
+}
+
+#nca-app #rev details {
+  border-bottom: 1px solid var(--nca-line);
+  padding: 4px 0;
+}
+
+#nca-app #rev summary {
+  cursor: pointer;
+  padding: 12px 0;
+  display: flex;
+  gap: 12px;
+}
+
+#nca-app #rev summary b {
+  flex: none;
+  width: 96px;
+  color: var(--nca-blue);
+}
+
+#nca-app #rev .w summary b {
+  color: var(--nca-red);
+}
+
+#nca-app #rev ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+#nca-app #rev .r {
+  color: var(--nca-blue);
+  font-weight: 600;
+}
+
+#nca-app #rev .y {
+  color: var(--nca-red);
+  font-weight: 600;
+}
+
+#nca-app #rev details p {
+  padding-bottom: 14px;
+  max-width: 70ch;
+}
+
+#nca-app #filt button[aria-pressed="true"] {
+  background: var(--nca-ink);
+  border-color: var(--nca-ink);
+  color: var(--nca-bg);
+}
+
+#nca-app a.nca-link {
+  color: var(--nca-blue);
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  #nca-app #rev summary {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nca-app *,
+  #nca-app *::before,
+  #nca-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<p>200 original scenario questions across four full 50-question tests weighted like the real NVIDIA NCA-AIIO exam: 38% AI knowledge, 40% infrastructure, and 22% operations.</p>
+
+<div id="nca-app">
+  <section id="home" aria-label="Practice test options">
+    <div class="band hero">
+      <div class="in">
+        <div id="resume" class="row" hidden>
+          <span id="rtext"></span>
+          <span class="row">
+            <button id="rdrop">Discard</button>
+            <button class="go" id="rgo">Resume</button>
+          </span>
+        </div>
+        <div class="modes">
+          <section class="mode">
+            <h2>Practice mode</h2>
+            <p>Answer at your own pace. Check each answer and read why it is right before you move on.</p>
+            <label for="psrc">Questions to practise<select id="psrc"></select></label>
+            <dl>
+              <div><dt>Questions</dt><dd id="pn">50</dd></div>
+              <div><dt>Duration</dt><dd>None</dd></div>
+              <div><dt>Passing score</dt><dd>None</dd></div>
+            </dl>
+            <button class="go" id="pgo" disabled>Start practice</button>
+          </section>
+          <section class="mode">
+            <h2>Exam mode</h2>
+            <p>Work against the clock with no feedback until you submit. Flag questions and return to them, then get a scored report.</p>
+            <label for="xsrc">Test<select id="xsrc"></select></label>
+            <label for="xpace">Pace<select id="xpace"><option value="1">Real exam pace</option><option value="2">Double time</option></select></label>
+            <dl>
+              <div><dt>Questions</dt><dd id="xn">50</dd></div>
+              <div><dt>Duration</dt><dd id="xd">1 h</dd></div>
+              <div><dt>Passing score</dt><dd>70%</dd></div>
+            </dl>
+            <button class="go" id="xgo" disabled>Start exam</button>
+          </section>
+        </div>
+        <p id="err" role="alert" hidden style="margin:16px 0 0">The questions did not load. Reload the page to try again.</p>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="in two">
+        <div>
+          <h2>Your progress</h2>
+          <p class="mut" id="ptext"></p>
+          <div id="doms"></div>
+        </div>
+        <div>
+          <h2>Recent attempts</h2>
+          <ul id="hist"></ul>
+          <p style="margin-top:14px"><button id="reset">Reset progress</button></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="padding-top:0">
+      <p class="in mut">Original study questions, not real exam items, and not affiliated with or endorsed by NVIDIA. Your progress is saved only in this browser. NVIDIA does not publish a passing score, so 70% is a practice target. Topics and weights follow the <a class="nca-link" href="https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/" target="_blank" rel="noopener">official exam blueprint</a>.</p>
+    </div>
+  </section>
+
+  <section id="quiz" hidden aria-label="Active test">
+    <div id="top">
+      <div class="in">
+        <button id="exit">Exit</button>
+        <span id="clock" role="timer"></span>
+        <button id="nav">Questions</button>
+      </div>
+      <div class="bar"><i id="pb"></i></div>
+    </div>
+    <div class="q">
+      <p class="mut" id="meta"></p>
+      <h2 id="qt" tabindex="-1"></h2>
+      <div id="opts"></div>
+      <div id="why" role="status" hidden></div>
+    </div>
+    <div id="foot">
+      <div class="in">
+        <button id="prev">Back</button>
+        <button id="flag" aria-pressed="false">Flag</button>
+        <button class="go" id="next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="res" hidden aria-label="Test results">
+    <div class="band hero">
+      <div class="in">
+        <h2 id="rh" class="app-title"></h2>
+        <div class="score" id="rs" style="margin-top:14px"></div>
+        <p id="rp"></p>
+        <div class="row">
+          <button class="go" id="miss">Practise missed questions</button>
+          <button id="again">Retake</button>
+          <button id="done">Home</button>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="in two">
+        <div>
+          <h2>Score by domain</h2>
+          <div id="rd"></div>
+        </div>
+        <div>
+          <h2>Study next</h2>
+          <div id="weak"></div>
+        </div>
+      </div>
+    </div>
+    <div class="band" style="padding-top:0">
+      <div class="in">
+        <h2>Review answers</h2>
+        <div class="row" id="filt" style="margin:16px 0"></div>
+        <div id="rev"></div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="dlg" aria-labelledby="dh">
+    <h2 id="dh"></h2>
+    <p id="dp" class="mut" style="margin-top:8px"></p>
+    <div id="grid"></div>
+    <div class="row" id="db" style="justify-content:flex-end;margin-top:16px"></div>
+  </dialog>
+</div>
+
+<script type="application/json" id="bank">[
+{"id": "q001", "t": "1.1", "q": "A team's PyTorch training job runs on 4 GPUs but stalls whenever gradients are synchronized. Which NVIDIA library handles the collective operations they should investigate?", "o": ["DALI", "cuDNN", "NCCL", "TensorRT"], "a": [2], "e": "NCCL implements multi-GPU and multi-node collectives such as all-reduce, which is how gradients are synchronized. cuDNN accelerates layer math on one GPU, DALI loads data and TensorRT optimizes inference.", "s": 3},
+{"id": "q002", "t": "1.1", "q": "A developer asks what sits underneath cuDNN, TensorRT and RAPIDS and lets general-purpose code run on NVIDIA GPUs. What is the best answer?", "o": ["DOCA", "Triton", "CUDA", "NGC"], "a": [2], "e": "CUDA is the parallel computing platform and programming model the other libraries build on. DOCA is the equivalent SDK for BlueField DPUs, not GPUs.", "s": 4},
+{"id": "q003", "t": "1.1", "q": "A data science team spends hours running pandas joins and scikit-learn models on CPUs before training starts. They want GPU speed with minimal code changes. What should they adopt?", "o": ["NeMo", "RAPIDS", "TensorRT", "Riva"], "a": [1], "e": "RAPIDS provides cuDF (pandas-like) and cuML (scikit-learn-like) on GPUs. TensorRT speeds up trained models, not data preparation.", "s": 2},
+{"id": "q004", "t": "1.1", "q": "GPU utilization on an image-classification training job hovers at 35%. Profiling shows the CPU is busy decoding and augmenting JPEGs. Which library targets this bottleneck?", "o": ["cuML", "NCCL", "DALI", "TensorRT"], "a": [2], "e": "DALI moves decoding and augmentation onto the GPU, so the training loop stops waiting for the CPU. NCCL would help only if GPU-to-GPU communication were the bottleneck.", "s": 1},
+{"id": "q005", "t": "1.1", "q": "An engineer keeps hitting CUDA, cuDNN and framework version mismatches when setting up new nodes. What is the simplest NVIDIA-recommended way to avoid this?", "o": ["Pull tested framework containers from NGC", "Disable cuDNN and use CPU math libraries", "Compile each framework from source on every node", "Install the newest version of each package separately"], "a": [0], "e": "NGC containers ship with tested combinations of framework, CUDA libraries and dependencies. The host mainly needs a compatible driver and the Container Toolkit.", "s": 4},
+{"id": "q006", "t": "1.1", "q": "A bank wants NVIDIA AI frameworks in production with security patches, long-term support branches and a support contract. Which offering fits?", "o": ["The CUDA Toolkit", "NVIDIA Omniverse", "NVIDIA AI Enterprise", "The public NGC catalog alone"], "a": [2], "e": "NVIDIA AI Enterprise is the licensed, supported software suite. NGC distributes much of the software, but free catalog access does not include enterprise support.", "s": 2},
+{"id": "q007", "t": "1.1", "q": "Which list orders an AI stack correctly from lowest layer to highest?", "o": ["GPU hardware, CUDA libraries, driver, application, framework", "GPU hardware, driver, CUDA libraries, framework, application", "Driver, GPU hardware, framework, CUDA libraries, application", "CUDA libraries, driver, GPU hardware, framework, application"], "a": [1], "e": "The driver talks to the hardware, CUDA libraries sit on the driver, frameworks such as PyTorch call those libraries, and the application sits on top.", "s": 3},
+{"id": "q008", "t": "1.1", "q": "On a new server, nvidia-smi works on the host, but a Docker container reports that no GPU is available. Which component is most likely missing?", "o": ["NVIDIA Container Toolkit", "NVIDIA Triton Inference Server", "NVIDIA Base Command Manager", "NVIDIA Fabric Manager"], "a": [0], "e": "The host driver is working, so the gap is between Docker and the GPU. The Container Toolkit exposes GPUs and driver libraries inside containers.", "s": 1},
+{"id": "q009", "t": "1.1", "q": "A researcher writes a custom convolutional network in PyTorch and gets GPU acceleration without writing any CUDA code. Which library most directly provides the tuned convolution kernels?", "o": ["cuDF", "cuDNN", "DCGM", "NCCL"], "a": [1], "e": "cuDNN supplies optimized deep learning primitives such as convolution, pooling and attention, and frameworks call it automatically. cuDF is for dataframes.", "s": 3},
+{"id": "q010", "t": "1.1", "q": "Which TWO items does a host need so that an NGC PyTorch container can use its GPUs under Docker? (Choose two.)", "o": ["The NVIDIA Container Toolkit", "A Slurm controller", "A host installation of PyTorch", "A compatible NVIDIA GPU driver", "An InfiniBand adapter"], "a": [0, 3], "e": "The container carries PyTorch and the CUDA libraries. The host supplies the driver and the toolkit that passes GPUs through. Slurm and InfiniBand matter for clusters, not for this.", "s": 4},
+{"id": "q011", "t": "1.1", "q": "A startup wants a pretrained language model running behind a standard API today, without building an inference container itself. Which component of the NVIDIA stack fits?", "o": ["NVIDIA RAPIDS", "NVIDIA NIM", "NVIDIA DCGM", "NVIDIA NCCL"], "a": [1], "e": "NIM packages a model, an optimized inference engine and a standard API in one microservice. The other three cover data science, communication and monitoring.", "s": 1},
+{"id": "q012", "t": "1.1", "q": "A team asks whether buying GPUs alone will speed up an existing single-threaded Python script. What is the most accurate response?", "o": ["The driver automatically converts CPU code to CUDA", "Only code written directly in CUDA C++ can use a GPU", "The code must use GPU-aware libraries or frameworks to benefit", "Any Python code runs faster once a GPU and its driver are installed"], "a": [2], "e": "Acceleration needs software that targets the GPU, such as PyTorch, RAPIDS or CUDA code. The driver does not translate CPU code, and frameworks mean you rarely write CUDA yourself.", "s": 2},
+{"id": "q013", "t": "1.2", "q": "A retailer has finished training a recommendation model and now needs responses under 50 ms for live web traffic. Which metric should drive infrastructure decisions?", "o": ["Checkpoint write throughput", "Tail latency at the expected request rate", "Training loss at convergence", "Time to complete one epoch"], "a": [1], "e": "Live inference is judged on latency under load, often p95 or p99. Epoch time, loss and checkpoint speed are training concerns.", "s": 1},
+{"id": "q014", "t": "1.2", "q": "Which workload most needs a high-bandwidth, low-latency fabric between servers?", "o": ["Serving a small model from 32 independent replicas", "Running nightly batch scoring on one node", "Training one large model across 32 nodes", "Hosting a notebook server for ten analysts"], "a": [2], "e": "Distributed training exchanges gradients or activations at every step, so nodes wait on each other. Independent replicas do not talk to each other.", "s": 2},
+{"id": "q015", "t": "1.2", "q": "A team wants to cut inference cost for a trained model without retraining from scratch and can accept a very small accuracy change. What should they try first?", "o": ["Add more training epochs", "Quantize the model to a lower precision such as INT8", "Increase the batch size used during training runs", "Convert the model weights to FP64 for more precision"], "a": [1], "e": "Quantization reduces memory and compute per request. FP64 does the opposite, and batch size or epochs during training do not reduce serving cost.", "s": 3},
+{"id": "q016", "t": "1.2", "q": "Why does training usually need much more GPU memory than inference for the same model?", "o": ["It keeps the entire dataset in GPU memory", "It must store the model in INT8 format", "It also stores gradients, optimizer states and activations", "It loads a separate operating system for each batch"], "a": [2], "e": "Backpropagation needs saved activations and gradients, and optimizers such as Adam keep extra state per weight. The dataset is streamed in batches, not held in GPU memory.", "s": 4},
+{"id": "q017", "t": "1.2", "q": "A chatbot sees heavy traffic by day and almost none at night. Which design suits this inference workload?", "o": ["A single replica sized for average traffic", "A fixed Slurm batch job submitted each morning", "One tightly coupled job spanning every GPU", "Autoscaled replicas behind a load balancer"], "a": [3], "e": "Inference demand varies, so replicas should scale with it. A single average-sized replica fails at peak, and one tightly coupled job is a training pattern.", "s": 1},
+{"id": "q018", "t": "1.2", "q": "During which step does a neural network update its weights?", "o": ["Tokenization before inference", "Dynamic batching in the inference server", "The forward pass during inference", "Backpropagation and optimization during training"], "a": [3], "e": "Weights change only in training, when gradients are computed and the optimizer applies them. Inference runs a forward pass with fixed weights.", "s": 3},
+{"id": "q019", "t": "1.2", "q": "A model server processes one request at a time and GPU utilization is only 15%, while requests queue up. Which change most directly raises throughput?", "o": ["Enable checkpointing", "Enable dynamic batching", "Switch the model to FP64", "Add a parallel file system"], "a": [1], "e": "Dynamic batching groups waiting requests so the GPU handles them together. Checkpointing and parallel storage help training, and FP64 slows things down.", "s": 4},
+{"id": "q020", "t": "1.2", "q": "A factory must reject defective parts within 20 ms, and its internet link is unreliable. Where should inference run?", "o": ["On a central training cluster overnight", "On an edge device at the production line", "In a cloud region with the newest GPUs", "On a CPU server in the head office"], "a": [1], "e": "Tight latency and unreliable connectivity both point to the edge. Even the fastest cloud GPU cannot remove network delay or outages.", "s": 2},
+{"id": "q021", "t": "1.2", "q": "A 10-day training run on 64 GPUs crashed on day 8 and had to restart from the beginning. What should have been in place?", "o": ["Dynamic batching of requests", "INT8 quantization of the weights", "A load balancer in front of the nodes", "Regular checkpoints to shared storage"], "a": [3], "e": "Checkpoints let a job resume from the last save. Batching, quantization and load balancing are inference techniques.", "s": 4},
+{"id": "q022", "t": "1.2", "q": "Which TWO statements correctly contrast training and inference? (Choose two.)", "o": ["Training runs forward and backward passes; inference runs only forward passes", "Inference is usually latency-sensitive; training is usually throughput-oriented", "Inference always needs more GPUs per job than training", "Inference cannot use reduced precision", "Training uses fixed weights; inference updates them"], "a": [0, 1], "e": "Training computes gradients and optimizes total time to train. Inference uses fixed weights, answers users and often uses reduced precision such as INT8 or FP8.", "s": 2},
+{"id": "q023", "t": "1.2", "q": "A company wants an LLM to answer questions from internal documents that change every day. Retraining daily is too expensive. Which approach fits best?", "o": ["Raising the model's temperature setting", "Retrieval-augmented generation", "Pretraining a new model each week", "Quantizing the model to INT8"], "a": [1], "e": "RAG fetches current documents at query time and adds them to the prompt, with no weight changes. Quantization lowers cost but adds no knowledge.", "s": 3},
+{"id": "q024", "t": "1.2", "q": "A team has 5,000 labeled support tickets and wants a general LLM to follow the company's tone and format. What is the most practical approach?", "o": ["Fine-tune a pretrained model", "Use k-means clustering on the tickets", "Train a foundation model from scratch", "Increase the context window only"], "a": [0], "e": "Fine-tuning adapts an existing model with a small dataset. Pretraining needs vastly more data and compute than 5,000 tickets justify.", "s": 1},
+{"id": "q025", "t": "1.3", "q": "A bank's fraud system uses hand-written if/then rules created by analysts. A vendor says its product \"learns patterns from past transactions instead\". What is the vendor describing?", "o": ["Robotic process automation", "Data virtualization", "A rule-based expert system", "Machine learning"], "a": [3], "e": "Learning patterns from data rather than following written rules is the definition of machine learning. The bank's current system is the rule-based one.", "s": 4},
+{"id": "q026", "t": "1.3", "q": "Which statement describes the relationship between AI, machine learning and deep learning?", "o": ["Deep learning is a subset of machine learning, which is a subset of AI", "AI is a subset of machine learning, which is a subset of deep learning", "Machine learning is a subset of deep learning, which is itself a subset of AI", "They are three separate fields with no overlap"], "a": [0], "e": "AI is the broadest term. Machine learning is one way to achieve it, and deep learning is machine learning with multi-layer neural networks.", "s": 1},
+{"id": "q027", "t": "1.3", "q": "A hospital has 2 million unlabeled scans and wants software to learn visual features directly from pixels without manual feature engineering. Which approach fits?", "o": ["Manual thresholding", "A rule-based system", "Linear regression", "Deep learning"], "a": [3], "e": "Deep neural networks learn features automatically from large unstructured data such as images. Traditional methods usually need engineered features.", "s": 3},
+{"id": "q028", "t": "1.3", "q": "A small company has 800 rows of tabular sales data and wants an explainable forecast. Which starting point is most sensible?", "o": ["A reinforcement learning agent", "A traditional ML model such as gradient-boosted trees", "A large transformer trained from scratch", "A diffusion model"], "a": [1], "e": "Small, structured data suits traditional ML, which is cheaper and easier to explain. Deep learning shines with large, unstructured data.", "s": 2},
+{"id": "q029", "t": "1.3", "q": "A marketing team groups customers into segments with no predefined labels. Which type of learning is this?", "o": ["Transfer learning", "Unsupervised learning", "Reinforcement learning", "Supervised learning"], "a": [1], "e": "Finding structure in unlabeled data, such as clusters, is unsupervised learning. Supervised learning would need known segment labels.", "s": 4},
+{"id": "q030", "t": "1.3", "q": "A warehouse robot improves its route by receiving rewards for fast deliveries and penalties for collisions. Which learning type is this?", "o": ["Reinforcement learning", "Supervised learning", "Semi-supervised learning", "Unsupervised learning"], "a": [0], "e": "An agent that learns by acting and receiving rewards or penalties is doing reinforcement learning.", "s": 2},
+{"id": "q031", "t": "1.3", "q": "Which request is a generative AI task?", "o": ["Estimate a house price from its size", "Detect whether an email is spam", "Predict whether a customer will cancel next month", "Write a product description from a list of features"], "a": [3], "e": "Generative AI creates new content. The other three are predictive tasks: two classifications and one regression.", "s": 3},
+{"id": "q032", "t": "1.3", "q": "A model scores 99% on its training data but 71% on new data. What is the most likely problem?", "o": ["Overfitting", "Underfitting", "Low GPU utilization", "Quantization error"], "a": [0], "e": "A large gap between training and unseen data means the model memorized instead of generalizing. An underfit model would score poorly on both.", "s": 1},
+{"id": "q033", "t": "1.4", "q": "An executive asks why deep learning took off only recently when neural networks are decades old. Which explanation is best?", "o": ["Large datasets, better algorithms and GPU compute arrived together", "Data storage became unnecessary for training", "Neural networks and backpropagation were first invented in the 2010s", "CPU clock speeds doubled every year after 2010"], "a": [0], "e": "The usual three drivers are data, algorithms and accelerated computing. The core ideas are much older than the 2010s.", "s": 2},
+{"id": "q034", "t": "1.4", "q": "Which architecture, introduced in 2017, made training on long sequences highly parallel and led to today's LLMs?", "o": ["The support vector machine", "The decision tree", "The transformer", "The recurrent neural network"], "a": [2], "e": "Transformers use attention to process tokens in parallel, which suits GPUs. Recurrent networks process sequences step by step.", "s": 1},
+{"id": "q035", "t": "1.4", "q": "A startup with no hardware budget builds a useful AI product in two months. Which TWO developments most directly made this possible? (Choose two.)", "o": ["Pretrained models that can be fine-tuned", "On-demand GPU capacity in the cloud", "The removal of all licensing on software", "The end of the need for training data", "The replacement of GPUs by CPUs for training"], "a": [0, 1], "e": "Pretrained models remove most training cost and cloud GPUs remove upfront hardware cost. Data is still needed and GPUs remain the main training platform.", "s": 3},
+{"id": "q036", "t": "1.4", "q": "Why did GPUs, originally built for graphics, turn out to suit neural networks?", "o": ["Both workloads apply the same math to many elements in parallel", "Neural networks are drawn on a screen during training", "Both workloads depend mainly on complex branching and sequential logic", "GPUs have higher clock speeds than CPUs"], "a": [0], "e": "Rendering and neural networks are both dominated by parallel matrix and vector math. GPU clocks are typically lower than CPU clocks.", "s": 4},
+{"id": "q037", "t": "1.4", "q": "A manager notices that newer language models are trained on far more GPUs than older ones. Which observation explains this trend?", "o": ["Larger models need less data and compute than small models to reach the same quality", "Language models can no longer run on one GPU for inference", "Newer GPUs are slower, so more are needed", "Model quality has tended to improve with more parameters, data and compute"], "a": [3], "e": "Scaling laws link quality to parameters, data and compute, which pushed cluster sizes up. Many smaller models still serve from a single GPU.", "s": 4},
+{"id": "q038", "t": "1.4", "q": "How have open-source frameworks such as PyTorch and TensorFlow affected AI adoption?", "o": ["They restricted AI development to large companies", "They removed the need for GPUs by making deep learning run faster on CPUs", "They let developers build GPU-accelerated models without low-level GPU code", "They replaced the need for labeled or unlabeled data"], "a": [2], "e": "Frameworks hide CUDA-level detail behind high-level APIs, which widened the pool of people who can build models.", "s": 1},
+{"id": "q039", "t": "1.5", "q": "A city wants to analyze thousands of traffic cameras to detect congestion and incidents in real time. Which NVIDIA platform matches this use case?", "o": ["Riva", "Clara", "Metropolis", "BioNeMo"], "a": [2], "e": "Metropolis is NVIDIA's platform for vision AI and video analytics. Clara covers healthcare, Riva speech and BioNeMo drug discovery.", "s": 2},
+{"id": "q040", "t": "1.5", "q": "A pharmaceutical company wants to use generative AI on protein structures to find drug candidates. Which NVIDIA platform should it evaluate?", "o": ["Morpheus", "Metropolis", "BioNeMo", "Isaac"], "a": [2], "e": "BioNeMo provides models and tools for biomolecular work. Isaac is for robotics and Morpheus for cybersecurity.", "s": 3},
+{"id": "q041", "t": "1.5", "q": "A call center wants real-time speech recognition and natural-sounding voice responses. Which NVIDIA technology is purpose-built for this?", "o": ["Omniverse", "Merlin", "Clara", "Riva"], "a": [3], "e": "Riva provides speech AI, including speech recognition, text-to-speech and translation. Merlin is for recommender systems.", "s": 3},
+{"id": "q042", "t": "1.5", "q": "A car maker wants to simulate an entire factory in 3D and test layout changes before building it. Which NVIDIA platform fits?", "o": ["Omniverse", "Morpheus", "RAPIDS", "Riva"], "a": [0], "e": "Omniverse is for 3D simulation and industrial digital twins. RAPIDS processes data and does not simulate physical spaces.", "s": 4},
+{"id": "q043", "t": "1.5", "q": "A security team must inspect very large volumes of network telemetry for anomalies in real time. Which NVIDIA framework targets this?", "o": ["Isaac", "Merlin", "Morpheus", "Metropolis"], "a": [2], "e": "Morpheus is a GPU-accelerated cybersecurity framework. Metropolis sounds similar in an exam but analyzes video, not network data.", "s": 1},
+{"id": "q044", "t": "1.5", "q": "A logistics company is building autonomous mobile robots and needs simulation, perception and robot software. Which NVIDIA platform fits?", "o": ["DRIVE", "Riva", "Isaac", "Clara"], "a": [2], "e": "Isaac covers robot simulation and robot software. DRIVE is the platform for autonomous vehicles on roads.", "s": 2},
+{"id": "q045", "t": "1.5", "q": "An online store wants to suggest products based on each shopper's browsing history. Which AI use case is this?", "o": ["Speech synthesis", "Computer vision", "Recommender system", "Digital twin"], "a": [2], "e": "Predicting what a user may want from past behavior is a recommender system, one of the most common retail uses of AI.", "s": 1},
+{"id": "q046", "t": "1.5", "q": "A bank wants to flag suspicious card payments within milliseconds as they happen. Which description of the workload is most accurate?", "o": ["Batch rendering of 3D scenes", "Offline pretraining of a foundation model", "Real-time inference on streaming transactions", "Weekly clustering of archived records"], "a": [2], "e": "The value is in scoring each payment as it occurs, which is low-latency inference. Training happens separately and less often.", "s": 3},
+{"id": "q047", "t": "1.6", "q": "A company runs PyTorch, TensorFlow and ONNX models and wants one server to host them all. Which NVIDIA product fits?", "o": ["NeMo", "RAPIDS", "Triton Inference Server", "TensorRT"], "a": [2], "e": "Triton serves models from multiple frameworks and manages batching and concurrency. TensorRT optimizes a model but does not by itself serve many frameworks.", "s": 2},
+{"id": "q048", "t": "1.6", "q": "A trained vision model misses its latency target on an NVIDIA GPU. The team wants to optimize the network graph and precision before deployment. What should they use?", "o": ["TensorRT", "DALI", "Base Command Manager", "NCCL"], "a": [0], "e": "TensorRT fuses layers, selects kernels and lowers precision for fast inference. NCCL is used for communication in distributed jobs.", "s": 4},
+{"id": "q049", "t": "1.6", "q": "An enterprise wants to customize an LLM with its own data, evaluate it and add safety guardrails. Which NVIDIA platform is designed for this?", "o": ["Metropolis", "TensorRT", "DCGM", "NeMo"], "a": [3], "e": "NeMo covers building, customizing, evaluating and guarding generative models. TensorRT enters later, when optimizing for inference.", "s": 1},
+{"id": "q050", "t": "1.6", "q": "An IT team wants a complete AI server designed, integrated and supported by NVIDIA as one system. Which product line should they consider?", "o": ["Jetson", "HGX", "ConnectX", "DGX"], "a": [3], "e": "DGX is NVIDIA's own integrated AI system. HGX is the baseboard platform that server makers build into their own systems.", "s": 4},
+{"id": "q051", "t": "1.6", "q": "A server manufacturer wants to build its own 8-GPU system around an NVIDIA GPU baseboard with NVLink. Which platform is it buying?", "o": ["HGX", "DGX SuperPOD", "DGX Cloud", "IGX"], "a": [0], "e": "HGX is the building block for OEM and cloud servers. DGX products are finished NVIDIA systems or services.", "s": 2},
+{"id": "q052", "t": "1.6", "q": "A company wants to run DGX-class AI training without buying or hosting hardware. Which NVIDIA offering is relevant?", "o": ["DGX BasePOD", "HGX", "Jetson", "DGX Cloud"], "a": [3], "e": "DGX Cloud provides NVIDIA AI infrastructure as a service. BasePOD and HGX both involve physical hardware you or a partner hosts.", "s": 3},
+{"id": "q053", "t": "1.6", "q": "A drone maker needs a small, low-power module that runs AI models onboard. Which NVIDIA product family fits?", "o": ["Jetson", "Quantum", "HGX", "DGX"], "a": [0], "e": "Jetson modules are built for embedded and edge AI. DGX and HGX are data center systems, and Quantum is InfiniBand networking.", "s": 2},
+{"id": "q054", "t": "1.6", "q": "An organization plans a cluster of hundreds of DGX nodes and wants a proven full-stack design covering compute, network, storage and software. What should it choose?", "o": ["NVIDIA AI Workbench", "Jetson AGX", "A single DGX system", "DGX SuperPOD"], "a": [3], "e": "SuperPOD is NVIDIA's large-scale, full-stack AI data center design. AI Workbench is a developer tool, not infrastructure.", "s": 1},
+{"id": "q055", "t": "1.6", "q": "A retail chain runs AI video analytics on GPU servers in 600 stores and has no IT staff on site. Which NVIDIA service is designed to deploy and manage software across those locations?", "o": ["NVIDIA NeMo", "Fleet Command", "Base Command Manager", "NVIDIA Air"], "a": [1], "e": "Fleet Command manages AI deployments at distributed edge sites remotely. Base Command Manager provisions and manages data center clusters.", "s": 3},
+{"id": "q056", "t": "1.6", "q": "Which TWO pairings of product and purpose are correct? (Choose two.)", "o": ["RAPIDS: GPU-accelerated data processing", "DOCA: training language models", "NGC: monitoring GPU temperature", "TensorRT: scheduling jobs on a cluster", "Triton Inference Server: serving models in production"], "a": [0, 4], "e": "Triton serves models and RAPIDS speeds up data work. Slurm or Kubernetes schedules jobs, DCGM monitors GPUs, and DOCA programs BlueField DPUs.", "s": 4},
+{"id": "q057", "t": "1.6", "q": "A team must serve a very large LLM across many GPU nodes and wants prompt processing and token generation handled by separate GPU pools. Which NVIDIA framework targets this?", "o": ["Dynamo", "Morpheus", "DALI", "Merlin"], "a": [0], "e": "Dynamo is a distributed inference framework that supports disaggregating prefill (prompt processing) and decode (token generation). DALI is for loading data.", "s": 1},
+{"id": "q058", "t": "1.6", "q": "An architect is comparing TensorRT and NIM. Which statement is accurate?", "o": ["Both are hardware products installed in a PCIe slot", "TensorRT is a cluster scheduler; NIM is a storage protocol", "NIM trains foundation models; TensorRT labels the data", "TensorRT optimizes models; NIM delivers ready-to-run inference microservices"], "a": [3], "e": "TensorRT is a library and SDK for optimizing inference. NIM packages an optimized model and engine, which may use TensorRT, behind an API.", "s": 4},
+{"id": "q059", "t": "1.7", "q": "A project has collected raw sensor data with duplicates and missing values. Which lifecycle stage should come next?", "o": ["Data preparation", "Model deployment", "Inference monitoring", "Model quantization"], "a": [0], "e": "Raw data must be cleaned and transformed before training. Poor data limits model quality no matter how strong the hardware is.", "s": 2},
+{"id": "q060", "t": "1.7", "q": "Six months after deployment, a demand-forecasting model becomes less accurate although nothing in the system changed. What is the most likely cause?", "o": ["Data drift", "NVLink failure", "A missing container toolkit", "Overprovisioned storage"], "a": [0], "e": "Real-world data has moved away from the training data. A hardware or toolkit fault would cause errors or slowness, not a gradual loss of accuracy.", "s": 3},
+{"id": "q061", "t": "1.7", "q": "A team trains in PyTorch but must deploy to a runtime that does not support PyTorch directly. Which open format helps move the model?", "o": ["YAML", "ONNX", "NFS", "Parquet"], "a": [1], "e": "ONNX is an open model exchange format. Parquet stores tabular data, YAML holds configuration and NFS is a file-sharing protocol.", "s": 2},
+{"id": "q062", "t": "1.7", "q": "Which sequence describes a typical AI workflow?", "o": ["Training, data preparation, monitoring, optimization, deployment", "Deployment, training, data preparation, optimization, monitoring", "Data preparation, training, optimization, deployment, monitoring", "Optimization, deployment, data preparation, training, monitoring"], "a": [2], "e": "Data is prepared before training, the trained model is optimized and deployed, and monitoring feeds the next cycle.", "s": 3},
+{"id": "q063", "t": "1.7", "q": "A team must repeat last quarter's training result for an audit but cannot tell which data and settings were used. Which practice would have prevented this?", "o": ["Versioning data, code and model artifacts", "Increasing the number of GPUs per node", "Turning on GPU time-slicing", "Using a larger batch size"], "a": [0], "e": "Reproducibility depends on tracking data, code, parameters and models, a core MLOps practice. More hardware does not help.", "s": 4},
+{"id": "q064", "t": "1.7", "q": "An operations team wants model updates to be tested, packaged and released automatically, as they already do for applications. Which discipline does this describe?", "o": ["Data parallelism", "Overclocking", "Network segmentation", "MLOps"], "a": [3], "e": "MLOps applies CI/CD, versioning and monitoring to machine learning. Data parallelism is a training technique.", "s": 1},
+{"id": "q065", "t": "1.7", "q": "Which tool pairing matches the lifecycle stage correctly?", "o": ["Data preparation: TensorRT; inference serving: DALI", "Data preparation: RAPIDS; inference serving: Triton", "Data preparation: Triton; inference serving: RAPIDS", "Data preparation: NCCL; inference serving: cuDF"], "a": [1], "e": "RAPIDS accelerates preparing data, and Triton serves trained models. The other options swap tools into the wrong stage.", "s": 3},
+{"id": "q066", "t": "1.7", "q": "A new model performs well offline, but the team wants to limit risk when releasing it. Which approach is best?", "o": ["Skip monitoring until the next release", "Replace the old model for all users at once", "Retrain it in production on each request", "Send a small share of live traffic to it first"], "a": [3], "e": "A canary release exposes few users and gives real evidence before a full rollout, with an easy way back.", "s": 2},
+{"id": "q067", "t": "1.7", "q": "While training, a team uses one dataset to tune hyperparameters. Which separate dataset gives an honest final estimate of performance?", "o": ["The augmented training set", "The test set", "The training set", "The validation set"], "a": [1], "e": "The validation set influenced tuning, so it is no longer unbiased. The held-out test set is used once at the end.", "s": 4},
+{"id": "q068", "t": "1.7", "q": "Which TWO tasks belong to the deployment and operations phase, not to training? (Choose two.)", "o": ["Running backpropagation", "Tracking prediction latency in production", "Choosing the learning rate", "Scaling the number of serving replicas", "Computing gradients"], "a": [1, 3], "e": "Latency tracking and replica scaling concern a live service. Gradients, learning rate and backpropagation belong to training.", "s": 1},
+{"id": "q069", "t": "1.8", "q": "Which workload is generally better suited to a CPU than a GPU?", "o": ["Training a convolutional network", "Multiplying very large matrices", "Branch-heavy sequential logic with little data parallelism", "Generating embeddings for a million images"], "a": [2], "e": "CPUs have a few powerful cores built for low-latency sequential work. The other three are massively parallel.", "s": 1},
+{"id": "q070", "t": "1.8", "q": "What is the main architectural difference that makes GPUs faster for deep learning?", "o": ["Larger caches that remove the need for memory", "Thousands of simpler cores optimized for parallel throughput", "A few complex cores with very high clock speeds", "Built-in storage that replaces system disks"], "a": [1], "e": "GPUs trade single-thread speed for parallel throughput. The second option describes a CPU.", "s": 3},
+{"id": "q071", "t": "1.8", "q": "Which GPU hardware unit is built specifically to accelerate matrix multiplication for AI?", "o": ["RT Cores", "The PCIe controller", "Tensor Cores", "NVENC"], "a": [2], "e": "Tensor Cores run mixed-precision matrix math. RT Cores accelerate ray tracing and NVENC encodes video.", "s": 4},
+{"id": "q072", "t": "1.8", "q": "A deep learning server has 8 GPUs. What is the main role of its CPUs?", "o": ["Providing the NVLink connection between GPUs", "Storing model weights during the backward pass", "Performing most of the matrix multiplication", "Running the OS, preparing data and feeding work to the GPUs"], "a": [3], "e": "CPUs orchestrate and prepare data while GPUs do the parallel math. An undersized CPU can leave GPUs idle.", "s": 2},
+{"id": "q073", "t": "1.8", "q": "A model has 60 GB of weights, but each GPU has 24 GB of memory. The job fails with an out-of-memory error. What does this show?", "o": ["The host CPU has too few cores to hold the model", "The network has too much latency", "GPU clock speed limits how many weights can load", "GPU memory capacity limits the model size per device"], "a": [3], "e": "Weights must fit in GPU memory or be split across GPUs or shrunk by quantization. Clock speed and latency affect speed, not whether the model fits.", "s": 3},
+{"id": "q074", "t": "1.8", "q": "Why do data center GPUs use high-bandwidth memory (HBM)?", "o": ["To feed data to thousands of cores fast enough to keep them busy", "To let the CPU boot from the GPU", "To keep model checkpoints safe when the server loses power", "To replace the network between servers"], "a": [0], "e": "Parallel cores stall without enough memory bandwidth. HBM is volatile, so it does not keep data without power.", "s": 1},
+{"id": "q075", "t": "1.8", "q": "Switching a training job from FP32 to mixed precision usually has which effect?", "o": ["Higher memory use with the same speed", "No change, because GPUs only compute in FP32", "Slower training with higher accuracy and higher memory use", "Faster training and lower memory use with similar accuracy"], "a": [3], "e": "Mixed precision uses FP16 or BF16 for most math and keeps FP32 where needed. Tensor Cores speed up the lower-precision operations.", "s": 2},
+{"id": "q076", "t": "1.8", "q": "A task spends 95% of its time in parallel matrix math and 5% in serial code. Which design gives the best result?", "o": ["Run everything on a GPU, including the serial part of the code", "Run everything on a CPU to avoid data transfer", "Run the matrix math on a GPU and the serial part on a CPU", "Split the serial part across many GPU cores"], "a": [2], "e": "Accelerated computing pairs both processors and gives each the work it does best. Serial code cannot be split across cores.", "s": 4},
+{"id": "q077", "t": "2.1", "q": "A research group will train a model that must be split across 8 GPUs in one server, with constant exchange of activations. Which feature matters most?", "o": ["A faster out-of-band management port", "NVLink and NVSwitch between the GPUs", "More USB and display ports", "A larger boot disk"], "a": [1], "e": "Splitting a model across GPUs causes heavy GPU-to-GPU traffic. NVLink with NVSwitch gives far more bandwidth than PCIe.", "s": 3},
+{"id": "q078", "t": "2.1", "q": "A team wants to train a 70-billion-parameter LLM from scratch. Which configuration is the most realistic starting point?", "o": ["One edge device with an embedded GPU", "One workstation with a single 24 GB GPU", "A set of CPU-only servers on 10 GbE", "Multiple 8-GPU nodes joined by a high-speed fabric"], "a": [3], "e": "Weights, gradients and optimizer state for a model this size exceed one node's practical capacity, so multi-node training with a fast fabric is expected.", "s": 2},
+{"id": "q079", "t": "2.1", "q": "GPUs in a training cluster repeatedly drop to near-zero utilization at the start of each batch. Network and GPU health are normal, and the shared NFS server is saturated. What is the best fix?", "o": ["Add more GPUs to each node so that batches finish sooner overall", "Move the data to a high-throughput parallel file system with local NVMe cache", "Replace the GPUs with a newer generation that has more memory bandwidth", "Lower the GPU power limit"], "a": [1], "e": "Storage is starving the GPUs. More or faster GPUs would wait on the same saturated server.", "s": 1},
+{"id": "q080", "t": "2.1", "q": "A small team trains modest computer vision models that fit on one GPU, one job at a time. Which purchase is most appropriate?", "o": ["A DGX SuperPOD with room for future expansion", "One server or workstation with one or two suitable GPUs", "A liquid-cooled rack with 72 GPUs", "A 32-node cluster with a dedicated InfiniBand fabric"], "a": [1], "e": "Match hardware to the workload. Jobs that fit on one GPU gain nothing from large interconnected systems.", "s": 4},
+{"id": "q081", "t": "2.1", "q": "When sizing GPU memory for LLM training, which set of factors matters most?", "o": ["Rack height, cable color and room size", "Number of users, monitor size and OS version", "Parameter count, precision and batch size", "Dataset age, file names and license type"], "a": [2], "e": "Parameters and precision set the size of the weights, gradients and optimizer state, and batch size with sequence length drives activation memory.", "s": 4},
+{"id": "q082", "t": "2.1", "q": "A model does not fit on one GPU even after reducing the batch size to 1. Which technique addresses this directly?", "o": ["Data parallelism across several GPUs", "Model parallelism across several GPUs", "Adding more data loader workers", "Moving the dataset to object storage"], "a": [1], "e": "Data parallelism places a full copy of the model on each GPU, so it would still not fit. Model parallelism splits the model itself.", "s": 3},
+{"id": "q083", "t": "2.1", "q": "Which storage pattern is typical of large-scale deep learning training?", "o": ["Constant small random writes, similar to a busy transactional database", "Repeated high-throughput reads of datasets plus large periodic checkpoint writes", "Occasional small writes and almost no reads", "One read at boot with no further storage traffic"], "a": [1], "e": "Datasets are read every epoch and checkpoints are written in bursts, so both read throughput and write bandwidth matter.", "s": 2},
+{"id": "q084", "t": "2.1", "q": "A cluster's CPUs are overloaded copying data from NVMe storage into system memory and then into GPU memory. Which technology creates a direct path?", "o": ["NVIDIA vGPU", "GPUDirect Storage", "Multi-Instance GPU", "NVLink-C2C"], "a": [1], "e": "GPUDirect Storage moves data directly between storage and GPU memory, avoiding the CPU bounce buffer. MIG and vGPU share GPUs rather than move data.", "s": 1},
+{"id": "q085", "t": "2.1", "q": "Which TWO specifications should a team check first when choosing GPUs for training large transformer models? (Choose two.)", "o": ["Ray tracing core count", "Hardware video encoder count", "Number of display outputs", "GPU-to-GPU interconnect bandwidth", "GPU memory capacity and bandwidth"], "a": [3, 4], "e": "Large models are limited by memory and by communication between GPUs. Displays, ray tracing and video encoding do not affect transformer training.", "s": 4},
+{"id": "q086", "t": "2.2", "q": "A training job is limited by GPU count, and the team adds more servers to the cluster. What type of scaling is this?", "o": ["Scale-out", "Scale-down", "Scale-up", "Vertical scaling"], "a": [0], "e": "Scale-out (horizontal) adds nodes. Scale-up (vertical) adds or upgrades GPUs inside a node or a single NVLink domain.", "s": 1},
+{"id": "q087", "t": "2.2", "q": "A job runs 1.9 times faster on 2 GPUs but only 3 times faster on 8 GPUs. What is the most likely cause?", "o": ["The dataset doubles with each added GPU", "Communication overhead grows as GPUs are added", "GPUs lower their clocks when others share a server", "The model loses parameters on each new GPU"], "a": [1], "e": "Synchronization takes a growing share of each step, so scaling falls below linear. A faster interconnect or larger per-GPU batch can help.", "s": 3},
+{"id": "q088", "t": "2.2", "q": "In data-parallel training on 16 GPUs, what does each GPU hold?", "o": ["Only the gradients, with weights kept on the CPU", "A full copy of the model and the same data as the others", "One-sixteenth of the model and the entire batch", "A full copy of the model and a different slice of each batch"], "a": [3], "e": "Every GPU has the same model but processes different data, then gradients are averaged. Splitting the model is model parallelism.", "s": 2},
+{"id": "q089", "t": "2.2", "q": "Inside an 8-GPU server, every GPU must reach every other GPU at full NVLink speed. Which component provides this?", "o": ["Top-of-rack Ethernet switch", "BlueField DPU", "NVSwitch", "PCIe switch"], "a": [2], "e": "NVSwitch connects all GPUs in a non-blocking NVLink fabric. PCIe switches offer much lower bandwidth.", "s": 3},
+{"id": "q090", "t": "2.2", "q": "An architect wants 72 GPUs in one rack to act as a single NVLink domain for very large models. Which system matches?", "o": ["DGX H100", "GB200 NVL72", "HGX with 4 GPUs", "Jetson AGX Orin"], "a": [1], "e": "GB200 NVL72 links 72 Blackwell GPUs and 36 Grace CPUs in one rack-scale NVLink domain. A DGX H100 links 8 GPUs.", "s": 4},
+{"id": "q091", "t": "2.2", "q": "An inference service must handle five times more independent requests, and the model fits on one GPU. What is the simplest way to scale?", "o": ["Move to a single GPU with more ray tracing cores", "Add replicas and balance requests across them", "Retrain the model on five times more data", "Split the model across five nodes with InfiniBand"], "a": [1], "e": "Requests are independent, so replicas scale nearly linearly. Splitting a model that already fits adds communication overhead.", "s": 2},
+{"id": "q092", "t": "2.2", "q": "A company expects to grow from 4 to 40 GPU nodes over two years. What should be planned from the beginning?", "o": ["A different GPU vendor for every expansion", "Network topology, power and cooling that can grow in stages", "Storage sized exactly for the first 4 nodes", "A flat 1 GbE network shared with office users and storage"], "a": [1], "e": "Fabric design, power and cooling are hard to change later. Building in repeatable units is the idea behind BasePOD and SuperPOD.", "s": 1},
+{"id": "q093", "t": "2.2", "q": "Which description matches pipeline parallelism?", "o": ["Each GPU trains a different, unrelated model", "Different groups of layers run on different GPUs in sequence", "The same layer is repeated on the CPU and the GPU", "Every GPU runs the full model on different data"], "a": [1], "e": "Pipeline parallelism splits the model by layers into stages. Tensor parallelism splits individual layers, and data parallelism copies the full model.", "s": 4},
+{"id": "q094", "t": "2.2", "q": "A multi-node job performs well on 2 nodes in one rack but slows sharply when spread across racks with oversubscribed uplinks. What should be improved?", "o": ["The GPU clock speed in each node", "The number of CPU sockets in each node", "The amount of local disk in each node", "The bandwidth of the fabric between racks"], "a": [3], "e": "Performance dropped only when traffic crossed the uplinks, so the fabric is the bottleneck. AI fabrics usually aim to be non-blocking.", "s": 1},
+{"id": "q095", "t": "2.3", "q": "A data center consumes 1.5 MW in total, and the IT equipment uses 1.0 MW. What is the PUE?", "o": ["2.5", "0.5", "1.5", "0.67"], "a": [2], "e": "PUE is total facility power divided by IT power: 1.5 / 1.0 = 1.5. The inverse, 0.67, is a different measure called DCiE.", "s": 3},
+{"id": "q096", "t": "2.3", "q": "An operator lowers its PUE from 1.8 to 1.2. What does this mean?", "o": ["Less energy is spent on overhead such as cooling", "GPU utilization has risen by 60%", "IT equipment now uses more power than the whole facility", "The servers perform fewer calculations per hour"], "a": [0], "e": "PUE approaches 1.0 as overhead shrinks. It says nothing about how much useful work the IT equipment does.", "s": 2},
+{"id": "q097", "t": "2.3", "q": "A facility designed for 10 kW per rack plans to install GPU racks drawing about 120 kW each. Which cooling approach is most appropriate?", "o": ["Opening the rack doors", "Standard perimeter room air conditioning", "Direct-to-chip liquid cooling", "Extra fans on the office floor"], "a": [2], "e": "Air cannot practically remove that much heat from one rack. Rack-scale systems such as GB200 NVL72 are designed for liquid cooling.", "s": 4},
+{"id": "q098", "t": "2.3", "q": "Hot exhaust air from one row is being drawn into the server inlets of the next row, and GPUs are throttling. Which layout change helps first?", "o": ["Hot-aisle/cold-aisle arrangement with containment", "Facing every rack in the same direction", "Raising the GPU power limits", "Removing the blanking panels from empty slots"], "a": [0], "e": "Containment stops hot and cold air from mixing. Racks all facing one way, or missing blanking panels, make recirculation worse.", "s": 3},
+{"id": "q099", "t": "2.3", "q": "A GPU is healthy but its clock speed falls under sustained load and its temperature is at the limit. What is happening?", "o": ["Thermal throttling", "Memory pooling", "Overfitting", "Gradient clipping"], "a": [0], "e": "The GPU lowers its clocks to stay within safe temperatures. Check airflow, inlet temperature and cooling capacity.", "s": 2},
+{"id": "q100", "t": "2.3", "q": "A data center keeps one extra cooling unit beyond what the load requires. How is this redundancy described?", "o": ["N+1", "2N+1", "2N", "N"], "a": [0], "e": "N+1 means the needed capacity plus one spare. 2N would be a complete duplicate set.", "s": 1},
+{"id": "q101", "t": "2.3", "q": "Why do data centers often choose liquid cooling for dense AI racks?", "o": ["Liquid raises the clock speed limit set by software", "Liquid removes the need for electrical power", "Liquid cooling requires no planning or maintenance", "Liquid carries heat away far more effectively than air"], "a": [3], "e": "Liquid has a much higher heat capacity than air, which allows denser racks. It does need piping, leak detection and maintenance.", "s": 2},
+{"id": "q102", "t": "2.3", "q": "Each of 4 GPU servers can draw up to 10 kW, and the rack has 30 kW of usable power. What is the best conclusion?", "o": ["Power is irrelevant if the servers fit in the rack", "The rack can support 6 if they are air-cooled", "The rack can support 3 of these servers at full load", "The rack can support all 4 because GPUs are rarely busy"], "a": [2], "e": "Plan for peak draw: 3 x 10 kW = 30 kW. Training jobs often hold GPUs near full power, so assuming low use is risky.", "s": 1},
+{"id": "q103", "t": "2.4", "q": "A startup needs 64 GPUs for a three-week experiment and nothing afterward. Which option is usually best?", "o": ["Buying a 64-GPU on-premises cluster", "Building a new data center", "Cloud GPU instances", "Colocating newly purchased servers for five years"], "a": [2], "e": "Short, bursty demand suits pay-as-you-go capacity. Purchased hardware would sit idle after three weeks.", "s": 4},
+{"id": "q104", "t": "2.4", "q": "A company runs GPUs above 85% utilization all year and expects this for several years. Which TWO arguments favor on-premises infrastructure? (Choose two.)", "o": ["No upfront capital spending", "No need for power and cooling planning", "Greater control over hardware and data location", "Instant elastic scaling to any size", "Lower cost over time at sustained high utilization"], "a": [2, 4], "e": "Steady heavy use spreads the purchase cost well, and ownership gives control. Elasticity and low upfront cost are cloud advantages.", "s": 3},
+{"id": "q105", "t": "2.4", "q": "A government agency must keep sensitive training data within its own facility by law. Which deployment is the clearest fit?", "o": ["On-premises GPU infrastructure", "A public model API", "A public cloud region in another country", "A shared public notebook service"], "a": [0], "e": "Data residency and sovereignty rules point to on-premises. The other options move data outside the facility.", "s": 2},
+{"id": "q106", "t": "2.4", "q": "A company trains daily on its own cluster but needs three times the capacity for one month each year. Which approach balances cost and capacity?", "o": ["Move everything to the cloud permanently", "Hybrid: keep the base load on-premises and burst to the cloud", "Cancel the training during the peak month", "Buy enough hardware for the yearly peak"], "a": [1], "e": "Hybrid keeps owned hardware busy and rents only the peak. Buying for the peak leaves most capacity idle for 11 months.", "s": 4},
+{"id": "q107", "t": "2.4", "q": "A team moves training to the cloud and finds that costs are much higher than the GPU price alone. Which charge is most often overlooked?", "o": ["The cost of NVLink cables", "Rack space rental", "Data egress and storage", "The CUDA license fee"], "a": [2], "e": "Moving large datasets out and keeping them stored adds up. CUDA is free to use, and cables and rack space are the provider's concern.", "s": 3},
+{"id": "q108", "t": "2.4", "q": "What is the usual financial difference between on-premises and cloud GPUs?", "o": ["On-premises is mainly CAPEX; cloud is mainly OPEX", "On-premises is mainly OPEX; cloud is mainly CAPEX", "Neither has recurring costs", "Both are always recorded as CAPEX"], "a": [0], "e": "Buying hardware is capital expenditure, while pay-as-you-go cloud is operating expenditure. On-premises still has running costs such as power and staff.", "s": 1},
+{"id": "q109", "t": "2.4", "q": "A company's 400 TB dataset is on-premises, and it considers training in the cloud. Which issue should be evaluated first?", "o": ["The color coding of the network cables", "Time and cost to move the data", "Whether GPUs can read numbers", "Whether the cloud supports Python"], "a": [1], "e": "Large datasets have \"data gravity\": it is often better to compute near the data. At 1 Gb/s, 400 TB would take over a month to transfer.", "s": 2},
+{"id": "q110", "t": "2.4", "q": "What is a common challenge of on-premises AI infrastructure compared with cloud?", "o": ["A bill that varies with each API call", "No control over the hardware configuration", "No way to keep data on-site", "Long procurement and facility preparation time"], "a": [3], "e": "Hardware lead times, power and cooling work can take months. Control and data locality are strengths of on-premises.", "s": 4},
+{"id": "q111", "t": "2.5", "q": "Which component lets an administrator power-cycle a GPU server even when its operating system has crashed?", "o": ["The NVIDIA Container Toolkit", "The InfiniBand subnet manager", "The Kubernetes scheduler", "The baseboard management controller (BMC)"], "a": [3], "e": "The BMC runs independently of the host OS and is reached over the out-of-band management network. The other tools need working systems.", "s": 3},
+{"id": "q112", "t": "2.5", "q": "A cluster design has separate compute, storage and management networks. What is the main benefit?", "o": ["It doubles the memory on each GPU", "It removes the need for network switches between the GPU nodes", "Storage or admin traffic does not slow GPU-to-GPU communication", "It lets GPUs run without drivers"], "a": [2], "e": "Isolation protects the latency-sensitive compute fabric and improves security. It needs more switches, not fewer.", "s": 1},
+{"id": "q113", "t": "2.5", "q": "In a GPU cluster, what is the role of the head or management node?", "o": ["Running the largest share of model training", "Acting as the only storage for datasets", "Cooling the other servers in the rack", "Provisioning, scheduling and administering the compute nodes"], "a": [3], "e": "Head nodes run cluster services such as schedulers and provisioning tools. Training runs on compute nodes.", "s": 4},
+{"id": "q114", "t": "2.5", "q": "An architect needs a tested blueprint for a mid-size DGX cluster using partner storage and networking options. Which is the best fit?", "o": ["NVIDIA AI Workbench", "Jetson Orin", "DGX BasePOD", "NVIDIA Riva"], "a": [2], "e": "BasePOD is a reference architecture for DGX clusters built with partner components. SuperPOD targets larger, turnkey deployments.", "s": 1},
+{"id": "q115", "t": "2.5", "q": "Which TWO components belong to the core of an accelerated computing cluster? (Choose two.)", "o": ["A video conferencing system", "A high-speed network fabric", "GPU compute nodes", "Desktop printers", "A public marketing website"], "a": [1, 2], "e": "Clusters combine GPU nodes, fast networking, high-performance storage and management software.", "s": 3},
+{"id": "q116", "t": "2.5", "q": "Which processor combination describes the GB200 Superchip?", "o": ["One BlueField DPU connected to one Ampere GPU", "One Grace CPU connected to two Blackwell GPUs", "One x86 CPU connected to two Hopper GPUs", "Two Grace CPUs with no GPU"], "a": [1], "e": "GB200 joins an Arm-based Grace CPU to two Blackwell GPUs with NVLink-C2C. GH200 pairs Grace with one Hopper GPU.", "s": 2},
+{"id": "q117", "t": "2.5", "q": "What does NVLink-C2C provide in the Grace Hopper Superchip?", "o": ["An encrypted link to cloud storage", "A wireless link between racks", "A fast, coherent link between the CPU and the GPU", "A replacement for the InfiniBand fabric"], "a": [2], "e": "NVLink-C2C is a chip-to-chip link that lets the CPU and GPU share memory coherently, with much more bandwidth than PCIe.", "s": 1},
+{"id": "q118", "t": "2.5", "q": "A cluster stores petabytes of old training data that is rarely read, plus a small active dataset used every day. Which storage design is best?", "o": ["One local boot disk for both datasets", "A parallel file system for the archive and tape storage for active data", "Object storage for the archive and a parallel file system for active data", "GPU memory for the archive and object storage for active data"], "a": [2], "e": "Tiering puts cheap capacity where performance is not needed and fast storage where GPUs read constantly.", "s": 3},
+{"id": "q119", "t": "2.5", "q": "GPU generations often introduce a headline feature. Which pairing is correct?", "o": ["Ampere: FP4 precision", "Volta: rack-scale NVL72", "Blackwell: the first Tensor Cores", "Hopper: Transformer Engine with FP8"], "a": [3], "e": "Hopper introduced the Transformer Engine with FP8. Volta had the first Tensor Cores, Ampere introduced MIG, and Blackwell added FP4 and NVL72 systems.", "s": 4},
+{"id": "q120", "t": "2.6", "q": "Before installing fully loaded AI racks in an older building, which structural limit must be checked?", "o": ["Window size", "Floor load capacity", "Wi-Fi coverage", "Office seating capacity"], "a": [1], "e": "Dense GPU racks, especially liquid-cooled ones, can exceed the weight limit of older floors. This is a basic facility survey item.", "s": 2},
+{"id": "q121", "t": "2.6", "q": "A company has space for new GPU servers, but the utility cannot deliver more power for 18 months. Which short-term option is most practical?", "o": ["Use a colocation facility or cloud with available power", "Replace the InfiniBand switches with Ethernet", "Remove the backup generators to free capacity", "Install the servers and run them all at full load"], "a": [0], "e": "Power availability is a hard limit, so use capacity elsewhere. Overloading circuits is unsafe, and generators are not extra utility supply.", "s": 3},
+{"id": "q122", "t": "2.6", "q": "What is the main job of a UPS in a data center?", "o": ["Bridge short outages until generators take over", "Provide long-term storage for checkpoints", "Increase the speed of the GPUs", "Cool the servers during hot weather"], "a": [0], "e": "A UPS supplies battery power immediately, covering the gap until generators start. It is not meant to run the site for days.", "s": 2},
+{"id": "q123", "t": "2.6", "q": "A site plans to add direct-to-chip liquid-cooled racks. Which facility item becomes necessary?", "o": ["A larger office Wi-Fi network", "Additional tape drives", "More ceiling lighting", "Coolant distribution units and piping"], "a": [3], "e": "Coolant distribution units circulate and control the coolant between racks and facility water. Leak detection is also part of the plan.", "s": 4},
+{"id": "q124", "t": "2.6", "q": "Two power feeds from independent sources each carry the full IT load on their own. Which redundancy level is this?", "o": ["N-1", "N+1", "2N", "N"], "a": [2], "e": "Two complete, independent sets equal 2N. N+1 adds only one spare component to the needed set.", "s": 1},
+{"id": "q125", "t": "2.6", "q": "Which TWO checks belong in a facility readiness review for a new GPU cluster? (Choose two.)", "o": ["The choice of optimizer", "Cooling capacity per rack", "Available power per rack", "The tokenizer vocabulary size", "The number of training epochs"], "a": [1, 2], "e": "Facility reviews cover power, cooling, space, weight and cabling. The other items are model decisions.", "s": 4},
+{"id": "q126", "t": "2.7", "q": "In an AI cluster, what does east-west traffic mainly refer to?", "o": ["Traffic from the data center to the internet", "Administrator logins from home", "Traffic between users and the public website", "Server-to-server traffic such as gradient exchange"], "a": [3], "e": "East-west traffic stays inside the data center. Traffic entering or leaving it is north-south.", "s": 2},
+{"id": "q127", "t": "2.7", "q": "Distributed training stalls when a few packets are dropped, even though average bandwidth looks fine. What does this show about AI networks?", "o": ["They need only high average bandwidth between nodes", "They are not affected by the slowest link", "They need lossless behavior and low tail latency", "They should rely on Wi-Fi for flexibility"], "a": [2], "e": "Collectives finish only when the slowest participant finishes, so loss and tail latency hold up every GPU.", "s": 1},
+{"id": "q128", "t": "2.7", "q": "A cluster runs hundreds of small, independent single-GPU jobs. How do its compute network needs compare with one large distributed training job?", "o": ["They are identical because the GPU count is the same", "They are much higher because there are more jobs", "They require NVLink between every job", "They are much lower because the jobs rarely communicate"], "a": [3], "e": "Communication between GPUs drives fabric needs, not the number of jobs. Storage traffic may still matter.", "s": 3},
+{"id": "q129", "t": "2.7", "q": "Which network carries GPU server access through BMCs, separate from production traffic?", "o": ["Out-of-band management network", "Compute fabric", "Rack-scale NVLink domain", "North-south storage network"], "a": [0], "e": "Out-of-band management stays reachable when the main network or OS fails. In-band management relies on the running host.", "s": 2},
+{"id": "q130", "t": "2.7", "q": "Why are AI compute fabrics often built as non-blocking fat-tree or rail-optimized topologies?", "o": ["To allow the use of consumer routers", "To keep full bandwidth when all GPUs communicate at once", "To reduce the number of GPUs needed in each server", "To avoid the need for network cables"], "a": [1], "e": "Collectives make many GPUs send at the same time, so oversubscribed links become bottlenecks. These topologies avoid that.", "s": 3},
+{"id": "q131", "t": "2.7", "q": "Each of a server's 8 GPUs has its own high-speed network adapter. What is the main purpose of this design?", "o": ["Give each GPU its own full-bandwidth path to the fabric", "Provide seven spare adapters in case one of them fails", "Reduce the power used by the GPUs", "Allow each GPU to run its own operating system"], "a": [0], "e": "One adapter per GPU avoids sharing bandwidth and works well with GPUDirect RDMA and rail-optimized designs.", "s": 4},
+{"id": "q132", "t": "2.7", "q": "Which operation creates the heaviest network load in data-parallel training across nodes?", "o": ["Checking the GPU temperature", "Writing a log line at each epoch", "All-reduce of gradients at each step", "Loading the Python interpreter"], "a": [2], "e": "Every step, all GPUs combine gradients that can be as large as the model. SHARP can perform part of this work in InfiniBand switches.", "s": 1},
+{"id": "q133", "t": "2.7", "q": "A team must choose a network for a new cluster running multi-node LLM training. Which TWO requirements should rank highest? (Choose two.)", "o": ["RDMA support", "High bandwidth between nodes", "Power over Ethernet", "Low-cost 1 GbE ports", "Wireless roaming"], "a": [0, 1], "e": "Large gradient exchanges need bandwidth, and RDMA cuts latency and CPU overhead. The other options serve office networks.", "s": 2},
+{"id": "q134", "t": "2.8", "q": "What does RDMA allow?", "o": ["Reading a disk without a file system", "Compressing model weights to INT8", "Running two operating systems on one GPU without a hypervisor", "Direct access to another machine's memory without involving its CPU"], "a": [3], "e": "RDMA bypasses the operating system and CPU in the data path, which lowers latency and overhead.", "s": 1},
+{"id": "q135", "t": "2.8", "q": "Data from a network adapter is first copied to system memory and then to the GPU. Which technology removes this extra copy?", "o": ["GPUDirect RDMA", "Multi-Instance GPU", "NVLink-C2C", "GPUDirect Storage"], "a": [0], "e": "GPUDirect RDMA lets the adapter read and write GPU memory directly. GPUDirect Storage does the equivalent for storage devices.", "s": 3},
+{"id": "q136", "t": "2.8", "q": "Which protocol brings RDMA to an Ethernet network?", "o": ["FTP", "SNMP", "RoCE", "BGP"], "a": [2], "e": "RoCE stands for RDMA over Converged Ethernet. BGP is a routing protocol and SNMP is used for monitoring.", "s": 4},
+{"id": "q137", "t": "2.8", "q": "A RoCE network shows packet loss and poor training performance under congestion. Which TWO mechanisms are commonly configured to fix this? (Choose two.)", "o": ["Dynamic Host Configuration Protocol (DHCP)", "Network Address Translation (NAT)", "Priority Flow Control (PFC)", "Spanning Tree Protocol (STP)", "Explicit Congestion Notification (ECN)"], "a": [2, 4], "e": "PFC pauses selected traffic to prevent drops, and ECN signals senders to slow down. The others do not manage congestion for RDMA traffic.", "s": 1},
+{"id": "q138", "t": "2.8", "q": "What is the role of the subnet manager in an InfiniBand network?", "o": ["Cooling the switches", "Scheduling training jobs", "Encrypting datasets on disk and managing the keys", "Discovering the fabric and configuring addresses and routes"], "a": [3], "e": "InfiniBand uses a central subnet manager to assign local identifiers and compute routes. Ethernet has no direct equivalent.", "s": 4},
+{"id": "q139", "t": "2.8", "q": "Which InfiniBand feature performs reduction operations inside the switches to speed up collectives?", "o": ["SHARP", "VXLAN", "MIG", "RoCE"], "a": [0], "e": "SHARP performs in-network computing, so less data travels between nodes during all-reduce. VXLAN is a network overlay.", "s": 2},
+{"id": "q140", "t": "2.8", "q": "Bandwidth and latency are often confused. Which statement is correct?", "o": ["Bandwidth is data moved per second; latency is the delay before it arrives", "Bandwidth is the delay before data arrives; latency is data moved per second", "High bandwidth always guarantees low latency", "Both terms describe the number of switch ports"], "a": [0], "e": "They are independent. A link can carry a lot of data and still have a long delay.", "s": 3},
+{"id": "q141", "t": "2.8", "q": "A cloud provider needs to keep many tenants' networks isolated on shared Ethernet infrastructure. Which technology is commonly used?", "o": ["NVLink bridges", "FP8 precision", "SHARP reductions", "VXLAN overlays"], "a": [3], "e": "VXLAN creates many isolated virtual networks over a shared physical one. SHARP and NVLink solve performance problems, not isolation.", "s": 3},
+{"id": "q142", "t": "2.9", "q": "A lab wants the lowest latency, native RDMA and in-network reductions for a dedicated training cluster. Which network should it choose?", "o": ["Wi-Fi 7", "NVIDIA Quantum InfiniBand", "Fibre Channel", "10 GbE campus Ethernet"], "a": [1], "e": "InfiniBand offers native RDMA, lossless transport and SHARP. Fibre Channel is a storage network.", "s": 4},
+{"id": "q143", "t": "2.9", "q": "An enterprise has standardized on Ethernet skills and tools but wants strong performance for multi-tenant AI training. Which NVIDIA platform fits?", "o": ["Quantum-2", "Spectrum-X", "NVSwitch", "Jetson"], "a": [1], "e": "Spectrum-X is NVIDIA's Ethernet platform built for AI. Quantum is InfiniBand, and NVSwitch connects GPUs through NVLink.", "s": 2},
+{"id": "q144", "t": "2.9", "q": "Which pairing of link and scope is correct?", "o": ["NVLink: data center to data center; InfiniBand: inside one GPU", "NVLink: node to storage archive; InfiniBand: GPU core to GPU cache", "NVLink: GPU to GPU in a server or rack; InfiniBand: node to node", "NVLink: CPU to system memory; InfiniBand: GPU to GPU in one server"], "a": [2], "e": "NVLink is the scale-up interconnect and InfiniBand a scale-out fabric. Exam questions often swap the two.", "s": 1},
+{"id": "q145", "t": "2.9", "q": "What data rate does NDR InfiniBand provide per port?", "o": ["40 Gb/s", "400 Gb/s", "200 Gb/s", "100 Gb/s"], "a": [1], "e": "NDR is 400 Gb/s. HDR is 200 Gb/s, EDR is 100 Gb/s and XDR is 800 Gb/s.", "s": 1},
+{"id": "q146", "t": "2.9", "q": "Which NVIDIA product family provides network adapters that support both InfiniBand and Ethernet?", "o": ["Quantum", "ConnectX", "Spectrum", "Grace"], "a": [1], "e": "ConnectX is the adapter family. Quantum switches are InfiniBand, Spectrum switches are Ethernet, and Grace is a CPU.", "s": 2},
+{"id": "q147", "t": "2.9", "q": "GPUs in a server exchange data over PCIe and communication is the bottleneck. What advantage would NVLink bring?", "o": ["Much higher GPU-to-GPU bandwidth", "Longer cable distance between cities", "Automatic conversion to INT8", "Lower storage cost per terabyte"], "a": [0], "e": "Fifth-generation NVLink reaches 1.8 TB/s per GPU, many times a PCIe Gen5 x16 slot. It does not affect precision or storage.", "s": 4},
+{"id": "q148", "t": "2.9", "q": "A company runs a small inference service on two nodes with modest traffic between them. Which network choice is most reasonable?", "o": ["An NVL72 NVLink domain", "A dedicated XDR InfiniBand fabric", "A separate fiber line for each request", "Standard high-speed Ethernet"], "a": [3], "e": "Independent inference requests need little node-to-node traffic, so existing Ethernet is enough. Premium fabrics pay off for tightly coupled jobs.", "s": 3},
+{"id": "q149", "t": "2.9", "q": "Which TWO features help InfiniBand suit large-scale AI training? (Choose two.)", "o": ["Automatic data labeling", "Battery-backed switch memory for datasets", "Native RDMA support", "Credit-based lossless flow control", "Built-in video encoding"], "a": [2, 3], "e": "Lossless transport avoids costly retransmissions, and RDMA removes CPU overhead. The others are not InfiniBand features.", "s": 2},
+{"id": "q150", "t": "2.10", "q": "CPUs in a cloud provider's servers spend 30% of their cycles on virtual switching, encryption and storage processing. Which component is designed to take over this work?", "o": ["BlueField DPU", "An additional GPU", "Jetson module", "NVSwitch"], "a": [0], "e": "A DPU offloads infrastructure tasks so CPUs can run applications. Adding GPUs would not relieve this load.", "s": 1},
+{"id": "q151", "t": "2.10", "q": "Which SDK is used to develop applications for BlueField DPUs?", "o": ["DOCA", "NeMo", "cuDNN", "CUDA"], "a": [0], "e": "DOCA is to DPUs what CUDA is to GPUs. This comparison often appears as a distractor.", "s": 4},
+{"id": "q152", "t": "2.10", "q": "A security architect wants firewall and isolation policies to stay enforced even if a host's operating system is compromised. Why does a DPU help?", "o": ["It enforces policies on a separate processor outside the host", "It deletes and reinstalls the host operating system each night", "It increases the GPU's memory", "It trains a model on the host's data"], "a": [0], "e": "The DPU has its own cores and software, so the security control sits in a different trust domain from the host. This supports zero-trust designs.", "s": 3},
+{"id": "q153", "t": "2.10", "q": "How do the roles of CPU, GPU and DPU differ in a modern data center?", "o": ["CPU: parallel acceleration; GPU: networking; DPU: general computing", "CPU: general computing; GPU: parallel acceleration; DPU: infrastructure tasks", "CPU: storage only; GPU: security only; DPU: display output", "All three are interchangeable"], "a": [1], "e": "The CPU runs applications and the OS, the GPU accelerates parallel work, and the DPU handles networking, storage and security.", "s": 4},
+{"id": "q154", "t": "2.10", "q": "Which TWO tasks are good candidates for DPU offload? (Choose two.)", "o": ["Processing virtual switch rules", "Compiling Python code", "Encrypting network traffic", "Rendering 3D graphics", "Running backpropagation"], "a": [0, 2], "e": "DPUs target networking, storage and security processing. Backpropagation and rendering belong on GPUs.", "s": 1},
+{"id": "q155", "t": "2.10", "q": "A bare-metal GPU cloud must isolate tenants without installing software in each tenant's operating system. Which approach fits best?", "o": ["Disable networking on all shared servers", "Give each tenant administrator access to the switches", "Trust tenants to configure their own isolation", "Run network and storage controls on DPUs in each server"], "a": [3], "e": "On bare metal the tenant controls the OS, so controls must live outside it. A DPU provides that point of control.", "s": 2},
+{"id": "q156", "t": "2.10", "q": "What is the most direct business benefit of offloading infrastructure work to DPUs?", "o": ["Free licenses for all software", "No further need for switches in the data center network", "Guaranteed higher model accuracy", "More host CPU capacity for revenue-generating applications"], "a": [3], "e": "Freed CPU cycles can run applications or feed GPUs. DPUs do not influence model accuracy.", "s": 3},
+{"id": "q157", "t": "3.1", "q": "An operator must monitor the health of 2,000 GPUs across a data center and run diagnostics on suspicious ones. Which tool is designed for this?", "o": ["NVIDIA DCGM", "Running nvidia-smi by hand on each node", "NVIDIA NGC", "NVIDIA TensorRT"], "a": [0], "e": "DCGM provides health checks, diagnostics and telemetry for GPUs at cluster scale. nvidia-smi is good for a quick look at one node.", "s": 4},
+{"id": "q158", "t": "3.1", "q": "A team already uses Prometheus and Grafana for Kubernetes and wants GPU metrics in the same dashboards. What should it deploy?", "o": ["NVIDIA NCCL", "DCGM Exporter", "NVIDIA DALI", "NVIDIA Omniverse"], "a": [1], "e": "DCGM Exporter publishes GPU metrics in a format Prometheus can scrape, and Grafana displays them.", "s": 2},
+{"id": "q159", "t": "3.1", "q": "You are logged in to one server and need a quick view of GPU memory use, temperature and running processes. Which command is best?", "o": ["sinfo", "ibstat", "nvidia-smi", "kubectl get nodes"], "a": [2], "e": "nvidia-smi reports GPU status on the local node. sinfo shows Slurm partitions and ibstat shows InfiniBand ports.", "s": 3},
+{"id": "q160", "t": "3.1", "q": "An administrator must provision operating systems on 200 bare-metal GPU nodes, keep their images consistent and monitor them. Which NVIDIA product fits?", "o": ["cuDNN", "Base Command Manager", "NVIDIA Riva", "Triton Inference Server"], "a": [1], "e": "Base Command Manager handles cluster provisioning, image management and monitoring. Triton serves models.", "s": 1},
+{"id": "q161", "t": "3.1", "q": "Several nodes run different driver versions after manual updates, and jobs fail at random on some of them. What is the best long-term fix?", "o": ["Manage nodes with a standard, version-controlled image", "Ask users to avoid the failing nodes", "Install the newest driver on one node only", "Reboot the cluster every morning"], "a": [0], "e": "Configuration drift causes inconsistent behavior. Standard images or automation keep nodes identical.", "s": 1},
+{"id": "q162", "t": "3.1", "q": "A driver update is planned for a production GPU cluster. Which approach carries the least risk?", "o": ["Skip testing because drivers are backward compatible", "Update every node at once to keep versions the same", "Test on a few nodes, then drain and update in batches", "Update nodes while jobs are running on them"], "a": [2], "e": "A staged rollout limits the impact of problems, and draining lets jobs finish. Applying it to all nodes at once risks a full outage.", "s": 3},
+{"id": "q163", "t": "3.1", "q": "Users report slow jobs, but administrators have no history of GPU use to compare against. What should be set up first?", "o": ["A second Slurm controller for high availability", "An order for more GPUs to add capacity", "A new private registry for container images", "Baseline metrics collection with dashboards and alerts"], "a": [3], "e": "Without a baseline, you cannot tell whether performance has changed. Measure before buying anything.", "s": 2},
+{"id": "q164", "t": "3.1", "q": "Which TWO are examples of in-band management? (Choose two.)", "o": ["Collecting metrics from an agent running on the host", "Connecting to a node's operating system by SSH", "Opening the BMC's remote console", "Power-cycling through the BMC", "Reading BMC sensors while the OS is down"], "a": [0, 1], "e": "In-band management depends on a working host OS and network. BMC access is out-of-band.", "s": 4},
+{"id": "q165", "t": "3.1", "q": "On an 8-GPU NVSwitch-based server, jobs fail to initialize CUDA after a reboot although nvidia-smi lists all GPUs. Which service should be checked?", "o": ["NVIDIA Fabric Manager", "NVIDIA Fleet Command", "NVIDIA DCGM Exporter", "NVIDIA Container Toolkit"], "a": [0], "e": "Fabric Manager configures the NVSwitch fabric on these systems. If it is stopped or its version does not match the driver, CUDA initialization can fail.", "s": 2},
+{"id": "q166", "t": "3.1", "q": "Which standard gives modern servers a REST-based interface for out-of-band management?", "o": ["RoCE", "Redfish", "NCCL", "ONNX"], "a": [1], "e": "Redfish is the modern HTTPS and JSON management standard used by many BMCs, following older tools such as IPMI.", "s": 3},
+{"id": "q167", "t": "3.1", "q": "Four teams share a cluster, and finance wants each team charged for what it uses. Which data is most useful?", "o": ["The number of containers in NGC", "Peak PUE for the year", "The number of racks in the building", "GPU-hours consumed per team or project"], "a": [3], "e": "GPU-hours per team, usually from scheduler accounting, link cost to use. PUE measures facility efficiency.", "s": 4},
+{"id": "q168", "t": "3.1", "q": "A failed GPU node must be repaired without disturbing running jobs or accepting new ones. What should the administrator do first?", "o": ["Drain the node in the scheduler", "Cancel every job in the cluster", "Delete the node's storage", "Unplug the node immediately"], "a": [0], "e": "Draining stops new jobs from landing on the node and lets current ones finish where possible.", "s": 1},
+{"id": "q169", "t": "3.2", "q": "A research center runs large multi-node batch jobs that wait in a queue for resources. Which scheduler is the traditional choice?", "o": ["Prometheus", "Slurm", "Docker Compose", "Grafana"], "a": [1], "e": "Slurm is widely used in HPC for queued batch jobs. Prometheus and Grafana are monitoring tools.", "s": 2},
+{"id": "q170", "t": "3.2", "q": "A company runs containerized inference services that must restart on failure and scale with demand. Which platform fits best?", "o": ["NVIDIA System Management Interface", "A manual shell script", "An InfiniBand subnet manager", "Kubernetes"], "a": [3], "e": "Kubernetes provides self-healing, scaling and service discovery for long-running containers.", "s": 4},
+{"id": "q171", "t": "3.2", "q": "A platform team wants drivers, the container toolkit, the device plugin and monitoring installed automatically on every Kubernetes GPU node. What should it use?", "o": ["NVIDIA Triton", "NVIDIA GPU Operator", "NVIDIA Network Operator", "NVIDIA NeMo"], "a": [1], "e": "The GPU Operator manages the GPU software stack on Kubernetes. The Network Operator does the same for RDMA and high-speed networking.", "s": 3},
+{"id": "q172", "t": "3.2", "q": "A pod requests nvidia.com/gpu: 1 but stays Pending on a node with a free GPU. The driver works on the host. Which component most likely needs checking?", "o": ["The NVIDIA device plugin", "The InfiniBand cables", "The Grafana dashboard", "The NGC website"], "a": [0], "e": "The device plugin advertises GPUs to the kubelet. Without it, the node reports no nvidia.com/gpu resource, so the scheduler cannot place the pod.", "s": 1},
+{"id": "q173", "t": "3.2", "q": "Several teams own fixed GPU allocations. Some GPUs sit idle while other teams queue. Which NVIDIA solution addresses this with pooling, quotas and fractional GPUs?", "o": ["Fleet Command", "cuML", "TensorRT", "Run:ai"], "a": [3], "e": "Run:ai pools GPUs and lets teams go over quota when capacity is free. Fleet Command manages edge deployments.", "s": 1},
+{"id": "q174", "t": "3.2", "q": "A distributed training job needs 32 GPUs at the same time, but the scheduler starts 20 workers that then wait and block resources. Which capability solves this?", "o": ["Blue-green deployment", "Horizontal pod autoscaling", "Gang scheduling", "Round-robin load balancing"], "a": [2], "e": "Gang scheduling starts all workers together or none at all, which prevents partial starts and deadlock.", "s": 4},
+{"id": "q175", "t": "3.2", "q": "Small jobs could run in gaps while a large job waits for enough nodes. Which scheduling feature fills those gaps without delaying the large job?", "o": ["Checkpointing", "Backfill", "Quantization", "Live migration"], "a": [1], "e": "Backfill lets shorter jobs use idle resources if they will finish before the large job's planned start. It relies on realistic time limits.", "s": 2},
+{"id": "q176", "t": "3.2", "q": "Which Slurm command submits a batch script to the queue?", "o": ["sbatch", "scancel", "sinfo", "squeue"], "a": [0], "e": "sbatch submits scripts. squeue lists jobs, sinfo shows nodes and partitions, and scancel stops a job.", "s": 3},
+{"id": "q177", "t": "3.2", "q": "A multi-node job performs better when its nodes share the same network switch. Which scheduler feature supports this?", "o": ["Image caching", "Random node selection", "Topology-aware placement", "Time-slicing of the GPU"], "a": [2], "e": "Topology-aware scheduling places communicating workers close together, which reduces network hops and congestion.", "s": 4},
+{"id": "q178", "t": "3.2", "q": "A production inference job needs GPUs now, but low-priority experiments occupy the cluster. Which scheduler capability helps?", "o": ["Longer job time limits", "Priority-based preemption", "First-in, first-out queuing", "Read-only file systems"], "a": [1], "e": "Preemption pauses or stops lower-priority work to free resources. Experiments should checkpoint so they can resume.", "s": 1},
+{"id": "q179", "t": "3.2", "q": "Which TWO comparisons of Slurm and Kubernetes are accurate? (Choose two.)", "o": ["Kubernetes was designed to run and scale containerized services", "Slurm cannot schedule GPU jobs", "Kubernetes cannot run training jobs", "Slurm is a GPU monitoring dashboard", "Slurm was designed for queued batch jobs on HPC clusters"], "a": [0, 4], "e": "Both can schedule GPUs, and Kubernetes can run training with suitable operators. Their design origins differ.", "s": 2},
+{"id": "q180", "t": "3.2", "q": "Training requires RDMA networking inside Kubernetes pods. Which NVIDIA component automates the networking software on the nodes?", "o": ["Container registry", "Triton Inference Server", "Network Operator", "DCGM Exporter"], "a": [2], "e": "The Network Operator installs and manages networking components such as drivers and device plugins for RDMA. DCGM Exporter covers GPU metrics.", "s": 3},
+{"id": "q181", "t": "3.3", "q": "GPU memory is 95% full, but GPU utilization stays near 10% during training. What is the best interpretation?", "o": ["The GPU has failed and must be replaced as soon as possible", "The GPU is working at full capacity", "The model is loaded, but the GPU is waiting, probably for data", "The model is too small for the GPU"], "a": [2], "e": "Memory use shows what is loaded, not how busy the GPU is. Check the data pipeline, CPU and storage.", "s": 4},
+{"id": "q182", "t": "3.3", "q": "Which TWO metrics give the earliest warning of a cooling problem? (Choose two.)", "o": ["Thermal throttling events", "GPU temperature", "Training dataset size", "Number of model parameters", "Container image version"], "a": [0, 1], "e": "Rising temperatures and throttling show that heat is not being removed. The others do not reflect hardware conditions.", "s": 1},
+{"id": "q183", "t": "3.3", "q": "A GPU reports a growing number of uncorrectable (double-bit) ECC errors. What is the right response?", "o": ["Increase the batch size", "Ignore them because ECC corrects every error", "Turn off monitoring to stop the alerts", "Take the GPU out of service and run diagnostics"], "a": [3], "e": "Uncorrectable errors can crash jobs or corrupt data and suggest failing memory. Single-bit errors are corrected but should still be tracked.", "s": 2},
+{"id": "q184", "t": "3.3", "q": "The kernel log on a GPU node shows \"NVRM: Xid\" messages. What are these?", "o": ["InfiniBand link speeds", "Slurm job priorities", "NVIDIA driver error reports about GPU problems", "Kubernetes identifiers for pods using a GPU"], "a": [2], "e": "Xid messages report GPU errors from the driver. The number points to the kind of fault, from application errors to hardware problems.", "s": 3},
+{"id": "q185", "t": "3.3", "q": "During training, a GPU's power draw stays far below its limit and utilization is low. What does this suggest?", "o": ["The GPU is overheating and lowering its clocks", "The model has converged", "The GPU is underused and something else is the bottleneck", "The power supply is overloaded by the other GPUs"], "a": [2], "e": "Busy GPUs usually draw close to their limit. Low power with low utilization points to waiting on data, CPU or network.", "s": 3},
+{"id": "q186", "t": "3.3", "q": "One node in a 16-node training job shows lower GPU clocks than the rest, and the whole job is slow. Why does one node matter so much?", "o": ["NVLink disables the remaining nodes", "The scheduler gives it all of the data", "The other nodes copy its clock speed to save power", "Synchronous training moves at the pace of the slowest worker"], "a": [3], "e": "All workers must finish each step before continuing. Find the straggler and check temperature, power limits and errors.", "s": 2},
+{"id": "q187", "t": "3.3", "q": "A GPU shows 100% utilization in nvidia-smi, yet training is slower than expected. Why can this number mislead?", "o": ["It shows that a kernel was running, not how fully the GPU was used", "It measures the CPU time of the process instead of the GPU time", "It is updated only once a day", "It includes GPUs in other servers"], "a": [0], "e": "The metric is the share of time with at least one kernel active. DCGM profiling metrics, such as Tensor Core activity, show more.", "s": 1},
+{"id": "q188", "t": "3.3", "q": "A multi-GPU job is slower than usual on one server. Which metric would best reveal a faulty GPU-to-GPU link?", "o": ["NVLink error counters and throughput", "Fan color", "Number of logged-in users", "Disk capacity"], "a": [0], "e": "NVLink replay or CRC errors and low throughput point to a link problem. DCGM can report and test these.", "s": 4},
+{"id": "q189", "t": "3.3", "q": "A team sets an alert for GPU temperature. Which design avoids both missed problems and constant noise?", "o": ["Alert only after the GPU shuts down", "Send one report at the end of the year", "Alert on every one-degree change in either direction", "Alert when a threshold is exceeded for a sustained period"], "a": [3], "e": "Requiring a duration filters short spikes and still warns in time to act.", "s": 2},
+{"id": "q190", "t": "3.3", "q": "An inference service meets its throughput target, but users complain of occasional long waits. Which metric should be examined?", "o": ["p99 latency", "Average GPU temperature", "Number of training epochs", "Total disk capacity"], "a": [0], "e": "Averages and throughput hide slow outliers. The 99th percentile shows what the unluckiest users experience.", "s": 3},
+{"id": "q191", "t": "3.4", "q": "Seven small inference services must share one A100 with guaranteed memory and performance for each. Which technology fits?", "o": ["Multi-Instance GPU", "Kubernetes time-slicing", "NVLink bridging", "GPU passthrough"], "a": [0], "e": "MIG splits a supported GPU into up to seven isolated instances with their own compute and memory. Time-slicing has no memory isolation.", "s": 4},
+{"id": "q192", "t": "3.4", "q": "A company runs VMware and wants several virtual machines to share one physical GPU. Which NVIDIA technology is designed for this?", "o": ["NVIDIA SHARP", "NVIDIA NCCL", "NVIDIA DALI", "NVIDIA vGPU"], "a": [3], "e": "vGPU software works with the hypervisor to share a GPU among VMs. It requires a license.", "s": 1},
+{"id": "q193", "t": "3.4", "q": "A single VM needs the full performance of one physical GPU for training. Which option is most suitable?", "o": ["CPU emulation of a GPU", "Time-slicing among ten VMs", "A small vGPU profile", "GPU passthrough"], "a": [3], "e": "Passthrough assigns the entire GPU to one VM with near bare-metal performance. The trade-off is that no other VM can use it.", "s": 1},
+{"id": "q194", "t": "3.4", "q": "Developers run light, occasional notebook tests on Kubernetes using a GPU model that does not support MIG. What is a reasonable way to share the GPU?", "o": ["A separate GPU cluster for each developer", "Time-slicing through the device plugin", "An NVL72 rack", "MIG with seven instances"], "a": [1], "e": "Time-slicing works on GPUs without MIG and suits light development work. It offers no memory or fault isolation, so avoid it for critical services.", "s": 4},
+{"id": "q195", "t": "3.4", "q": "A job running on one MIG instance crashes with an out-of-memory error. What happens to jobs on the other instances of that GPU?", "o": ["They continue, because instances have isolated memory and faults", "They receive the crashed job's memory", "They all crash, because the instances share one memory pool", "They move to another server automatically"], "a": [0], "e": "Hardware isolation keeps faults and memory use inside an instance. With time-slicing, one workload can affect the others.", "s": 2},
+{"id": "q196", "t": "3.4", "q": "A large training job needs all the memory and compute of 8 GPUs. Should the administrator enable MIG on them?", "o": ["Yes, MIG raises the memory of each GPU", "Yes, MIG combines GPUs into one larger GPU", "No, MIG divides GPUs and suits smaller workloads", "No, MIG works only on CPUs"], "a": [2], "e": "MIG partitions a GPU and never merges several. Large training should use whole GPUs linked by NVLink.", "s": 3},
+{"id": "q197", "t": "3.4", "q": "A VM using a passthrough GPU cannot be moved to another host while running. Which option should be considered if live migration is essential?", "o": ["A second passthrough GPU in the same host", "NVIDIA vGPU on a supported hypervisor", "A larger virtual disk", "A faster BMC"], "a": [1], "e": "vGPU supports live migration on supported hypervisors. Passthrough ties the VM to a physical device.", "s": 4},
+{"id": "q198", "t": "3.4", "q": "Which TWO factors should be considered when planning to virtualize GPU infrastructure? (Choose two.)", "o": ["The number of training epochs", "The color depth of server labels", "The programming language of the website", "Isolation needs between workloads", "Software licensing requirements"], "a": [3, 4], "e": "vGPU needs licenses and hypervisor support, and isolation needs decide between MIG, vGPU, passthrough and time-slicing.", "s": 3},
+{"id": "q199", "t": "3.4", "q": "What is the main reason to share a GPU among several small workloads?", "o": ["To remove the need for GPU drivers", "To make each workload run faster than on a full GPU", "To increase the GPU's total memory", "To raise utilization of an expensive resource"], "a": [3], "e": "Small jobs often leave most of a GPU idle. Sharing improves use, though each job gets only part of the GPU.", "s": 2},
+{"id": "q200", "t": "3.4", "q": "What is the key difference between containers and virtual machines on GPU servers?", "o": ["VMs cannot use GPUs; containers can", "VMs share the host kernel; containers run their own kernel", "Containers share the host kernel; VMs run their own operating system", "Containers cannot use GPUs; VMs can use them through passthrough"], "a": [2], "e": "Containers are lighter and start faster, while VMs give stronger isolation. Both can use GPUs with the right software.", "s": 1}
+]
+</script>
+<script>
+{
+const D={1:["Essential AI knowledge","38%"],2:["AI infrastructure","40%"],3:["AI operations","22%"]};
+const T={"1.1":"NVIDIA software stack","1.2":"Training vs inference","1.3":"AI, ML and deep learning","1.4":"Why AI adoption grew","1.5":"Use cases and industries","1.6":"NVIDIA solutions","1.7":"AI lifecycle software","1.8":"GPU vs CPU","2.1":"Training hardware","2.2":"Scaling GPU infrastructure","2.3":"Power and cooling","2.4":"On-premises vs cloud","2.5":"Cluster components","2.6":"Facility requirements","2.7":"AI networking requirements","2.8":"Networking protocols","2.9":"High-speed network options","2.10":"DPU","3.1":"Management and monitoring","3.2":"Orchestration and scheduling","3.3":"GPU metrics","3.4":"GPU virtualization"};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),L="ABCDE";
+const KS="aiio-session",KP="aiio-progress",PASS=70;
+let Q=[],by={},S=null,P={q:{},h:[],r:0},tick=0,filter="wrong";
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const store=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch{}};
+const saveS=()=>store(KS,S&&!S.done?S:null);
+const saveP=()=>store(KP,P);
+const merge=(a,b)=>{const r=Math.max(a.r||0,b.r||0),q={},h={};for(const p of[a,b]){for(const[k,v]of Object.entries(p.q||{}))if(v[1]>r&&(!q[k]||v[1]>q[k][1]))q[k]=v;for(const x of p.h||[])if(x.t>r)h[x.t]=x}return{r,q,h:Object.values(h).sort((x,y)=>y.t-x.t).slice(0,40)}};
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const scrollApp=()=>{const el=$("nca-app");if(!el)return;const nav=document.querySelector(".site-nav");const off=nav?nav.offsetHeight+12:12;const y=el.getBoundingClientRect().top+window.scrollY-off;if(window.scrollY>y)window.scrollTo({top:Math.max(0,y),behavior:"smooth"})};
+const show=id=>{for(const m of["home","quiz","res"])$(m).hidden=m!==id;scrollApp()};
+const dur=m=>m<60?m+" min":(m/60|0)+" h"+(m%60?" "+m%60+" min":"");
+const missed=()=>Q.filter(q=>P.q[q.id]&&!P.q[q.id][0]);
+const mix=n=>{const w={50:[19,20,11],25:[10,10,5]}[n];return shuffle([1,2,3].flatMap(d=>shuffle(Q.filter(q=>q.t[0]==d)).slice(0,w[d-1])))};
+const pick=v=>{const[k,x]=v.split(":");return k==="s"?shuffle(Q.filter(q=>q.s==x)):k==="m"?mix(+x):k==="d"?shuffle(Q.filter(q=>q.t[0]===x)):k==="t"?shuffle(Q.filter(q=>q.t===x)):k==="w"?shuffle(missed()):shuffle(Q)};
+const nameOf=v=>{const[k,x]=v.split(":");return k==="s"?"Test "+x:k==="m"?"Random "+x:k==="d"?D[x][0]:k==="t"?T[x]:k==="w"?"Missed questions":"All 200 questions"};
+const count=v=>{const[k,x]=v.split(":");return k==="m"?+x:k==="s"?50:pick(v).length};
+
+const bars=(el,f)=>{$(el).innerHTML=[1,2,3].map(d=>{const[c,n,note]=f(d),p=n?Math.round(c/n*100):0;return`<div class="dom"><div><b>${D[d][0]}</b><span>${n?p+"%":"–"}</span></div><div class="bar"><i style="width:${p}%"></i></div><span class="mut">${note}</span></div>`}).join("")};
+
+function home(){
+  show("home");clearInterval(tick);
+  const ps=$("psrc"),xs=$("xsrc"),pv=ps.value,xv=xs.value,w=missed().length,o=v=>`<option value="${v}">${esc(nameOf(v))}${v[0]==="w"?` (${w})`:""}</option>`,tests=[1,2,3,4].map(i=>o("s:"+i)).join("");
+  ps.innerHTML=`<optgroup label="Full tests">${tests}</optgroup><optgroup label="Mixed">${o("m:25")}${w?o("w:"):""}${o("a:")}</optgroup><optgroup label="By domain">${[1,2,3].map(d=>o("d:"+d)).join("")}</optgroup><optgroup label="By topic">${Object.keys(T).map(t=>o("t:"+t)).join("")}</optgroup>`;
+  xs.innerHTML=`<optgroup label="Full tests">${tests}</optgroup><optgroup label="Mixed">${o("m:50")}${o("m:25")}</optgroup>`;
+  if([...ps.options].some(x=>x.value===pv))ps.value=pv;if(xv)xs.value=xv;facts();
+  $("resume").hidden=!S||S.done;
+  if(S&&!S.done)$("rtext").textContent=`${S.m==="x"?"Exam":"Practice"} in progress: ${S.name}, question ${S.i+1} of ${S.ids.length}`+(S.m==="x"?". The clock is still running.":"");
+  const n=Object.keys(P.q).length;
+  $("ptext").textContent=n?`${n} of 200 questions answered, ${w} to revisit. Accuracy uses your latest answer to each question.`:"Answer some questions and your accuracy in each domain shows here.";
+  bars("doms",d=>{const all=Q.filter(q=>q.t[0]==d),s=all.filter(q=>P.q[q.id]);return[s.filter(q=>P.q[q.id][0]).length,s.length,`${s.length} of ${all.length} answered, ${D[d][1]} of the exam`]});
+  $("hist").innerHTML=P.h.slice(0,6).map(h=>`<li><span>${esc(h.name)}<br><span class="mut">${h.m==="x"?"Exam":"Practice"}, ${esc(new Date(h.t).toLocaleDateString(undefined,{day:"numeric",month:"short"}))}</span></span><b>${Math.round(h.c/h.n*100)}%${h.m==="x"?h.c/h.n*100>=PASS?" pass":" fail":""}</b></li>`).join("")||`<li class="mut">Finished tests will be listed here.</li>`;
+  $("reset").hidden=!n&&!P.h.length;
+}
+function facts(){if(!Q.length)return;$("pn").textContent=count($("psrc").value);const n=count($("xsrc").value);$("xn").textContent=n;$("xd").textContent=dur(n*1.2*$("xpace").value)}
+function begin(m,name,qs,pace=1){
+  const mins=Math.round(qs.length*1.2*pace);
+  S={m,name,ids:qs.map(q=>q.id),ord:qs.map(q=>shuffle(q.o.map((_,i)=>i))),ans:qs.map(()=>[]),chk:qs.map(()=>0),flag:qs.map(()=>0),i:0,t:Date.now(),pace,end:m==="x"?Date.now()+mins*6e4:0};
+  saveS();run();
+}
+function run(){
+  show("quiz");clearInterval(tick);$("clock").className="";$("flag").hidden=S.m!=="x";
+  if(S.m==="x"){const f=()=>{const s=Math.max(0,Math.ceil((S.end-Date.now())/1e3));$("clock").textContent=(s/60|0)+":"+String(s%60).padStart(2,"0");$("clock").className=s<=300?"low":"";if(!s)finish()};tick=setInterval(f,500);f();if(S.done)return}
+  else $("clock").textContent="Practice";
+  draw();
+}
+function draw(){
+  const i=S.i,q=by[S.ids[i]],n=S.ids.length,x=S.m==="x",c=S.chk[i],a=S.ans[i],multi=q.a.length>1;
+  $("meta").textContent=`Question ${i+1} of ${n}`+(x?"":` · ${T[q.t]}`);$("qt").textContent=q.q;
+  $("opts").className=multi?"multi":"";$("opts").setAttribute("role",multi?"group":"radiogroup");$("opts").setAttribute("aria-labelledby","qt");
+  $("opts").innerHTML=S.ord[i].map((o,k)=>{const r=q.a.includes(o),s=a.includes(o),cl=c?r?"ok":s?"no":"":"",t=c?r?s?"Correct, your answer":"Correct answer":s?"Your answer":"":"";return`<button class="opt ${cl}" id="o${k}" data-o="${o}" role="${multi?"checkbox":"radio"}" aria-checked="${s}" ${c?"disabled":""}><b>${L[k]}</b><span>${esc(q.o[o])}${t?`<em>${t}</em>`:""}</span></button>`}).join("");
+  const w=$("why"),ok=same(a,q.a);w.hidden=!c;w.className=ok?"":"bad";
+  w.innerHTML=c?`<h3>${ok?"Correct":a.length?"Not quite":"Skipped"}</h3><p>${esc(q.e)}</p><p class="mut">${esc(D[q.t[0]][0])}: ${esc(T[q.t])}</p>`:"";
+  $("pb").style.width=(x?S.ans.filter(z=>z.length).length:S.chk.filter(Boolean).length)/n*100+"%";
+  $("prev").disabled=!i;$("flag").setAttribute("aria-pressed",!!S.flag[i]);$("flag").textContent=S.flag[i]?"Flagged":"Flag";
+  $("next").textContent=x?i<n-1?"Next":"Review and submit":c?i<n-1?"Next question":"See results":a.length===q.a.length?"Check answer":a.length?`Choose ${q.a.length-a.length} more`:"Show answer";
+  $("next").disabled=!x&&!c&&a.length>0&&a.length<q.a.length;
+}
+const go=i=>{S.i=i;saveS();draw();scrollApp();$("qt").focus({preventScroll:true})};
+const record=i=>{const q=by[S.ids[i]];P.q[q.id]=[same(S.ans[i],q.a)?1:0,Date.now()]};
+function choose(o){
+  const i=S.i,q=by[S.ids[i]];if(S.chk[i])return;let a=S.ans[i];
+  if(q.a.length===1)a=[o];else a=a.includes(o)?a.filter(z=>z!==o):[...a,o].slice(-q.a.length);
+  S.ans[i]=a;saveS();const f=document.activeElement?.id;draw();if(f)$(f)?.focus({preventScroll:true});
+}
+function next(){
+  const i=S.i,last=i===S.ids.length-1;
+  if(S.m==="p"&&!S.chk[i]){S.chk[i]=1;record(i);saveP();saveS();draw();$("why").scrollIntoView({block:"nearest"});return}
+  if(!last)return go(i+1);
+  S.m==="x"?panel():S.chk.every(Boolean)?finish():panel();
+}
+function dialog(h,p,btns,grid=""){
+  $("dh").textContent=h;$("dp").textContent=p;$("grid").innerHTML=grid;$("grid").hidden=!grid;$("db").innerHTML=btns.map((b,i)=>`<button data-b="${i}" class="${b[2]?"go":""}">${b[0]}</button>`).join("");
+  $("db").onclick=e=>{const b=e.target.dataset.b;if(b!=null){$("dlg").close();btns[b][1]?.()}};if(!$("dlg").open)$("dlg").showModal();
+}
+function panel(){
+  const x=S.m==="x",d=x?S.ans.map(a=>a.length>0):S.chk,left=d.filter(z=>!z).length,fl=S.flag.filter(Boolean).length;
+  dialog(x?"Questions and submit":"Questions",`${left?left+" unanswered":"All answered"}${x?`, ${fl} flagged (marked with a dot)`:""}. Select a number to jump to it.`,[["Keep going"],[x?"Submit exam":"Finish now",finish,1]],S.ids.map((_,i)=>`<button data-i="${i}" class="${d[i]?"a":""} ${S.flag[i]?"f":""} ${i===S.i?"c":""}" aria-label="Question ${i+1}${d[i]?", answered":""}${S.flag[i]?", flagged":""}">${i+1}</button>`).join(""));
+}
+function finish(){
+  if(!S||S.done)return;clearInterval(tick);if($("dlg").open)$("dlg").close();
+  const use=S.ids.map((_,i)=>i).filter(i=>S.m==="x"||S.chk[i]);
+  if(!use.length){S=null;saveS();return home()}
+  if(S.m==="x")use.forEach(record);
+  S.done=1;S.use=use;S.took=Math.min(Date.now(),S.end||Infinity)-S.t;
+  const c=use.filter(i=>same(S.ans[i],by[S.ids[i]].a)).length;
+  P.h.unshift({m:S.m,name:S.name,c,n:use.length,t:Date.now()});P.h.length=Math.min(P.h.length,40);saveP();saveS();result();
+}
+function result(){
+  show("res");const it=S.use.map(i=>({i,q:by[S.ids[i]],ok:same(S.ans[i],by[S.ids[i]].a)})),c=it.filter(z=>z.ok).length,n=it.length,p=Math.round(c/n*100),x=S.m==="x";
+  $("rh").textContent=x?(c/n*100>=PASS?"Passed: ":"Not passed yet: ")+S.name:"Practice complete: "+S.name;$("rs").textContent=p+"%";
+  $("rp").textContent=`${c} of ${n} correct`+(x?` in ${Math.max(1,Math.round(S.took/6e4))} min. The target is ${PASS}%.`:".");
+  $("miss").hidden=c===n;
+  bars("rd",d=>{const s=it.filter(z=>z.q.t[0]==d);return[s.filter(z=>z.ok).length,s.length,s.length?`${s.filter(z=>z.ok).length} of ${s.length} correct`:"No questions in this set"]});
+  const g={};it.forEach(z=>{(g[z.q.t]??=[0,0])[1]++;if(!z.ok)g[z.q.t][0]++});
+  const wk=Object.entries(g).filter(e=>e[1][0]).sort((a,b)=>b[1][0]-a[1][0]||b[1][0]/b[1][1]-a[1][0]/a[1][1]).slice(0,4);
+  $("weak").innerHTML=wk.map(([t,[m,k]])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:nowrap"><span><b>${esc(T[t])}</b><br><span class="mut">${m} of ${k} missed</span></span><button data-t="${t}">Practise</button></div>`).join("")||`<p style="margin-top:14px">Nothing missed. Try another test in exam mode.</p>`;
+  filter=c===n?"all":"wrong";review();
+}
+function review(){
+  const it=S.use.map(i=>({i,q:by[S.ids[i]],a:S.ans[i],ok:same(S.ans[i],by[S.ids[i]].a)})),F={wrong:["Missed",z=>!z.ok],flag:["Flagged",z=>S.flag[z.i]],all:["All",()=>1]};
+  $("filt").innerHTML=Object.entries(F).filter(([k])=>k!=="flag"||S.m==="x").map(([k,f])=>`<button data-f="${k}" aria-pressed="${k===filter}">${f[0]} (${it.filter(f[1]).length})</button>`).join("");
+  $("rev").innerHTML=it.filter(F[filter][1]).map(z=>`<details class="${z.ok?"":"w"}"><summary><b>${z.i+1}. ${z.ok?"Correct":z.a.length?"Missed":"Blank"}</b><span>${esc(z.q.q)}</span></summary><ul>${S.ord[z.i].map(o=>{const r=z.q.a.includes(o),y=z.a.includes(o);return`<li class="${r?"r":y?"y":""}">${esc(z.q.o[o])}${r?y?" (correct, your answer)":" (correct answer)":y?" (your answer)":""}</li>`}).join("")}</ul><p>${esc(z.q.e)}</p></details>`).join("")||`<p class="mut">No questions here.</p>`;
+}
+const guard=f=>S&&!S.done?dialog("Start a new test?",`Your ${S.m==="x"?"exam":"practice"} in progress will be discarded.`,[["Cancel"],["Start new",f,1]]):f();
+$("psrc").onchange=$("xsrc").onchange=$("xpace").onchange=facts;
+$("pgo").onclick=()=>guard(()=>{const v=$("psrc").value;begin("p",nameOf(v),pick(v))});
+$("xgo").onclick=()=>guard(()=>{const v=$("xsrc").value;begin("x",nameOf(v),pick(v),+$("xpace").value)});
+$("rgo").onclick=run;$("rdrop").onclick=()=>{S=null;saveS();home()};
+$("reset").onclick=()=>dialog("Reset progress?","This clears your accuracy, missed questions and past scores. It cannot be undone.",[["Cancel"],["Reset",()=>{P={q:{},h:[],r:Date.now()};saveP();home()},1]]);
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)choose(+b.dataset.o)};
+$("next").onclick=next;$("prev").onclick=()=>S.i&&go(S.i-1);$("nav").onclick=panel;
+$("flag").onclick=()=>{S.flag[S.i]^=1;saveS();draw()};
+$("exit").onclick=()=>dialog("Leave this test?",S.m==="x"?"Your answers are saved, but the clock keeps running.":"Your place is saved, so you can resume later.",[["Stay"],["Leave",home,1]]);
+$("grid").onclick=e=>{const i=e.target.dataset.i;if(i!=null){$("dlg").close();go(+i)}};
+$("miss").onclick=()=>begin("p","Missed questions",shuffle(S.use.map(i=>by[S.ids[i]]).filter((q,k)=>!same(S.ans[S.use[k]],q.a))));
+$("again").onclick=()=>begin(S.m,S.name,shuffle(S.ids.map(i=>by[i])),S.pace);$("done").onclick=home;
+$("weak").onclick=e=>{const t=e.target.dataset.t;if(t)begin("p",T[t],pick("t:"+t))};
+$("filt").onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;review()}};
+addEventListener("keydown",e=>{
+  if($("quiz").hidden||$("dlg").open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=/^[1-5]$/.test(e.key)?e.key-1:/^[a-e]$/i.test(e.key)?L.indexOf(e.key.toUpperCase()):-1;
+  if(k>=0){const b=$("o"+k);if(b)choose(+b.dataset.o)}
+  else if(e.key==="ArrowRight"&&(S.m==="x"||S.chk[S.i])&&S.i<S.ids.length-1)go(S.i+1);
+  else if(e.key==="ArrowLeft"&&S.i)go(S.i-1);
+});
+async function start(d){
+  const p=load(KP)||d?.P;if(p)P=merge(P,p);
+  try{Q=JSON.parse($("bank").textContent)}catch{$("err").hidden=false;return}
+  Q.forEach(q=>by[q.id]=q);const s=load(KS)||d?.S;if(s?.ids?.every(i=>by[i]))S=s;
+  $("pgo").disabled=$("xgo").disabled=false;home();
+  if(S?.done)result();else if(S&&(d?.S||S.m==="x"&&Date.now()>S.end))run();
+}
+start();
+}
+</script>

@@ -1,20 +1,12 @@
 ---
-layout: full-bleed-glass
+layout: doc-page
 title: "Exam Crack Buddy — AI Certification Practice & Mocks"
 parent: AI Certification Exams Prep
 parent_url: /docs/ai/Exams-Prep/
 nav_order: 1
+author: Jatin Sharma
 permalink: /docs/ai/Exams-Prep/exam-crack-buddy/
-hero_tag: "Interactive Simulator"
-hero_title: "⚡ Exam Crack Buddy"
-hero_intro: "<p>Interactive exam console for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01). Practice 400+ curated core and scenario questions with difficulty filters, test yourself under timed mock exam conditions, and master key objectives with memory hooks.</p>"
-nav_buttons:
-- href: /docs/ai/Exams-Prep/
-  label: All Exam Guides
-  icon: fas fa-arrow-left
-- href: /docs/ai/Exams-Prep/assets/exam-crack-buddy.zip
-  label: Download Offline Bundle
-  icon: fas fa-download
+description: "Interactive exam console for NVIDIA NCA-AIIO and AWS Certified AI Practitioner (AIF-C01) with 400+ curated core and scenario questions, timed mocks, and memory hooks."
 type: concept
 tags:
 - ai
@@ -24,11 +16,21 @@ tags:
 timestamp: '2026-10-31T12:00:00Z'
 ---
 
+<p>Interactive exam console for <strong>NVIDIA NCA-AIIO</strong> and <strong>AWS Certified AI Practitioner (AIF-C01)</strong>. Practice 400+ curated core and scenario questions with difficulty filters, test yourself under timed mock exam conditions, and master key objectives with memory hooks. <a href="/docs/ai/Exams-Prep/assets/exam-crack-buddy.zip" download>Download Offline Bundle (.ZIP)</a></p>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
 
 <style>
+/* Give interactive simulator full content width while keeping the left navigation pane */
+@media (min-width: 901px) {
+  .doc-layout { grid-template-columns: 260px 1fr !important; }
+  .doc-article { max-width: 100% !important; padding: 28px 32px 64px !important; }
+}
+.doc-right-sidebar,
+.mobile-toc-btn { display: none !important; }
+
 /* ==========================================================================
    Exam Crack Buddy Console Styling
    ========================================================================== */
@@ -96,6 +98,46 @@ html[data-theme="emerald"] {
   --bad-bg: #3A1A17;
   --flag: #F2B652;
   --flag-bg: #3A2C12;
+}
+
+html[data-theme="plum-gold"] {
+  --ecb-bg: #2C2830;
+  --ecb-surface: #342F39;
+  --ecb-sunk: #252129;
+  --ecb-ink: #F5F1F8;
+  --ecb-muted: #B0A3BC;
+  --ecb-line: rgba(107, 88, 124, 0.5);
+  --ecb-band: #211D25;
+  --ecb-on-band: #F5F1F8;
+  --nv: #F3BF4C;
+  --aws: #F3BF4C;
+  --on-accent: #2C2830;
+  --good: #6ED49B;
+  --good-bg: rgba(110, 212, 155, 0.14);
+  --bad: #F48F96;
+  --bad-bg: rgba(244, 143, 150, 0.14);
+  --flag: #F3BF4C;
+  --flag-bg: rgba(243, 191, 76, 0.16);
+}
+
+html[data-theme="forest-cream"] {
+  --ecb-bg: #F5EFE6;
+  --ecb-surface: #FAF6EF;
+  --ecb-sunk: #EDE4D6;
+  --ecb-ink: #143326;
+  --ecb-muted: #5C6B62;
+  --ecb-line: rgba(26, 66, 49, 0.18);
+  --ecb-band: #1A4231;
+  --ecb-on-band: #FAF6EF;
+  --nv: #1A4231;
+  --aws: #8A6220;
+  --on-accent: #FAF6EF;
+  --good: #1A6B46;
+  --good-bg: rgba(26, 107, 70, 0.11);
+  --bad: #A62626;
+  --bad-bg: rgba(166, 38, 38, 0.1);
+  --flag: #8A6220;
+  --flag-bg: rgba(138, 98, 32, 0.12);
 }
 
 /* Base Wrapper for Exam App */

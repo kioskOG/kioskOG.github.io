@@ -1,0 +1,598 @@
+/* =====================================================================
+   CRAFT MOTION — 2 restrained, GPU-composited UI interactions:
+   1. Skeleton Handoff (shimmer sweep itself peels back and reveals content)
+   2. Search Expand (icon unrolls into live input and glides aside)
+   Respects prefers-reduced-motion and all 5 site theme presets.
+   ===================================================================== */
+
+/* =====================================================================
+   1. SKELETON HANDOFF
+   Each [data-sk] element keeps its real final geometry from frame 0.
+   - Its inner content is clipped away behind a soft feathered edge.
+   - A single diagonal shimmer curtain sweeps left -> right.
+   - Behind the shimmer's leading edge, the REAL content is already there.
+   - Zero duplicate DOM, zero layout shift (CLS = 0), zero hard swap.
+   ===================================================================== */
+
+:root {
+  --sk-base: rgba(15, 23, 42, 0.065);
+  --sk-shimmer: rgba(255, 255, 255, 0.72);
+  --sk-edge: rgba(15, 23, 42, 0.11);
+  --sk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sk-dur: 920ms;
+}
+
+html[data-theme="dark"],
+html[data-theme="dracula"],
+html[data-theme="nord"],
+html[data-theme="emerald"],
+html[data-theme="plum-gold"] {
+  --sk-base: rgba(255, 255, 255, 0.055);
+  --sk-shimmer: rgba(255, 255, 255, 0.14);
+  --sk-edge: rgba(255, 255, 255, 0.1);
+}
+
+/* Only engage when .sk-handoff is active (removed once done) */
+html.sk-handoff [data-sk] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* The real content sits underneath, revealed from left to right by clip-path
+   in lockstep with the shimmer curtain sweeping across */
+html.sk-handoff [data-sk] > * {
+  will-change: clip-path, opacity;
+  animation: sk-reveal-content var(--sk-dur) var(--sk-ease) var(--sk-delay, 0ms) both;
+}
+
+/* The skeleton surface itself: recedes strictly from left to right so the
+   shimmer edge IS the boundary between skeleton and real content */
+html.sk-handoff [data-sk]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--sk-base);
+  border-radius: inherit;
+  will-change: clip-path;
+  animation: sk-peel-surface var(--sk-dur) var(--sk-ease) var(--sk-delay, 0ms) both;
+}
+
+/* The bright moving shimmer band that rides directly on that reveal seam */
+html.sk-handoff [data-sk]::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+  width: 44%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    var(--sk-shimmer) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform, opacity;
+  animation: sk-sweep-sheen var(--sk-dur) var(--sk-ease) var(--sk-delay, 0ms) both;
+}
+
+/* For media / portrait frames, keep round radius nicely */
+html.sk-handoff [data-sk="round"] {
+  border-radius: 50%;
+}
+
+/* Smooth hairline reveal for borders/surfaces without harsh flash */
+html.sk-handoff .hm-byline[data-sk],
+html.sk-handoff .hm-search[data-sk] {
+  border-radius: 10px;
+}
+
+/* Stagger rhythm across the masthead & first fold (optical reading order) */
+html.sk-handoff [data-sk-step="0"] { --sk-delay: 0ms; }
+html.sk-handoff [data-sk-step="1"] { --sk-delay: 75ms; }
+html.sk-handoff [data-sk-step="2"] { --sk-delay: 140ms; }
+html.sk-handoff [data-sk-step="3"] { --sk-delay: 205ms; }
+html.sk-handoff [data-sk-step="4"] { --sk-delay: 270ms; }
+html.sk-handoff [data-sk-step="5"] { --sk-delay: 335ms; }
+html.sk-handoff [data-sk-step="6"] { --sk-delay: 400ms; }
+
+@keyframes sk-peel-surface {
+  0%   { clip-path: inset(0 0% 0 0%); opacity: 1; }
+  78%  { clip-path: inset(0 0% 0 96%); opacity: 1; }
+  100% { clip-path: inset(0 0% 0 100%); opacity: 0; }
+}
+
+@keyframes sk-reveal-content {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0.35; }
+  18%  { opacity: 1; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+
+@keyframes sk-sweep-sheen {
+  0%   { transform: translate3d(-115%, 0, 0); opacity: 0; }
+  14%  { opacity: 1; }
+  82%  { opacity: 0.95; }
+  100% { transform: translate3d(265%, 0, 0); opacity: 0; }
+}
+
+/* Safety: remove handoff styles cleanly when JS finishes (zero idle cost) */
+html.sk-done [data-sk]::before,
+html.sk-done [data-sk]::after {
+  display: none;
+}
+
+/* Subtle fallback if someone uses prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html.sk-handoff [data-sk] > * {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  html.sk-handoff [data-sk]::before,
+  html.sk-handoff [data-sk]::after {
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   2. SEARCH EXPAND
+   At rest: clean 36x36 icon-only trigger.
+   Expanded: the shell unrolls horizontally to 280px while the
+   magnifying-glass icon glides smoothly from center to leading edge,
+   revealing the live input + ESC chip + inline results dropdown.
+   ===================================================================== */
+
+.nav-search-expand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 36px;
+  width: 36px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid var(--border);
+  transition:
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+  overflow: visible;
+}
+
+html[data-theme="dark"] .nav-search-expand,
+html[data-theme="dracula"] .nav-search-expand,
+html[data-theme="nord"] .nav-search-expand,
+html[data-theme="emerald"] .nav-search-expand,
+html[data-theme="plum-gold"] .nav-search-expand {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.nav-search-expand:hover {
+  border-color: var(--border-hover);
+  background: rgba(15, 23, 42, 0.075);
+}
+
+html[data-theme="dark"] .nav-search-expand:hover,
+html[data-theme="dracula"] .nav-search-expand:hover,
+html[data-theme="nord"] .nav-search-expand:hover,
+html[data-theme="emerald"] .nav-search-expand:hover,
+html[data-theme="plum-gold"] .nav-search-expand:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Smoothly step nav links aside when the inline search unrolls so nothing wraps or collides */
+.site-nav .nav-links {
+  transition: opacity 180ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav.search-open .nav-links {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0);
+  pointer-events: none;
+}
+
+.nav-search-expand.is-expanded {
+  width: min(320px, 52vw);
+  background: var(--surface, #ffffff);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 14%, transparent);
+}
+
+/* Inner clip mask keeps input & ESC chip tucked cleanly as shell unrolls */
+.nav-search-expand-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* The magnifying glass trigger itself — centered when closed, slides left when open */
+.nav-search-icon-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 2;
+  font-size: 0.86rem;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+
+.nav-search-expand:hover .nav-search-icon-btn,
+.nav-search-expand.is-expanded .nav-search-icon-btn {
+  color: var(--accent-blue);
+}
+
+.nav-search-expand.is-expanded .nav-search-icon-btn {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* Gently glide the icon sideways from center when collapsing/expanding via a subtle nudge */
+.nav-search-icon-btn i {
+  display: inline-block;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-search-expand.is-expanded .nav-search-icon-btn i {
+  transform: scale(0.92);
+}
+
+/* Inline search input — slides out gently as the container unrolls */
+.nav-search-input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-heading);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  padding: 0 46px 0 36px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-10px, 0, 0);
+  transition:
+    opacity 180ms ease 40ms,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nav-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.nav-search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.nav-search-expand.is-expanded .nav-search-input {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 200ms ease 110ms,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
+}
+
+/* Trailing ESC/clear button */
+.nav-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translate3d(8px, -50%, 0);
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.045);
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+html[data-theme="dark"] .nav-search-clear,
+html[data-theme="dracula"] .nav-search-clear,
+html[data-theme="nord"] .nav-search-clear,
+html[data-theme="emerald"] .nav-search-clear,
+html[data-theme="plum-gold"] .nav-search-clear {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-search-clear:hover {
+  color: var(--text-heading);
+  border-color: var(--border-hover);
+}
+
+.nav-search-expand.is-expanded .nav-search-clear {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, -50%, 0);
+  transition-delay: 140ms;
+}
+
+/* Subtle inline live-results dropdown tucked cleanly beneath the unrolled field */
+.nav-search-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(380px, 88vw);
+  max-height: min(62vh, 420px);
+  overflow-y: auto;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+  padding: 6px;
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -6px, 0) scale(0.985);
+  transform-origin: top right;
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 160ms;
+}
+
+html[data-theme="dark"] .nav-search-popover,
+html[data-theme="dracula"] .nav-search-popover,
+html[data-theme="nord"] .nav-search-popover,
+html[data-theme="emerald"] .nav-search-popover,
+html[data-theme="plum-gold"] .nav-search-popover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.nav-search-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.nav-search-pop-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 8px 10px 6px;
+}
+
+.nav-search-pop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-search-pop-item a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-heading);
+  transition: background-color 120ms ease;
+}
+
+.nav-search-pop-item a:hover,
+.nav-search-pop-item.is-active a {
+  background: rgba(59, 130, 246, 0.09);
+}
+
+.nav-search-pop-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-search-pop-sec {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-search-pop-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.nav-search-pop-arrow {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.nav-search-pop-item a:hover .nav-search-pop-arrow,
+.nav-search-pop-item.is-active .nav-search-pop-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--accent-blue);
+}
+
+.nav-search-pop-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.nav-search-pop-foot kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 3px;
+}
+
+.nav-search-pop-more {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent-blue);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Smoothly push neighboring nav links slightly left on desktop when expanded */
+@media (max-width: 820px) {
+  .nav-search-expand.is-expanded {
+    width: min(230px, 56vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-search-popover {
+    position: fixed;
+    top: calc(var(--nav-h, 64px) + 6px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-search-expand,
+  .nav-search-icon-btn,
+  .nav-search-icon-btn i,
+  .nav-search-input,
+  .nav-search-clear,
+  .nav-search-popover {
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   3. NATIVE CROSS-DOCUMENT VIEW TRANSITIONS & THEME RIPPLE
+   Smooth cross-fade between pages (Chrome/Edge/Safari 18+) and circular
+   reveal originating from the palette button when switching themes.
+   ===================================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-vt::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-vt::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-ripple-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-ripple-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 32px));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 32px));
+  }
+}
+
+/* =====================================================================
+   4. TACTILE PRESS DETENT & SIBLING-DIM FOCUS
+   ===================================================================== */
+.bb-btn-solid:active,
+.bb-btn-outline:active,
+.ph-btn-solid:active,
+.ph-btn-outline:active,
+.hub-tag-pill:active,
+.project-open:active,
+.nav-cta:active {
+  transform: scale(0.97) !important;
+}
+
+/* Quietly soften non-hovered siblings in reading/navigation lists */
+.hm-list:has(li:hover) li:not(:hover) > a,
+.hm-topics:has(li:hover) li:not(:hover) > a,
+.doc-sidebar .sidebar-toc:has(a:hover) a:not(:hover) {
+  opacity: 0.56;
+  transition: opacity 160ms ease;
+}
+
+/* Sliding vertical accent rail on the right-hand TOC */
+.toc-sliding-rail {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--accent-blue);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+/* Copy-code button smooth press / copied feedback */
+.copy-code-btn {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease !important;
+}
+.copy-code-btn:active {
+  transform: scale(0.94);
+}
+.copy-code-btn.copied {
+  border-color: var(--accent-blue) !important;
+  color: var(--accent-blue) !important;
+}

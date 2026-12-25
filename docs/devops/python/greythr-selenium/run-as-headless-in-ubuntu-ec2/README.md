@@ -12,7 +12,9 @@ tags:
 - ubuntu
 - ec2
 timestamp: '2025-03-11T17:21:20Z'
----## Set the timezone to Asia/Kolkata
+---
+
+## Set the timezone to Asia/Kolkata
 ---
 ```bash
 timedatectl list-timezones
