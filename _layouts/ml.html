@@ -13,7 +13,7 @@
   <!-- Theme Blocker Script -->
   <script>
     (function () {
-      var savedTheme = localStorage.getItem('theme-preset') || 'light';
+      var savedTheme = localStorage.getItem('theme-preset') || 'forest-cream';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -196,17 +196,22 @@
     {% include site-nav.html main_id="content" %}
 
     <!-- HERO -->
-    <header class="page-hero">
-      <span class="hero-label">// Protocol: {{ page.hero_tag | default: 'Machine Learning' }}</span>
-      <h1 class="hero-title">
-        Deploying <span class="ink-underline">Predictive Models</span> at scale.
-      </h1>
-      <p class="hero-intro">
-        Optimizing algorithms, building data pipelines, and exploring the intersection of data engineering and machine learning operations.
-      </p>
-      <div class="hero-actions">
-        <a href="#content" class="btn-human">Explore Documentation <i class="fas fa-arrow-right"></i></a>
-        <a href="{{ '/docs/about/contact/' | relative_url }}" class="btn-text">Get in Touch</a>
+    {%- assign ml_count = site.pages | where: "layout", "doc-page" | where_exp: "p", "p.url contains '/docs/ml/'" | size -%}
+    <header class="ph-hero" aria-labelledby="ml-hero-title">
+      <div class="ph-watermark" aria-hidden="true">MLOPS</div>
+      <div class="ph-inner">
+        <div class="ph-copy">
+          <div class="ph-pill-row">
+            <span class="ph-tag"><span class="ph-dot" aria-hidden="true"></span> {{ page.hero_tag | default: 'Machine Learning' }}</span>
+            {% if ml_count > 0 %}<span class="ph-count">{{ ml_count }} guides</span>{% endif %}
+          </div>
+          <h1 id="ml-hero-title" class="ph-title">Deploying <em>Predictive Models</em> at scale.</h1>
+          <p class="ph-intro">Optimizing algorithms, building dataset pipelines, and exploring the intersection of data engineering and machine learning operations.</p>
+          <div class="ph-actions">
+            <a href="#content" class="ph-btn-solid">Explore documentation <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ '/docs/about/contact/' | relative_url }}" class="ph-btn-outline">Get in Touch</a>
+          </div>
+        </div>
       </div>
     </header>
 

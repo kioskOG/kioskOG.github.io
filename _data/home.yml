@@ -45,7 +45,8 @@ topics:
     - { label: RAG, url: /docs/ai/RAG/, icon: fas fa-magnifying-glass }
     - { label: MCP, url: /docs/ai/MCP/, icon: fas fa-plug }
     - { label: Claude Code, url: /docs/ai/Claude/, icon: fas fa-terminal }
-    - { label: AI Infrastructure, url: /docs/ai/, count_path: /docs/ai/AI-Infra/, icon: fas fa-microchip, blurb: "Compute and storage for AI workloads: GPUs, TPUs, NPUs and file systems." }
+    - { label: AI Infrastructure, url: /docs/ai/AI-Infra/, count_path: /docs/ai/AI-Infra/, icon: fas fa-microchip, blurb: "Compute, storage, CUDA, NVIDIA stack, networking, and GPU clusters." }
+    - { label: AI Certification Exam Prep, url: /docs/ai/Exams-Prep/, count_path: /docs/ai/Exams-Prep/, icon: fas fa-graduation-cap, blurb: "NCA-AIIO & AWS AIF-C01 study guides plus interactive mock simulators." }
 
 about:
   heading: DevOps Engineer & Platform Architect

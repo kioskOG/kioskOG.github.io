@@ -1,0 +1,489 @@
+/* =====================================================================
+   FOREST & CREAM — Site-wide theme preset (inspired by warm cream
+   paper + deep forest green ink & pill accents).
+   Loaded LAST on every layout via _includes/head-theme.html.
+
+   Core palette:
+   - Cream Canvas:         #F5EFE6
+   - Card Cream:           #FAF6EF
+   - Deep Forest Green:    #1A4231
+   - Forest Mid / Hover:   #255742
+   - Sage Accent:          #3A735B
+   ===================================================================== */
+
+html[data-theme="forest-cream"],
+html[data-theme="forest-cream"]:root {
+  --bg:                 #F5EFE6;
+  --bg-alt:             #EDE4D6;
+  --surface:            #FAF6EF;
+  --surface-hover:      #FFFDF8;
+  --surface-2:          #E4DBCC;
+  --fc-forest:          #1A4231;
+  --fc-forest-mid:      #255742;
+  --fc-sage:            #3A735B;
+  --fc-forest-soft:     rgba(26, 66, 49, 0.08);
+  --fc-forest-line:     rgba(26, 66, 49, 0.16);
+  --border:             rgba(26, 66, 49, 0.15);
+  --border-hover:       rgba(26, 66, 49, 0.38);
+  --rule:               #1A4231;
+  --text-heading:       #143326;
+  --text-body:          #2D3A33;
+  --text-muted:         #5C6B62;
+  --accent:             #1A4231;
+  --accent-blue:        #1A4231;
+  --accent-green:       #255742;
+  --accent-purple:      #3A735B;
+  --accent-amber:       #8A6220;
+  --grad-primary:       linear-gradient(90deg, #1A4231, #255742);
+  --grad-hero:          linear-gradient(90deg, #1A4231, #255742);
+  --page-accent:        #1A4231;
+  --page-grad:          linear-gradient(90deg, #1A4231, #255742);
+  --accent-soft:        rgba(26, 66, 49, 0.09);
+  --nav-bg:             rgba(245, 239, 230, 0.92);
+  --input-bg:           #FAF6EF;
+  --search-bg:          #FAF6EF;
+  --search-header-bg:   #EDE4D6;
+  --code-bg:            rgba(26, 66, 49, 0.08);
+  --code-border:        rgba(26, 66, 49, 0.16);
+  --code-color:         #1A4231;
+  --pre-bg:             #152E23;
+  --pre-bar:            #1E3D2F;
+  --table-row-even-bg:  rgba(26, 66, 49, 0.035);
+  --shadow-sm:          0 1px 0 rgba(20, 51, 38, 0.08);
+  --shadow-md:          0 12px 28px -14px rgba(20, 51, 38, 0.18);
+  --shadow-lg:          0 24px 48px -22px rgba(20, 51, 38, 0.22);
+  --shadow-xl:          0 32px 64px -24px rgba(20, 51, 38, 0.26);
+  --grain-opacity:      0.28;
+
+  /* Skeleton handoff shimmer tuned to warm cream veil + crisp white sheen */
+  --sk-base:            rgba(26, 66, 49, 0.085);
+  --sk-shimmer:         rgba(255, 253, 248, 0.85);
+  --sk-edge:            rgba(26, 66, 49, 0.14);
+
+  color-scheme: light;
+}
+
+/* Swatch in theme dropdown */
+.swatch-forest-cream {
+  background: linear-gradient(135deg, #1A4231 50%, #F5EFE6 50%);
+}
+
+/* ---------------------------------------------------------------------
+   BASE, NAV, SEARCH, FOOTER
+   --------------------------------------------------------------------- */
+html[data-theme="forest-cream"] body {
+  background-color: #F5EFE6;
+  color: var(--text-body);
+}
+
+html[data-theme="forest-cream"] .site-nav {
+  background: rgba(245, 239, 230, 0.92);
+  border-bottom: 1px solid rgba(26, 66, 49, 0.14);
+}
+
+html[data-theme="forest-cream"] .nav-logo-mark {
+  background: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .nav-links a {
+  color: #2D3A33;
+  border-radius: 999px;
+}
+
+html[data-theme="forest-cream"] .nav-links a::after {
+  display: none;
+}
+
+html[data-theme="forest-cream"] .nav-links a:hover {
+  background: rgba(26, 66, 49, 0.08);
+  color: #143326;
+}
+
+/* Signature solid forest pill for active nav link (matching reference screenshot) */
+html[data-theme="forest-cream"] .nav-links a.nav-active {
+  background: #1A4231;
+  color: #FAF6EF;
+  font-weight: 600;
+}
+
+html[data-theme="forest-cream"] .nav-cta {
+  background: #1A4231 !important;
+  color: #FAF6EF !important;
+  border: 1px solid #1A4231 !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+
+html[data-theme="forest-cream"] .nav-cta:hover {
+  background: #255742 !important;
+  border-color: #255742 !important;
+}
+
+html[data-theme="forest-cream"] .theme-dropdown-btn {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.22);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .theme-dropdown-btn:hover {
+  border-color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .theme-dropdown {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.2);
+}
+
+html[data-theme="forest-cream"] .theme-dropdown-item {
+  color: #2D3A33;
+}
+
+html[data-theme="forest-cream"] .theme-dropdown-item:hover,
+html[data-theme="forest-cream"] .theme-dropdown-item.active {
+  background: rgba(26, 66, 49, 0.1);
+  color: #143326;
+}
+
+html[data-theme="forest-cream"] .scroll-progress-bar {
+  background: linear-gradient(90deg, #1A4231, #3A735B);
+}
+
+/* Expanding nav search */
+html[data-theme="forest-cream"] .nav-search-expand {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.22);
+}
+
+html[data-theme="forest-cream"] .nav-search-expand:hover {
+  border-color: #1A4231;
+  background: #FFFDF8;
+}
+
+html[data-theme="forest-cream"] .nav-search-expand.is-expanded {
+  background: #FFFDF8;
+  border-color: #1A4231;
+  box-shadow: 0 0 0 3px rgba(26, 66, 49, 0.12);
+}
+
+html[data-theme="forest-cream"] .nav-search-icon-btn {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .nav-search-clear {
+  background: rgba(26, 66, 49, 0.08);
+  border-color: rgba(26, 66, 49, 0.18);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .nav-search-popover {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.2);
+}
+
+html[data-theme="forest-cream"] .nav-search-pop-item a:hover,
+html[data-theme="forest-cream"] .nav-search-pop-item.is-active a {
+  background: rgba(26, 66, 49, 0.09);
+}
+
+/* Search modal (Cmd+K) */
+html[data-theme="forest-cream"] .ks-search-box {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.2);
+}
+
+html[data-theme="forest-cream"] .ks-search-header {
+  background: #EDE4D6;
+  border-bottom-color: rgba(26, 66, 49, 0.14);
+}
+
+html[data-theme="forest-cream"] .ks-search-icon,
+html[data-theme="forest-cream"] .ks-result-arrow {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .ks-result-item.ks-result-active,
+html[data-theme="forest-cream"] .ks-result-item:hover {
+  background: rgba(26, 66, 49, 0.09);
+}
+
+html[data-theme="forest-cream"] .ks-highlight {
+  background: rgba(26, 66, 49, 0.14);
+  color: #143326;
+}
+
+/* Footer, back-to-top, focus */
+html[data-theme="forest-cream"] .site-footer {
+  background: #1A4231;
+  color: #EDE4D6;
+  border-top: 1px solid #143326;
+}
+
+html[data-theme="forest-cream"] .site-footer h3,
+html[data-theme="forest-cream"] .site-footer h4,
+html[data-theme="forest-cream"] .site-footer strong {
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .site-footer a,
+html[data-theme="forest-cream"] .site-footer p {
+  color: rgba(245, 239, 230, 0.82);
+}
+
+html[data-theme="forest-cream"] .site-footer a:hover,
+html[data-theme="forest-cream"] .site-footer i {
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .back-to-top {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .back-to-top:hover {
+  background: #255742;
+}
+
+html[data-theme="forest-cream"] :focus-visible {
+  outline-color: #1A4231;
+}
+
+/* ---------------------------------------------------------------------
+   HOMEPAGE (body.hm)
+   --------------------------------------------------------------------- */
+html[data-theme="forest-cream"] body.hm .hm-dateline {
+  border-top-color: #1A4231;
+  border-bottom-color: rgba(26, 66, 49, 0.22);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-status {
+  color: #143326;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-status-dot {
+  background: #1A4231;
+  box-shadow: 0 0 0 3px rgba(26, 66, 49, 0.16);
+}
+
+html[data-theme="forest-cream"] body.hm .hm-hero-title {
+  color: #143326;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-hero-title em {
+  color: #255742;
+  font-style: italic;
+}
+
+html[data-theme="forest-cream"] body.hm main i[class*="fa-"],
+html[data-theme="forest-cream"] body.hm .hm-search i,
+html[data-theme="forest-cream"] body.hm .hm-head-link i,
+html[data-theme="forest-cream"] body.hm .hm-byline-links a i {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-search {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.26);
+  border-radius: 999px;
+  color: #2D3A33;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-search:hover {
+  background: #FFFDF8;
+  border-color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-search kbd {
+  background: rgba(26, 66, 49, 0.08);
+  border-color: rgba(26, 66, 49, 0.2);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-quick a,
+html[data-theme="forest-cream"] body.hm .hm-tool-pill,
+html[data-theme="forest-cream"] body.hm .hm-tag,
+html[data-theme="forest-cream"] body.hm .hm-chip {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.2);
+  border-radius: 999px;
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-quick a:hover,
+html[data-theme="forest-cream"] body.hm .hm-tool-pill:hover,
+html[data-theme="forest-cream"] body.hm .hm-tag:hover,
+html[data-theme="forest-cream"] body.hm .hm-chip:hover {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-byline {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.18);
+  border-radius: 16px;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-portrait {
+  border-color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-portrait img {
+  filter: none;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-spec dt {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-quote {
+  border-left-color: #1A4231;
+  color: #2D3A33;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-byline-links a {
+  border-color: rgba(26, 66, 49, 0.22);
+  background: #F5EFE6;
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-byline-links a:hover {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-byline-links a:hover i {
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-stats {
+  border-color: rgba(26, 66, 49, 0.2);
+}
+
+html[data-theme="forest-cream"] body.hm .hm-stats dd {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-head {
+  border-top-color: #1A4231;
+}
+
+html[data-theme="forest-cream"] body.hm .hm-cat,
+html[data-theme="forest-cream"] body.hm .hm-cat-ai,
+html[data-theme="forest-cream"] body.hm .hm-cat-ml {
+  color: #255742;
+}
+
+/* ---------------------------------------------------------------------
+   SECTION HUBS (full-bleed-glass, ai, devops, ml)
+   --------------------------------------------------------------------- */
+html[data-theme="forest-cream"] .page-hero-tag {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.2);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .page-hero-tag .dot {
+  background: #1A4231;
+}
+
+html[data-theme="forest-cream"] .project-card {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.16);
+  border-radius: 16px;
+}
+
+html[data-theme="forest-cream"] .project-card:hover {
+  background: #FFFDF8;
+  border-color: rgba(26, 66, 49, 0.38);
+}
+
+html[data-theme="forest-cream"] .project-open,
+html[data-theme="forest-cream"] .project-open i {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .tag,
+html[data-theme="forest-cream"] a.tag {
+  background: #EDE4D6;
+  border-color: rgba(26, 66, 49, 0.16);
+  color: #143326;
+  border-radius: 999px;
+}
+
+html[data-theme="forest-cream"] .tag:hover,
+html[data-theme="forest-cream"] a.tag:hover {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .btn-primary {
+  background: #1A4231;
+  border-color: #1A4231;
+  color: #FAF6EF;
+  border-radius: 999px;
+}
+
+html[data-theme="forest-cream"] .btn-primary:hover {
+  background: #255742;
+  border-color: #255742;
+  color: #FAF6EF;
+}
+
+html[data-theme="forest-cream"] .btn-primary i {
+  color: #FAF6EF;
+}
+
+/* ---------------------------------------------------------------------
+   DOC PAGES (doc-page.html — sidebars, prose, tables, code, callouts)
+   --------------------------------------------------------------------- */
+html[data-theme="forest-cream"] .doc-sidebar,
+html[data-theme="forest-cream"] .doc-right-sidebar {
+  border-color: rgba(26, 66, 49, 0.14);
+}
+
+html[data-theme="forest-cream"] .doc-sidebar a:hover,
+html[data-theme="forest-cream"] .doc-sidebar a.active,
+html[data-theme="forest-cream"] .doc-right-sidebar a.active,
+html[data-theme="forest-cream"] .doc-meta-pill i,
+html[data-theme="forest-cream"] .doc-breadcrumb a:hover,
+html[data-theme="forest-cream"] .doc-article a {
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .doc-meta-pill {
+  background: #FAF6EF;
+  border-color: rgba(26, 66, 49, 0.18);
+  color: #143326;
+}
+
+html[data-theme="forest-cream"] .doc-article pre {
+  background: #152E23;
+  border-color: #1E3D2F;
+  color: #F5EFE6;
+}
+
+html[data-theme="forest-cream"] .doc-article :not(pre) > code {
+  background: rgba(26, 66, 49, 0.09);
+  border-color: rgba(26, 66, 49, 0.16);
+  color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .doc-article table th {
+  background: #1A4231;
+  color: #FAF6EF;
+  border-color: #1A4231;
+}
+
+html[data-theme="forest-cream"] .doc-article table td {
+  border-color: rgba(26, 66, 49, 0.15);
+}
+
+html[data-theme="forest-cream"] .doc-article blockquote {
+  border-left-color: #1A4231;
+  background: rgba(26, 66, 49, 0.06);
+}

@@ -13,7 +13,7 @@
   <!-- Theme Blocker Script -->
   <script>
     (function () {
-      var savedTheme = localStorage.getItem('theme-preset') || 'light';
+      var savedTheme = localStorage.getItem('theme-preset') || 'forest-cream';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -51,40 +51,50 @@
     {% include site-nav.html %}
 
     <!-- PAGE HERO -->
-    <header class="page-hero" aria-labelledby="page-hero-title">
-      <div class="page-hero-inner">
+    {%- assign section_count = site.pages | where: "layout", "doc-page" | where_exp: "p", "p.url contains page.url" | size -%}
+    {%- assign wm_raw = page.hero_tag | default: page.title | split: '|' | first | strip -%}
+    <header class="ph-hero" aria-labelledby="page-hero-title">
+      <div class="ph-watermark" aria-hidden="true">{{ wm_raw | truncate: 16, '' }}</div>
+      <div class="ph-inner{% if page.profile_image %} has-portrait{% endif %}">
+        <div class="ph-copy">
+          <div class="ph-pill-row">
+            <span class="ph-tag"><span class="ph-dot" aria-hidden="true"></span> {{ page.hero_tag | default: 'Guide Hub' }}</span>
+            {% if page.url != '/docs/about/' and page.url != '/brain/' and section_count > 0 %}
+            <span class="ph-count">{{ section_count }} guide{% if section_count != 1 %}s{% endif %}</span>
+            {% endif %}
+          </div>
+
+          <h1 id="page-hero-title" class="ph-title">{{ page.hero_title | default: page.title }}</h1>
+
+          {% if page.hero_intro %}
+          <div class="ph-intro">{{ page.hero_intro }}</div>
+          {% endif %}
+
+          {% if page.nav_buttons %}
+          <div class="ph-actions">
+            {% for b in page.nav_buttons %}
+            <a href="{{ b.href | relative_url }}" class="{% if forloop.first %}ph-btn-solid{% else %}ph-btn-outline{% endif %}">
+              <i class="{{ b.icon }}" aria-hidden="true"></i> {{ b.label }}
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if page.social_html %}
+          <div class="ph-socials" role="list" aria-label="Social links">
+            {{ page.social_html }}
+          </div>
+          {% endif %}
+        </div>
 
         {% if page.profile_image %}
-        <div class="hero-avatar-ring">
-          <img src="{{ page.profile_image | relative_url }}" alt="{{ page.profile_alt | default: 'Jatin Sharma' }}"
-            width="140" height="140" loading="eager" />
-        </div>
+        <figure class="ph-portrait-wrap">
+          <div class="ph-portrait">
+            <img src="{{ page.profile_image | relative_url }}" alt="{{ page.profile_alt | default: 'Jatin Sharma' }}"
+              width="290" height="322" loading="eager" />
+          </div>
+        </figure>
         {% endif %}
-
-        <div class="page-hero-tag"><span class="dot"></span> {{ page.hero_tag | default: 'Portfolio' }}</div>
-
-        <h1 id="page-hero-title">{{ page.hero_title | default: page.title }}</h1>
-
-        {% if page.hero_intro %}
-        <div class="page-hero-intro">{{ page.hero_intro }}</div>
-        {% endif %}
-
-        {% if page.nav_buttons %}
-        <div class="hero-actions">
-          {% for b in page.nav_buttons %}
-          <a href="{{ b.href | relative_url }}" class="btn-primary">
-            <i class="{{ b.icon }}" aria-hidden="true"></i> {{ b.label }}
-          </a>
-          {% endfor %}
-        </div>
-        {% endif %}
-
-        {% if page.social_html %}
-        <div class="hero-socials" role="list" aria-label="Social links">
-          {{ page.social_html }}
-        </div>
-        {% endif %}
-
       </div>
     </header>
 

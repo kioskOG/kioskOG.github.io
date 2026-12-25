@@ -111,7 +111,7 @@ html[data-theme="dark"] {
 }
 
 /* Presets that keep their own palette */
-html[data-theme="dracula"], html[data-theme="nord"], html[data-theme="emerald"] {
+html[data-theme="dracula"], html[data-theme="nord"], html[data-theme="emerald"], html[data-theme="plum-gold"] {
   --surface-2: var(--bg-alt);
   --rule: var(--text-heading);
   --accent: var(--accent-blue);

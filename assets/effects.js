@@ -285,27 +285,48 @@
       if (e.key === 'Escape') menu.classList.remove('open');
     });
 
-    // Handle dropdown item selections
+    // Handle dropdown item selections with optional circular ripple View Transition
     menu.querySelectorAll('.theme-dropdown-item').forEach(function (item) {
       item.addEventListener('click', function () {
         var theme = this.getAttribute('data-theme-preset');
         if (!theme) return;
 
-        // Apply theme data attribute to document element
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme-preset', theme);
+        var self = this;
+        var applyTheme = function () {
+          document.documentElement.setAttribute('data-theme', theme);
+          localStorage.setItem('theme-preset', theme);
+          menu.querySelectorAll('.theme-dropdown-item').forEach(function (el) {
+            el.classList.remove('active');
+          });
+          self.classList.add('active');
+          updateDropdownIcon(theme);
+          createParticles();
+        };
 
-        // Update active class in menu
-        menu.querySelectorAll('.theme-dropdown-item').forEach(function (el) {
-          el.classList.remove('active');
-        });
-        this.classList.add('active');
-
-        // Update dropdown button icon or swatch if desired
-        updateDropdownIcon(theme);
-
-        // Force canvas redraw if particles are running
-        createParticles();
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !reduce) {
+          var rect = btn.getBoundingClientRect();
+          var x = Math.round(rect.left + rect.width / 2);
+          var y = Math.round(rect.top + rect.height / 2);
+          var endR = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+          document.documentElement.style.setProperty('--vt-x', x + 'px');
+          document.documentElement.style.setProperty('--vt-y', y + 'px');
+          document.documentElement.style.setProperty('--vt-r', Math.ceil(endR) + 'px');
+          document.documentElement.classList.add('theme-vt');
+          var vt = document.startViewTransition(applyTheme);
+          if (vt && vt.finished) {
+            vt.finished.finally(function () {
+              document.documentElement.classList.remove('theme-vt');
+            });
+          } else {
+            document.documentElement.classList.remove('theme-vt');
+          }
+        } else {
+          applyTheme();
+        }
       });
     });
 
@@ -338,6 +359,12 @@
         break;
       case 'emerald':
         icon.className = 'fas fa-terminal';
+        break;
+      case 'plum-gold':
+        icon.className = 'fas fa-gem';
+        break;
+      case 'forest-cream':
+        icon.className = 'fas fa-leaf';
         break;
       default:
         icon.className = 'fas fa-palette';
@@ -429,16 +456,17 @@
     if (!grid) return;
 
     var cards = Array.from(grid.querySelectorAll('.project-card'));
-    if (cards.length < 2) return;
+    // Hide filter bar on very small hubs (<= 2 cards, e.g. /docs/ml/) to reduce clutter
+    if (cards.length < 3) return;
 
-    // Collect tags
+    // Collect concise tags
     var tagCounts = {};
     var allTags = [];
     cards.forEach(function (card) {
       var tagEls = card.querySelectorAll('.tags .tag, .tags a');
       tagEls.forEach(function (t) {
         var text = t.textContent.trim();
-        if (text) {
+        if (text && text.length <= 26) {
           if (!tagCounts[text]) {
             tagCounts[text] = 0;
             allTags.push(text);
@@ -448,9 +476,9 @@
       });
     });
 
-    // Sort tags by frequency and pick top 10
+    // Sort tags by frequency and cap to top 8 pills for calm visual balance
     allTags.sort(function (a, b) { return tagCounts[b] - tagCounts[a]; });
-    var topTags = allTags.slice(0, 10);
+    var topTags = allTags.slice(0, 8);
 
     // Build filter UI
     var filterBar = document.createElement('div');
@@ -541,12 +569,41 @@
   }
 
   // =========================================================================
+  // 8. SLIDING VERTICAL RAIL ON DOC RIGHT-HAND TOC
+  // =========================================================================
+  function initDocTocRail() {
+    var toc = document.querySelector('.doc-right-sidebar .toc-list, .doc-right-sidebar ul');
+    if (!toc) return;
+    toc.style.position = 'relative';
+    var rail = document.createElement('span');
+    rail.className = 'toc-sliding-rail';
+    rail.setAttribute('aria-hidden', 'true');
+    toc.appendChild(rail);
+
+    function moveRail() {
+      var active = toc.querySelector('a.active, a.is-active, li.active > a');
+      if (!active) { rail.style.opacity = '0'; return; }
+      var tr = toc.getBoundingClientRect();
+      var ar = active.getBoundingClientRect();
+      rail.style.opacity = '1';
+      rail.style.transform = 'translate3d(0, ' + Math.round(ar.top - tr.top + toc.scrollTop) + 'px, 0)';
+      rail.style.height = Math.max(16, Math.round(ar.height)) + 'px';
+    }
+
+    var mo = new MutationObserver(moveRail);
+    mo.observe(toc, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', moveRail, { passive: true });
+    setTimeout(moveRail, 250);
+  }
+
+  // =========================================================================
   // BOOTSTRAP INITIALIZATION
   // =========================================================================
   function initAll() {
     initPageTransitions();
     initParticles();
     initThemePresetsDropdown();
+    initDocTocRail();
     initScrollReveal();
     initMobileNav();
     initFooterYear();

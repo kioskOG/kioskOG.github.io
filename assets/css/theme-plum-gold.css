@@ -1,0 +1,467 @@
+/* =====================================================================
+   PLUM GOLD — Site-wide theme preset (Charcoal / Dusty Purple / Gold)
+   Loaded LAST on every layout via _includes/head-theme.html.
+   Works cleanly alongside Paper, Charcoal, Dracula, Nord, and Emerald.
+
+   Core palette:
+   - Background Charcoal:  #2C2830
+   - Dusty Purple:         #6B587C
+   - Gold (icons/accents): #F3BF4C
+   ===================================================================== */
+
+html[data-theme="plum-gold"],
+html[data-theme="plum-gold"]:root {
+  --bg:               #2C2830;
+  --bg-alt:           #252129;
+  --surface:          #342F39;
+  --surface-hover:    #3D3744;
+  --surface-2:        #41394A;
+  --pg-plum:          #6B587C;
+  --pg-plum-soft:     rgba(107, 88, 124, 0.24);
+  --pg-plum-line:     rgba(107, 88, 124, 0.48);
+  --pg-gold:          #F3BF4C;
+  --pg-gold-soft:     rgba(243, 191, 76, 0.14);
+  --border:           rgba(107, 88, 124, 0.42);
+  --border-hover:     rgba(243, 191, 76, 0.55);
+  --rule:             #6B587C;
+  --text-heading:     #F5F1F8;
+  --text-body:        #D8D0DF;
+  --text-muted:       #B0A3BC;
+  --accent:           #F3BF4C;
+  --accent-blue:      #F3BF4C;
+  --accent-purple:    #A894BC;
+  --accent-green:     #F3BF4C;
+  --accent-amber:     #F3BF4C;
+  --grad-primary:     linear-gradient(90deg, #F3BF4C, #F3BF4C);
+  --grad-hero:        linear-gradient(90deg, #F3BF4C, #F3BF4C);
+  --page-accent:      #F3BF4C;
+  --page-grad:        linear-gradient(90deg, #F3BF4C, #F3BF4C);
+  --accent-soft:      rgba(243, 191, 76, 0.14);
+  --nav-bg:           rgba(44, 40, 48, 0.92);
+  --input-bg:         #342F39;
+  --search-bg:        #342F39;
+  --search-header-bg: #252129;
+  --code-bg:          rgba(107, 88, 124, 0.28);
+  --code-border:      rgba(107, 88, 124, 0.5);
+  --code-color:       #F3BF4C;
+  --pre-bg:           #1E1A22;
+  --pre-bar:          #27222C;
+  --table-row-even-bg: rgba(107, 88, 124, 0.12);
+  --shadow-sm:        0 1px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md:        0 12px 28px -14px rgba(0, 0, 0, 0.58);
+  --shadow-lg:        0 24px 48px -22px rgba(0, 0, 0, 0.68);
+  --shadow-xl:        0 32px 64px -24px rgba(0, 0, 0, 0.78);
+  --grain-opacity:    0.16;
+
+  /* Skeleton handoff shimmer tuned to dusty purple veil + subtle gold glint */
+  --sk-base:          rgba(107, 88, 124, 0.22);
+  --sk-shimmer:       rgba(243, 191, 76, 0.2);
+  --sk-edge:          rgba(107, 88, 124, 0.38);
+
+  color-scheme: dark;
+}
+
+/* Swatch in theme dropdown (available on all pages) */
+.swatch-plum-gold {
+  background: linear-gradient(135deg, #6B587C 50%, #F3BF4C 50%);
+}
+
+/* ---------------------------------------------------------------------
+   BASE, NAV, SEARCH, FOOTER
+   --------------------------------------------------------------------- */
+html[data-theme="plum-gold"] body {
+  background-color: #2C2830;
+  color: var(--text-body);
+}
+
+html[data-theme="plum-gold"] .site-nav {
+  background: rgba(44, 40, 48, 0.92);
+  border-bottom: 1px solid rgba(107, 88, 124, 0.42);
+}
+
+html[data-theme="plum-gold"] .nav-logo-mark {
+  background: #6B587C;
+  color: #F3BF4C;
+  border: 1px solid rgba(243, 191, 76, 0.35);
+}
+
+html[data-theme="plum-gold"] .nav-links a {
+  color: #D0C6DA;
+}
+
+html[data-theme="plum-gold"] .nav-links a:hover,
+html[data-theme="plum-gold"] .nav-links a.nav-active {
+  color: #F5F1F8;
+}
+
+html[data-theme="plum-gold"] .nav-links a::after {
+  background: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .nav-cta {
+  background: #F3BF4C !important;
+  color: #2C2830 !important;
+  border-color: #F3BF4C !important;
+  font-weight: 700;
+}
+
+html[data-theme="plum-gold"] .nav-cta:hover {
+  background: #F6CD6E !important;
+  color: #2C2830 !important;
+}
+
+html[data-theme="plum-gold"] .theme-dropdown-btn {
+  background: rgba(107, 88, 124, 0.22);
+  border-color: rgba(107, 88, 124, 0.48);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .theme-dropdown-btn:hover {
+  border-color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .theme-dropdown {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.55);
+}
+
+html[data-theme="plum-gold"] .theme-dropdown-item {
+  color: #E3DCE9;
+}
+
+html[data-theme="plum-gold"] .theme-dropdown-item:hover,
+html[data-theme="plum-gold"] .theme-dropdown-item.active {
+  background: rgba(107, 88, 124, 0.3);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .scroll-progress-bar {
+  background: linear-gradient(90deg, #6B587C, #F3BF4C);
+}
+
+/* Expanding nav search */
+html[data-theme="plum-gold"] .nav-search-expand {
+  background: rgba(107, 88, 124, 0.22);
+  border-color: rgba(107, 88, 124, 0.48);
+}
+
+html[data-theme="plum-gold"] .nav-search-expand:hover {
+  border-color: rgba(243, 191, 76, 0.55);
+  background: rgba(107, 88, 124, 0.32);
+}
+
+html[data-theme="plum-gold"] .nav-search-expand.is-expanded {
+  background: #342F39;
+  border-color: #F3BF4C;
+  box-shadow: 0 0 0 3px rgba(243, 191, 76, 0.16);
+}
+
+html[data-theme="plum-gold"] .nav-search-icon-btn {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .nav-search-clear {
+  background: rgba(107, 88, 124, 0.28);
+  border-color: rgba(107, 88, 124, 0.5);
+  color: #D8D0DF;
+}
+
+html[data-theme="plum-gold"] .nav-search-clear:hover {
+  color: #F3BF4C;
+  border-color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .nav-search-popover {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.55);
+}
+
+html[data-theme="plum-gold"] .nav-search-pop-item a:hover,
+html[data-theme="plum-gold"] .nav-search-pop-item.is-active a {
+  background: rgba(107, 88, 124, 0.28);
+}
+
+/* Search modal (Cmd+K) */
+html[data-theme="plum-gold"] .ks-search-box {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.55);
+}
+
+html[data-theme="plum-gold"] .ks-search-header {
+  background: #252129;
+  border-bottom-color: rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] .ks-search-icon,
+html[data-theme="plum-gold"] .ks-result-arrow {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .ks-result-item.ks-result-active,
+html[data-theme="plum-gold"] .ks-result-item:hover {
+  background: rgba(107, 88, 124, 0.28);
+}
+
+html[data-theme="plum-gold"] .ks-highlight {
+  background: rgba(243, 191, 76, 0.22);
+  color: #F3BF4C;
+}
+
+/* Footer, back-to-top, focus */
+html[data-theme="plum-gold"] .site-footer {
+  background: #252129;
+  border-top: 1px solid rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] .site-footer i,
+html[data-theme="plum-gold"] .site-footer a:hover {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .back-to-top {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.55);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .back-to-top:hover {
+  border-color: #F3BF4C;
+  background: rgba(243, 191, 76, 0.14);
+}
+
+html[data-theme="plum-gold"] :focus-visible {
+  outline-color: #F3BF4C;
+}
+
+/* ---------------------------------------------------------------------
+   HOMEPAGE (body.hm)
+   --------------------------------------------------------------------- */
+html[data-theme="plum-gold"] body.hm .hm-dateline {
+  border-top-color: #6B587C;
+  border-bottom-color: rgba(107, 88, 124, 0.45);
+  color: #D8D0DF;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-status {
+  color: #F5F1F8;
+}
+
+html[data-theme="plum-gold"] body.hm main i[class*="fa-"],
+html[data-theme="plum-gold"] body.hm .hm-status i,
+html[data-theme="plum-gold"] body.hm .hm-search i,
+html[data-theme="plum-gold"] body.hm .hm-head-link i,
+html[data-theme="plum-gold"] body.hm .hm-byline-links a i,
+html[data-theme="plum-gold"] body.hm .hm-topic-icon i,
+html[data-theme="plum-gold"] body.hm .hm-tool-area i,
+html[data-theme="plum-gold"] body.hm .hm-exp-item i {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-status-dot {
+  background: #F3BF4C;
+  box-shadow: 0 0 0 3px rgba(243, 191, 76, 0.22);
+}
+
+html[data-theme="plum-gold"] body.hm .hm-hero-title em {
+  color: #F3BF4C;
+  font-style: italic;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-search {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.55);
+  color: #D0C6DA;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-search:hover {
+  background: #3D3744;
+  border-color: #F3BF4C;
+  color: #F5F1F8;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-search kbd {
+  background: rgba(107, 88, 124, 0.28);
+  border-color: rgba(107, 88, 124, 0.55);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-quick a,
+html[data-theme="plum-gold"] body.hm .hm-tool-pill,
+html[data-theme="plum-gold"] body.hm .hm-tag,
+html[data-theme="plum-gold"] body.hm .hm-chip {
+  background: rgba(107, 88, 124, 0.2);
+  border-color: rgba(107, 88, 124, 0.45);
+  color: #E3DCE9;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-quick a:hover,
+html[data-theme="plum-gold"] body.hm .hm-tool-pill:hover,
+html[data-theme="plum-gold"] body.hm .hm-tag:hover,
+html[data-theme="plum-gold"] body.hm .hm-chip:hover {
+  background: rgba(243, 191, 76, 0.14);
+  border-color: #F3BF4C;
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-byline {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.5);
+}
+
+html[data-theme="plum-gold"] body.hm .hm-portrait {
+  border-color: #F3BF4C;
+  background: #6B587C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-portrait img {
+  filter: none;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-spec dt {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-spec dt::before {
+  color: #6B587C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-quote {
+  color: #D8D0DF;
+  border-left-color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-byline-links a {
+  border-color: rgba(107, 88, 124, 0.5);
+  background: rgba(107, 88, 124, 0.18);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-byline-links a:hover {
+  border-color: #F3BF4C;
+  background: rgba(243, 191, 76, 0.16);
+}
+
+html[data-theme="plum-gold"] body.hm .hm-stats {
+  border-color: rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] body.hm .hm-stats dd {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-head {
+  border-top-color: #6B587C;
+}
+
+html[data-theme="plum-gold"] body.hm .hm-cat,
+html[data-theme="plum-gold"] body.hm .hm-cat-ai,
+html[data-theme="plum-gold"] body.hm .hm-cat-ml {
+  color: #F3BF4C;
+}
+
+/* ---------------------------------------------------------------------
+   SECTION HUBS (full-bleed-glass, ai, devops, ml)
+   --------------------------------------------------------------------- */
+html[data-theme="plum-gold"] .page-hero-tag {
+  background: rgba(107, 88, 124, 0.24);
+  border-color: rgba(107, 88, 124, 0.5);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .page-hero-tag .dot {
+  background: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .project-card {
+  background: #342F39;
+  border-color: rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] .project-card:hover {
+  background: #3D3744;
+  border-color: rgba(243, 191, 76, 0.55);
+}
+
+html[data-theme="plum-gold"] .project-open,
+html[data-theme="plum-gold"] .project-open i {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .tag,
+html[data-theme="plum-gold"] a.tag {
+  background: rgba(107, 88, 124, 0.22);
+  border-color: rgba(107, 88, 124, 0.48);
+  color: #E3DCE9;
+}
+
+html[data-theme="plum-gold"] .tag:hover,
+html[data-theme="plum-gold"] a.tag:hover {
+  background: rgba(243, 191, 76, 0.14);
+  border-color: #F3BF4C;
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .btn-primary {
+  background: #F3BF4C;
+  border-color: #F3BF4C;
+  color: #2C2830;
+}
+
+html[data-theme="plum-gold"] .btn-primary:hover {
+  background: #F6CD6E;
+  border-color: #F6CD6E;
+  color: #2C2830;
+}
+
+html[data-theme="plum-gold"] .btn-primary i {
+  color: #2C2830;
+}
+
+/* ---------------------------------------------------------------------
+   DOC PAGES (doc-page.html — sidebars, prose, tables, code, callouts)
+   --------------------------------------------------------------------- */
+html[data-theme="plum-gold"] .doc-sidebar,
+html[data-theme="plum-gold"] .doc-right-sidebar {
+  border-color: rgba(107, 88, 124, 0.42);
+}
+
+html[data-theme="plum-gold"] .doc-sidebar a:hover,
+html[data-theme="plum-gold"] .doc-sidebar a.active,
+html[data-theme="plum-gold"] .doc-right-sidebar a.active,
+html[data-theme="plum-gold"] .doc-meta-pill i,
+html[data-theme="plum-gold"] .doc-breadcrumb a:hover,
+html[data-theme="plum-gold"] .doc-article a {
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .doc-meta-pill {
+  background: rgba(107, 88, 124, 0.22);
+  border-color: rgba(107, 88, 124, 0.45);
+  color: #E3DCE9;
+}
+
+html[data-theme="plum-gold"] .doc-article pre {
+  background: #1E1A22;
+  border-color: rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] .doc-article :not(pre) > code {
+  background: rgba(107, 88, 124, 0.28);
+  border-color: rgba(107, 88, 124, 0.45);
+  color: #F3BF4C;
+}
+
+html[data-theme="plum-gold"] .doc-article table th {
+  background: rgba(107, 88, 124, 0.26);
+  color: #F5F1F8;
+  border-color: rgba(107, 88, 124, 0.45);
+}
+
+html[data-theme="plum-gold"] .doc-article table td {
+  border-color: rgba(107, 88, 124, 0.35);
+}
+
+html[data-theme="plum-gold"] .doc-article blockquote {
+  border-left-color: #F3BF4C;
+  background: rgba(107, 88, 124, 0.16);
+}

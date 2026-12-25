@@ -18,11 +18,25 @@
       <li><a href="{{ '/docs/about/contact/' | relative_url }}" class="nav-cta"{% if page.url contains '/contact' %} aria-current="page"{% endif %}>Get in Touch</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="nav-search-btn" data-search-trigger aria-label="Search site" type="button">
-        <i class="fas fa-search" aria-hidden="true"></i>
-        <span>Search</span>
-        <span class="search-kbd">⌘K</span>
-      </button>
+      <div class="nav-search-expand" id="nav-search-expand" role="search" aria-label="Inline site search">
+        <div class="nav-search-expand-inner">
+          <button class="nav-search-icon-btn" id="nav-search-toggle" aria-label="Search site" aria-expanded="false" aria-controls="nav-search-input" type="button">
+            <i class="fas fa-search" aria-hidden="true"></i>
+          </button>
+          <input class="nav-search-input" id="nav-search-input" type="search"
+            placeholder="Search guides… (⌘K)" autocomplete="off" spellcheck="false"
+            aria-label="Search guides" tabindex="-1" />
+          <button class="nav-search-clear" id="nav-search-clear" type="button" aria-label="Close search" tabindex="-1">ESC</button>
+        </div>
+        <div class="nav-search-popover" id="nav-search-popover" aria-live="polite">
+          <div class="nav-search-pop-status" id="nav-search-pop-status"></div>
+          <ul class="nav-search-pop-list" id="nav-search-pop-list" role="listbox" aria-label="Inline search results"></ul>
+          <div class="nav-search-pop-foot">
+            <span><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open</span>
+            <button type="button" class="nav-search-pop-more" id="nav-search-pop-more">Full search ⌘K</button>
+          </div>
+        </div>
+      </div>
       <div class="theme-select-container">
         <button class="theme-dropdown-btn" id="theme-dropdown-btn" aria-label="Select theme" aria-haspopup="true" type="button">
           <i class="fas fa-palette" id="theme-dropdown-icon" aria-hidden="true"></i>
@@ -42,6 +56,12 @@
           </button>
           <button class="theme-dropdown-item" data-theme-preset="emerald" type="button">
             <span class="theme-swatch swatch-emerald"></span> Emerald
+          </button>
+          <button class="theme-dropdown-item" data-theme-preset="plum-gold" type="button">
+            <span class="theme-swatch swatch-plum-gold"></span> Plum Gold
+          </button>
+          <button class="theme-dropdown-item" data-theme-preset="forest-cream" type="button">
+            <span class="theme-swatch swatch-forest-cream"></span> Forest &amp; Cream
           </button>
         </div>
       </div>

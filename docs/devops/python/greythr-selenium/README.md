@@ -94,6 +94,7 @@ python3 main.py
 
 ### `main.py`
 
+{% raw %}
 ```py
 import os
 import logging
@@ -469,6 +470,7 @@ def run_scheduler():
 if __name__ == "__main__":
     run_scheduler()
 ```
+{% endraw %}
 
 {: .important}
 > The script will schedule sign-in and sign-out actions from Monday to Friday at random times.
