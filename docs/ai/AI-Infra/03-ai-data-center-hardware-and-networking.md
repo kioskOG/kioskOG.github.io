@@ -68,6 +68,130 @@ Because AI servers draw huge amounts of power, data centers track energy efficie
 - **1.2** → **Highly efficient**, close to ideal (very little overhead wasted on cooling/power loss).
 - **2.0** → **Inefficient** — the building uses *twice* as much total energy as the IT hardware actually needs.
 
+<div class="mt-card" id="pue-calc" aria-label="Interactive PUE and Cooling Cost Estimator">
+  <div class="mt-head">
+    <div>
+      <span class="mt-eyebrow"><i class="fas fa-bolt" aria-hidden="true"></i> Interactive Tool</span>
+      <h3 class="mt-title">PUE &amp; Cooling Cost Estimator</h3>
+    </div>
+    <span class="mt-badge" id="pue-rating">Efficient</span>
+  </div>
+
+  <div class="mt-presets">
+    <button type="button" class="mt-pill" data-kw="12">1 DGX Node (12 kW)</button>
+    <button type="button" class="mt-pill" data-kw="120">1 GB200 NVL72 Rack (120 kW)</button>
+    <button type="button" class="mt-pill" data-kw="500">AI Pod (500 kW)</button>
+  </div>
+
+  <div class="mt-grid-3" style="margin-bottom:16px">
+    <div class="mt-field">
+      <label for="pue-kw">IT Load <span id="pue-kw-val">120 kW</span></label>
+      <input class="mt-range" id="pue-kw" type="range" min="10" max="2000" step="10" value="120" />
+    </div>
+    <div class="mt-field">
+      <label for="pue-ratio">PUE <span id="pue-ratio-val">1.60</span></label>
+      <input class="mt-range" id="pue-ratio" type="range" min="1.05" max="2.50" step="0.05" value="1.60" />
+    </div>
+    <div class="mt-field">
+      <label for="pue-rate">Rate <span id="pue-rate-val">$0.10 / kWh</span></label>
+      <input class="mt-range" id="pue-rate" type="range" min="0.04" max="0.30" step="0.01" value="0.10" />
+    </div>
+  </div>
+
+  <div class="mt-bars">
+    <div class="mt-bar-row">
+      <div class="mt-bar-meta">
+        <span id="pue-split-it">IT Compute: 62.5%</span>
+        <span id="pue-split-oh">Cooling &amp; Overhead: 37.5%</span>
+      </div>
+      <div class="mt-bar-track">
+        <div class="mt-bar-fill" id="pue-bar-it" style="width:62.5%"></div>
+        <div class="mt-bar-fill is-overhead" id="pue-bar-oh" style="width:37.5%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-grid-4">
+    <div class="mt-stat">
+      <div class="mt-stat-label">Total Facility Load</div>
+      <div class="mt-stat-val" id="pue-total-kw">192 kW</div>
+      <div class="mt-stat-sub" id="pue-overhead-kw">+72 kW overhead</div>
+    </div>
+    <div class="mt-stat">
+      <div class="mt-stat-label">Annual Power Cost</div>
+      <div class="mt-stat-val" id="pue-total-cost">$168,192</div>
+      <div class="mt-stat-sub">8,760 hrs / year</div>
+    </div>
+    <div class="mt-stat">
+      <div class="mt-stat-label">Cooling &amp; Overhead</div>
+      <div class="mt-stat-val is-accent" id="pue-waste-cost">$63,072</div>
+      <div class="mt-stat-sub">non-IT energy / yr</div>
+    </div>
+    <div class="mt-stat">
+      <div class="mt-stat-label">Savings at PUE 1.2</div>
+      <div class="mt-stat-val is-accent" id="pue-savings">$42,048</div>
+      <div class="mt-stat-sub" id="pue-savings-sub">per year</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var kwEl = document.getElementById('pue-kw');
+  var pueEl = document.getElementById('pue-ratio');
+  var rateEl = document.getElementById('pue-rate');
+  if (!kwEl || !pueEl || !rateEl) return;
+
+  function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function update() {
+    var kw = parseFloat(kwEl.value);
+    var pue = parseFloat(pueEl.value);
+    var rate = parseFloat(rateEl.value);
+    var totalKw = kw * pue;
+    var ohKw = totalKw - kw;
+    var hrs = 8760;
+    var annualTotal = totalKw * hrs * rate;
+    var annualWaste = ohKw * hrs * rate;
+    var annualAt12 = kw * 1.2 * hrs * rate;
+    var savings = Math.max(0, annualTotal - annualAt12);
+
+    var itPct = (1 / pue) * 100;
+    var ohPct = 100 - itPct;
+
+    document.getElementById('pue-kw-val').textContent = kw + ' kW';
+    document.getElementById('pue-ratio-val').textContent = pue.toFixed(2);
+    document.getElementById('pue-rate-val').textContent = '$' + rate.toFixed(2) + ' / kWh';
+    document.getElementById('pue-split-it').textContent = 'IT Compute: ' + itPct.toFixed(1) + '%';
+    document.getElementById('pue-split-oh').textContent = 'Cooling & Overhead: ' + ohPct.toFixed(1) + '%';
+    document.getElementById('pue-bar-it').style.width = itPct.toFixed(1) + '%';
+    document.getElementById('pue-bar-oh').style.width = ohPct.toFixed(1) + '%';
+    document.getElementById('pue-total-kw').textContent = Math.round(totalKw).toLocaleString('en-US') + ' kW';
+    document.getElementById('pue-overhead-kw').textContent = '+' + Math.round(ohKw).toLocaleString('en-US') + ' kW overhead';
+    document.getElementById('pue-total-cost').textContent = usd(annualTotal);
+    document.getElementById('pue-waste-cost').textContent = usd(annualWaste);
+    document.getElementById('pue-savings').textContent = usd(savings);
+    document.getElementById('pue-savings-sub').textContent = pue <= 1.2 ? 'Already beating 1.2' : 'if lowered to 1.2';
+
+    var badge = document.getElementById('pue-rating');
+    if (pue <= 1.25) { badge.textContent = 'Highly Efficient'; badge.className = 'mt-badge'; }
+    else if (pue <= 1.55) { badge.textContent = 'Good'; badge.className = 'mt-badge'; }
+    else { badge.textContent = 'Needs Optimization'; badge.className = 'mt-badge is-warn'; }
+  }
+
+  kwEl.addEventListener('input', update);
+  pueEl.addEventListener('input', update);
+  rateEl.addEventListener('input', update);
+  document.querySelectorAll('#pue-calc [data-kw]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      kwEl.value = b.dataset.kw;
+      update();
+    });
+  });
+  update();
+})();
+</script>
+
 ### Air Cooling vs. Liquid Cooling
 
 | Cooling Type | How It Works | Best Fit | Trade-Off |

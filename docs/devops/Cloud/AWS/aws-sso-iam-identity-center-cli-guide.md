@@ -91,6 +91,147 @@ region = ap-southeast-1
 {: .tip}
 > **Multi-account tip:** Because all four profiles share the same `sso_start_url` and `sso_region`, logging into one profile authorizes the rest until the SSO session expires.
 
+<div class="mt-card" id="aws-sso-gen" aria-label="Interactive AWS SSO config generator">
+  <div class="mt-head">
+    <div>
+      <span class="mt-eyebrow"><i class="fas fa-terminal" aria-hidden="true"></i> Interactive Tool</span>
+      <h3 class="mt-title">Live <code>~/.aws/config</code> Generator</h3>
+    </div>
+    <span class="mt-badge">100% Local · Private</span>
+  </div>
+
+  <div class="mt-grid-3">
+    <div class="mt-field">
+      <label for="sso-url">SSO Start URL</label>
+      <input class="mt-input" id="sso-url" type="url" value="https://d-xxxxxxxxxx.awsapps.com/start" />
+    </div>
+    <div class="mt-field">
+      <label for="sso-region">SSO Region</label>
+      <input class="mt-input" id="sso-region" type="text" value="ap-southeast-1" />
+    </div>
+    <div class="mt-field">
+      <label for="sso-login-name">Login Profile Name</label>
+      <input class="mt-input" id="sso-login-name" type="text" value="myorg_login" />
+    </div>
+  </div>
+
+  <div class="mt-acct-list" id="sso-accts"></div>
+  <div style="margin-top:10px">
+    <button type="button" class="mt-pill" id="sso-add-acct">+ Add account profile</button>
+  </div>
+
+  <div class="mt-output-wrap">
+    <div class="mt-output-head">
+      <span>~/.aws/config</span>
+      <button type="button" class="mt-copy-btn" data-copy="sso-out-cfg">Copy config</button>
+    </div>
+    <pre class="mt-output-pre" id="sso-out-cfg"></pre>
+  </div>
+
+  <div class="mt-output-wrap">
+    <div class="mt-output-head">
+      <span>Quick shell alias (~/.zshrc or ~/.bashrc)</span>
+      <button type="button" class="mt-copy-btn" data-copy="sso-out-alias">Copy alias</button>
+    </div>
+    <pre class="mt-output-pre" id="sso-out-alias"></pre>
+  </div>
+  <p class="mt-note">Runs completely inside your browser — nothing you type is sent anywhere.</p>
+</div>
+
+<script>
+(function () {
+  var urlEl = document.getElementById('sso-url');
+  var regEl = document.getElementById('sso-region');
+  var loginEl = document.getElementById('sso-login-name');
+  var acctsEl = document.getElementById('sso-accts');
+  var outCfg = document.getElementById('sso-out-cfg');
+  var outAlias = document.getElementById('sso-out-alias');
+  if (!urlEl || !acctsEl) return;
+
+  var accts = [
+    { name: 'myorg_dev', id: '123456789012', role: 'AdministratorAccess' },
+    { name: 'myorg_prod', id: '333344445555', role: 'ReadOnlyAccess' }
+  ];
+
+  function escAttr(s) { return String(s || '').replace(/"/g, '&quot;'); }
+
+  function renderAccts() {
+    acctsEl.innerHTML = accts.map(function (a, i) {
+      return '<div class="mt-acct-row">' +
+        '<input class="mt-input" data-idx="' + i + '" data-k="name" placeholder="Profile name" value="' + escAttr(a.name) + '" />' +
+        '<input class="mt-input" data-idx="' + i + '" data-k="id" placeholder="12-digit account ID" value="' + escAttr(a.id) + '" />' +
+        '<input class="mt-input" data-idx="' + i + '" data-k="role" placeholder="Role / permission set" value="' + escAttr(a.role) + '" />' +
+        '<button type="button" class="mt-rm-btn" data-rm="' + i + '" aria-label="Remove profile">×</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderOut() {
+    var u = urlEl.value.trim() || 'https://d-xxxxxxxxxx.awsapps.com/start';
+    var r = regEl.value.trim() || 'ap-southeast-1';
+    var l = loginEl.value.trim() || 'myorg_login';
+    var lines = [
+      '[profile ' + l + ']',
+      'sso_start_url = ' + u,
+      'sso_region = ' + r
+    ];
+    accts.forEach(function (a) {
+      if (!a.name.trim()) return;
+      lines.push(
+        '',
+        '[profile ' + a.name.trim() + ']',
+        'sso_start_url = ' + u,
+        'sso_region = ' + r,
+        'sso_account_id = ' + (a.id.trim() || '123456789012'),
+        'sso_role_name = ' + (a.role.trim() || 'AdministratorAccess'),
+        'region = ' + r
+      );
+    });
+    outCfg.textContent = lines.join('\n');
+    outAlias.textContent =
+      "alias sso='aws sso login --profile " + l + "'\n" +
+      '# Reload shell: source ~/.zshrc  (or ~/.bashrc)';
+  }
+
+  acctsEl.addEventListener('input', function (e) {
+    var idx = e.target.dataset.idx;
+    var k = e.target.dataset.k;
+    if (idx == null || !k) return;
+    accts[+idx][k] = e.target.value;
+    renderOut();
+  });
+
+  acctsEl.addEventListener('click', function (e) {
+    var rm = e.target.closest('.mt-rm-btn');
+    if (!rm) return;
+    accts.splice(+rm.dataset.rm, 1);
+    renderAccts();
+    renderOut();
+  });
+
+  document.getElementById('sso-add-acct').addEventListener('click', function () {
+    accts.push({ name: 'myorg_stage', id: '222233334444', role: 'PowerUserAccess' });
+    renderAccts();
+    renderOut();
+  });
+
+  [urlEl, regEl, loginEl].forEach(function (el) { el.addEventListener('input', renderOut); });
+
+  document.querySelectorAll('#aws-sso-gen [data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = document.getElementById(b.dataset.copy);
+      if (target && navigator.clipboard) navigator.clipboard.writeText(target.textContent);
+      var orig = b.textContent;
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = orig; }, 1400);
+    });
+  });
+
+  renderAccts();
+  renderOut();
+})();
+</script>
+
 ---
 
 ## Log In Using AWS SSO
